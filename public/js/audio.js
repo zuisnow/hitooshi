@@ -9,6 +9,8 @@ const A = {
     this.fx = this.ctx.createGain(); this.fx.gain.value = .85; this.fx.connect(this.out);
     return this.ctx.resume();
   },
+  // 出口が変わると、前の装置は古い遅れのまま動き続けることがあるので、新しく作る
+  async renew() { const o = this.ctx; if (!o) return; this.stop(0); this.ctx = null; this.reset(); this.ls = []; this.lat = 0; try { await o.close(); } catch {} await this.init(); },
   async load(name, onp) {
     if (this.buf[name]) return this.buf[name];
     const r = await fetch('audio/' + name + '.mp3'); if (!r.ok) throw Error(name);
