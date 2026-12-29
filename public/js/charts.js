@@ -151,7 +151,9 @@ const STAGES = [
     prac: [
       { t: '「カッ・カッ・ポッ」で7拍子。\n木の音が2つ鳴ったら、次に鳩を出す。', ev: clock(0, 'L L L L L L L L') },
       { t: 'あいだに「コ」が入ったら、鳩は2回。', ev: clock(0, 'L D L D L D L D') },
-      { t: '金の音は、間があく合図。\n「チン・・チン・・ポッ」', ev: clock(0, 'R R L L R R L L') }],
+      { t: '', ev: clock(0, 'D T D T L T D T') },
+      { t: '金の音は、間があく合図。\n「チン・・チン・・ポッ」', ev: clock(0, 'R R L L R R L L') },
+      { t: '', ev: clock(0, 'R Q R Q R R Q Q') }],
     say: { bad: '「この時計、午後がない」', ok: '「1日に5分ずれる。まあ使える」', good: '「正確すぎて、昼寝ができない」', max: '「時間のほうが、時計に合わせてきた」' } },
   { id: 'jizo', name: 'お地蔵さんがころんだ', sub: '4歩あるいて、振り向く前に止まる', bpm: 164, bpb: 4, end: 200, scene: 'jizo', loop: 32,
     color: '#5b4bb0', ink: '#ffe58a',
