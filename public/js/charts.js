@@ -293,9 +293,9 @@ T.hinode = { cue: [[0, 'rin'], [1, 'rin'], [2, 'rin']], hit: [3] };
 T.end = { cue: [[0, 'pound'], [0, 'oni']], hit: [] };
 
 // リミックスの中の「歌う高さ」を、そのとき鳴っている和音に合わせる
-if (typeof AMAP !== 'undefined') { const ch = AMAP.ch.mix, at = b => { let k = ch[0][1]; for (const q of ch) if (q[0] <= b + .01) k = q[1]; return k.map(m => m % 12); };
+const fitPitch = id => { if (typeof AMAP === 'undefined' || !AMAP.ch[id]) return; const ch = AMAP.ch[id], at = b => { let k = ch[0][1]; for (const q of ch) if (q[0] <= b + .01) k = q[1]; return k.map(m => m % 12); };
   const near = (p, b, len = 0) => { let ok = at(b); for (let t = b + 1; t < b + len; t++) { const w = ok.filter(x => at(t).includes(x)); if (w.length) ok = w; } let r = p, d = 99; for (let m = p - 5; m <= p + 6; m++) if (ok.includes(m % 12) && Math.abs(m - p) < d) { d = Math.abs(m - p); r = m; } return r; };
-  for (const e of STAGES.find(s => s.id === 'mix').ev) if (e.s === 'whale') e.n = e.n.map(([o, l, a, r]) => [o, l, near(a, e.b + o, l), near(r, e.b + e.gap + o, l)]); else if (e.s === 'hyaku') e.n = e.n.map(([o, p]) => [o, near(p, e.b + o)]); }
+  for (const e of STAGES.find(s => s.id === id).ev) if (e.s === 'whale') e.n = e.n.map(([o, l, a, r]) => [o, l, near(a, e.b + o, l), near(r, e.b + e.gap + o, l)]); else if (e.s === 'hyaku') e.n = e.n.map(([o, p]) => [o, near(p, e.b + o)]); }; fitPitch('mix')
 
 // 並び順。5つで1列、下から上へ
 const ORDER = 'kaba maki yagi panda mix4 jizo ashika kappa tako mix2 sento bijutsu yuki tokoro mix3 dango kingyo tapza hiyoko mix5 kai whale hyaku mochi mix clock'.split(' '); /* 26個目からはワールド6 */ STAGES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
@@ -304,18 +304,19 @@ function expand(evs) {
   const cues = [], notes = [];
   const firstOf = {}; evs.forEach(e => { firstOf[e.s] ??= e; });
   evs.forEach((e, ei) => {
-    e.notes = []; 
+    e.notes = [];
+    if (e.s === 'zura') { if (e.k === 'z') cues.push({ b: e.b - 1, s: 'zura' }); else if (e.d) cues.push({ b: e.b - 1, s: 'modo' }); return; } // ズラシの声
     const add = n => { n.ev = e; e.notes.push(n); notes.push(n); };
     if (e.s === 'whale') e.n.forEach(([o, l, a, r], i) => { cues.push({ b: e.b + o, s: 'call', p: a, len: l }); add({ b: e.b + e.gap + o, b2: e.b + e.gap + o + l, p: r, i }); });
     else if (e.k === 'h') e.n.forEach(([o, p], i) => { cues.push({ b: e.b + o, s: 'bell', p }); add({ b: e.b + 4 + o, p, i }); });
     else if (e.k === 'a') { [0, 1].forEach(o => cues.push({ b: e.b + o, s: 'toss' })); e.n.forEach((o, i) => { add({ b: e.b + o, i }); const d = e.iv[i], t = e.b + o; if (d === 2) cues.push({ b: t, s: 'piL' }); else if (d === 1) cues.push({ b: t, s: 'pi1' }); else if (d === 1.5) [0, .5, 1].forEach(q => cues.push({ b: t + q, s: q ? 'pi2' : 'pi1' })); else if (d === .5) [0, .25].forEach(q => cues.push({ b: t + q, s: 'pi2' })); }); }
-    else if (e.k === 'j') { const a = e.b + e.o; // 速い鈴の1拍前に「よっ！」。前の足が止まる拍と重なるなら半拍あと
+    else if (e.k === 'j') { const a = e.b + e.o; // 速い鈴の1拍前に「！」。前の足が止まる拍と重なるなら半拍あと
       if (e.d <= .5) { const p = evs[ei - 1], end = p && p.k === 'j' ? p.b + p.o + 4 * p.d : -9, r = a - 2 * e.d, y = end > r - 1.01 ? r - .5 : r - 1; if (y >= 0) cues.push({ b: y, s: 'yo', a }); }
       [-2, -1].forEach(q => cues.push({ b: a + q * e.d, s: 'rin' })); [0, 1, 2, 3].forEach(q => cues.push({ b: a + q * e.d, s: 'moku' })); add({ b: a, b2: a + 4 * e.d, i: 0 }); }
     else if (e.k === 'P' || e.k === 'S') { [0, 1].forEach(q => cues.push({ b: e.b + q, s: 'ton' })); const o = e.k === 'P' ? 3 : 2; [0, 1, 2].forEach(q => cues.push({ b: e.b + o + q / 3, s: 'ten' })); add({ b: e.b + 2, b2: e.b + o + 1, i: 0 }); }
     else if (e.k === 'Ga' || e.k === 'Gb') { cues.push({ b: e.b, s: 'see' }, { b: e.b + 1, s: 'noo' }); add({ b: e.b + 2, b2: e.b + 4, i: 0 }); }
     else if (e.k === 'Ml') { [0, 1].forEach(q => cues.push({ b: e.b + q, s: 'gogo' })); add({ b: e.b + 2, b2: e.b + 3.5, i: 0 }); }
-    else { const t = T[e.k], u = e.u || 1; t.cue.forEach(([o, s]) => { if (o >= 0 || e.b > 0) cues.push({ b: e.b + o * u, s }); }); t.hit.forEach((o, i) => add({ b: e.b + o * u, i })); }
+    else { const t = T[e.k], u = e.u || 1; t.cue.forEach(([o, s]) => { if (o >= 0 || e.b > 0) cues.push({ b: e.b + o * u, s }); }); t.hit.forEach((o, i) => add({ b: e.b + o * u, i })); if (t.hold) add({ b: e.b + t.hold[0], b2: e.b + t.hold[1], i: 0 }); }
   });
   cues.sort((a, b) => a.b - b.b); notes.sort((a, b) => a.b - b.b);
   return { evs, cues, notes };

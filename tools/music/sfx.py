@@ -113,12 +113,12 @@ S['awa']=norm(add((np.sin(2*np.pi*np.cumsum(420+620*np.linspace(0,1,int(.5*SR))*
 S['patan']=norm(add((bp(nz(.06),900,6000)*dec(.06,70),.7),(glide(320,130,.13,34)*dec(.13,24),.7),(cut(O('conh').get(.95,2),.14,.07),.45)),.66); S['pusu']=norm(add((sweep_nz(.4,3500,700)*dec(.4,6),.7),(glide(420,140,.3,7)*dec(.3,8),.3)),.45)
 # 集団ワールド
 def vo(f0s,d,F=((420,1900,2600),(700,1250,2500)),n=4,sp=.05): return sum(voice([(0,F[0]),(.35,F[1]),(1,F[1])],[(t,f*2**(k*sp-.07)) for t,f in f0s],d,[(0,0),(.05,1),(.6,.8),(1,0)]) for k in range(n))
-import seeno; _se,_no=seeno.seeno(); S['see']=norm(_se,.62); S['noo']=norm(_no,.62)
-S['yo']=norm(seeno.yo(),.68)
+
+
 S['koro']=norm(add((cut(O('t2').get(.9,3),.16,.08),.7),(bp(nz(.14),200,1400)*dec(.14,24),.5),(cut(O('clv').get(.7,-9),.08,.04),.35)),.55)
 S['gyuD']=norm(sum(np.sin(2*np.pi*np.cumsum(k*(95+22*np.sin(2*np.pi*7*T(2.6))))/SR)/k for k in(1,2,3,4))*(.6+.4*np.sin(2*np.pi*14*T(2.6)))*np.minimum(1,T(2.6)/.01),.26,.1); S['marD']=norm(add((glide(420,170,.12,30)*dec(.12,24),.8),(bp(nz(.05),600,4000)*dec(.05,70),.4)),.55)
 S['ponD']=norm(add((glide(180,640,.2,-6)*dec(.2,13),.8),(cut(O('conh').get(.95,5),.14,.07),.5),(cl(98,.3),.3)),.62); S['hopD']=norm(add((glide(240,520,.13,-9)*dec(.13,18),.8),(cut(O('conh').get(.9,2),.12,.06),.5)),.58)
-S['teke']=norm(add((cut(I('sham').get(74,.95),.2,.1),.8),(cut(O('agh').get(.9,2),.14,.08),.4)),.58); S['soya']=norm(seeno.soya(),.62)
+S['teke']=norm(add((cut(I('sham').get(74,.95),.2,.1),.8),(cut(O('agh').get(.9,2),.14,.08),.4)),.58); 
 S['shan']=norm(add((bp(nz(.05),1000,7000)*dec(.05,60),.6),(cut(O('tamb').get(.95,0),.18,.1),.6),(cut(I('sham').get(67,.9),.16,.08),.4)),.6)
 S['zak']=norm(add((bp(nz(.07),700,5000)*dec(.07,45),.7),(glide(180,80,.09,40)*dec(.09,34),.6)),.42); S['pipi']=norm(whistle(.14,lambda u:2100+0*u),.45); S['pipH']=norm(whistle(.2,lambda u:2500+500*u),.48); S['paa']=norm(add((cut(I('tpst').get(72,.95),.3,.12),.7),(cut(I('tpst').get(76,.95),.3,.12),.6)),.55); S['paH']=norm(add((cut(I('tpst').get(77,.95),.34,.12),.7),(cut(I('tpst').get(81,.95),.34,.12),.6)),.58)
 S['zakY']=norm(add((bp(nz(.08),600,6000)*dec(.08,42),.7),(glide(230,85,.11,36)*dec(.11,28),.8),(cut(O('ss2').get(.8,-2),.08,.04),.35)),.62)
@@ -127,6 +127,7 @@ S['tn_dango']=norm(add((cut(I('mar').get(79,.9),.7,.3),.7),(cut(I('hn').get(67,.
 S['sara']=norm(add((sweep_nz(.42,1500,5200)*np.minimum(1,T(.42)/.02)*np.exp(-T(.42)*5),.8),(glide(700,1100,.1,16)*dec(.1,26),.35),(cut(O('clv').get(.6,2),.06,.03),.3)),.5)
 S['koto']=norm(add((cut(O('clv').get(.95,-7),.12,.06),.8),(glide(520,300,.09,30)*dec(.09,34),.5)),.56); S['kyuu']=norm(add((vo([(0,520),(.4,860),(1,800)],.16,((300,2300,3000),(320,2100,2900)),n=2),.8),(cut(O('clv').get(.8,4),.07,.03),.35)),.56)
 S['zuru']=norm(add((cut(O('clv').get(.95,5),.06,.03),.7),(cut(O('ss2').get(.8,6),.06,.03),.4),(np.concatenate([np.zeros(int(.03*SR)),sweep_nz(.13,900,3200)*dec(.13,12)]),.55)),.62); S['tn_kappa']=norm(add((cut(I('vib').get(79,.9),.7,.3),.7),(cut(I('koto').get(79,.9),.7,.35),.45)),.5,.1)
+exec(open('/home/claude/mus/sfx2.py').read())
 S['tn_panda']=norm(add((cut(I('koto').get(79,.9),1.,.5),.7),(cut(I('mar').get(79,.8),.6,.3),.5)),.5,.1)
 # 押した音の音程。場面ごとに楽器が違う (基準はG5=79)
 def tn(k,m=79,d=1.1,g=.5): x=cut(I(k).get(m,.85),d,.5); return x*g
@@ -158,6 +159,7 @@ def jg(s):
 J={}
 J['j_bad']=jing(jf,132,1.6); J['j_ok']=jing(jo,120,1.8,dict(b=1.2,k=1.1)); J['j_great']=jing(jg,126,2,dict(b=1.2,k=1.2,tb=.8,st=.7,h=.6))
 for k,v in J.items(): S[k]=norm(v*.8,min(.8,np.abs(v).max()*.8),.3)
+exec(open('/home/claude/mus/sfx3.py').read())
 # スプライト
 pos={}; cur=int(.5*SR); buf=[np.zeros((cur,2),np.float32)]; buf[0][int(.1*SR)]=.95
 for k,x in S.items():
@@ -203,19 +205,20 @@ from themes7 import *
 for _n,(_f,_b) in FN.items(): L['p_'+_n]=loop(lambda s,b,_f=_f:_f(s,b,4,'A',lvl=1),_b,4,4,'p_'+_n,mix7,L7,S7)
 def p_panda(s,b): panda(s,b,4,'A',mel=0,lvl=1)
 L['p_panda']=loop(p_panda,136,4,4,'p_panda',mixpanda,LP,SP)
+exec(open('/home/claude/mus/loops2.py').read())
 from render import *
 from render3 import YB_
-HT=json.load(open('/home/claude/mus/hits.json')); BP=dict(kai=(116,4),mochi=(128,4),mix=(132,4),tako=(152,4),ashika=(116,4),clock=(264,7),mix2=(132,4),sento=(84,4),tokoro=(124,4),yuki=(YB_,4),mix3=(128,4),kaba=(132,4),maki=(112,4),yagi=(124,4),panda=(136,4),mix4=(128,4),dango=(120,4),kingyo=(126,4),hiyoko=(132,4),tapza=(108,4),mix5=(116,4),kappa=(118,4))
+HT=json.load(open('/home/claude/mus/hits.json')); BP=dict(kai=(116,4),mochi=(128,4),mix=(132,4),tako=(152,4),ashika=(116,4),clock=(264,7),mix2=(132,4),sento=(84,4),tokoro=(124,4),yuki=(YB_,4),mix3=(128,4),kaba=(132,4),maki=(112,4),yagi=(124,4),panda=(136,4),mix4=(128,4),dango=(120,4),kingyo=(126,4),hiyoko=(132,4),tapza=(108,4),mix5=(116,4),kappa=(118,4),**BP2)
 def lean(n,x):
     # 打つ場所に、うすい打楽器を足して曲のほうから寄り添う
     if n not in BP: return x
-    bp_,q=BP[n]; bars=len(YB_) if n=='yuki' else int(len(x)/SR*bp_/60/q)+1; s=Song(bp_,bars,q,1)
+    bp_,q=BP[n]; bars=len(bp_) if hasattr(bp_,'__len__') else int(len(x)/SR*bp_/60/q)+1; s=Song(bp_,bars,q,1)
     for h,h2,sc in HT[n]:
         if sc in('whale','hyaku','jizo','bijutsu','joya','hinode','yukifin','matsuri','daien'): continue
         t=h if h2 is None else h2; s.hit('a',O('ss1'),t,.6,hum=0); s.hit('a',O('shk'),t,.7,g=.5,hum=0); s.hit('a',O('k1'),t,.5,g=.45,hum=0)
     y=s.tr('a'); y=y/np.abs(y).max()*.11; m=min(len(x),len(y)); z=x.copy(); z[:m]+=y[:m]; return limit(z,.89)
 META={}
-for n,q in dict(kai='2',mochi='2',whale='2',hyaku='2',mix='2',tako='2',ashika='2',clock='2',jizo='2',mix2='2',sento='2',tokoro='2',yuki='2',bijutsu='2',mix3='2',kaba='2',maki='2',yagi='2',panda='2',mix4='2',dango='2',kingyo='2',hiyoko='2',tapza='2',mix5='2',kappa='2').items():
+for n,q in dict(kai='2',mochi='2',whale='2',hyaku='2',mix='2',tako='2',ashika='2',clock='2',jizo='2',mix2='2',sento='2',tokoro='2',yuki='2',bijutsu='2',mix3='2',kaba='2',maki='2',yagi='2',panda='2',mix4='2',dango='2',kingyo='2',hiyoko='2',tapza='2',mix5='2',kappa='2',**{k:'2' for k in BP2}).items():
     x,_=sf.read(f'/home/claude/mus/{n}.wav',dtype='float32'); x=lean(n,x); enc(lead(x),n,['-q:a',q]); META[n]=len(x)/SR
 CP.update(json.load(open('/home/claude/mus/ch.json'))); json.dump(dict(sfx=pos,loops=L,len=META,ch=CP),open('/home/claude/game/audio/map.json','w'))
 print(json.dumps(pos)); print(L)
