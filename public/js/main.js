@@ -176,6 +176,6 @@ $('dev').onclick = () => { if (setDev(1 - D.dev)) calOpen(); }; document.querySe
 $('calx').onclick = menu; document.querySelectorAll('.tocal').forEach(b => b.onclick = calOpen);
 document.querySelectorAll('.tocred').forEach(b => b.onclick = () => { mode = 'cred'; show('cred'); }); $('credx').onclick = menu;
 /* 動作確認用 */
-window.__game = { A, D, STAGES, get S() { return S; }, press, release, begin, start, finish, enter, menu, practice, show, get mode() { return mode; }, set b(v) { S.t0 = A.ctx.currentTime - S.tp.t(v); }, err: d => press(performance.now() + d) };
+window.__game = { toMove() { A.stop(.2); pick = -1; cal = null; mode = 'move'; show('move'); }, A, D, STAGES, get S() { return S; }, press, release, begin, start, finish, enter, menu, practice, show, get mode() { return mode; }, set b(v) { S.t0 = A.ctx.currentTime - S.tp.t(v); }, err: d => press(performance.now() + d) };
 show('title'); drawMenu(); frame(); document.fonts && document.fonts.load("34px 'RocknRoll One'", '最終月見台').then(() => drawMenu()).catch(() => {});
 }

@@ -1,0 +1,15 @@
+from render5 import *; from render4 import *
+def s_mix4():
+    N=54; mk=lambda:Song(128,N,4,6)
+    s=mk(); s.pat('hat',O('shk'),0,'x.o.x.o.x.o.xxxx',vel=.5); s.pat('kick',O('k1'),0,'X.....x.X...X.X.',vel=.7); kaba(s,4,8,'A',mel=2); crash(s,4,.35,'cr1'); mixkaba(s); widen(s,['str']); tot=lv(submix(s,LK,SK,1.6,pans=dict(gtr=-.2,rho=.3)))
+    s=mk(); maki(s,36,8,'B'); crash(s,36,.45); maki(s,164,4,'B',tr=2); crash(s,164,.6); mixmaki(s); widen(s,['clv']); tot+=lv(submix(s,LM,SM,1.3,duck=DM,pans=dict(clv=.35,gtr=-.25)))
+    s=mk(); yagi(s,68,8,'B'); crash(s,68,.45,'cr1'); yagi(s,180,4,'B',tr=2); crash(s,180,.55,'cr1'); mixyagi(s); widen(s,['str']); tot+=lv(submix(s,LG,SG,1.4,duck=DG))
+    s=mk(); panda(s,100,8,'A',mel=2); crash(s,100,.35,'cr1'); panda(s,148,4,'B',mel=2,tr=2); crash(s,148,.45,'cr1'); mixpanda(s); widen(s,['str']); tot+=lv(submix(s,LP,SP,1.5,pans=dict(gtr=-.2,rho=.3)))
+    s=mk(); kaba(s,132,4,'B',mel=2,tr=2); crash(s,132,.4,'cr1'); mixkaba(s); widen(s,['str']); tot+=lv(submix(s,LK,SK,1.6,pans=dict(gtr=-.2,rho=.3)))
+    s=mk(); cres(s,200,.7); s.pat('b',O('taiko'),196,'x...x...x...xxXX',vel=.6); reg(196,(50,57,62,66,69))
+    for q,m in enumerate((38,50,57,62,66,69,74,78,81,86)): s.note('harp',I('koto'),200+q*.18,m,7,.8)
+    for m in(50,57,62,66,69,74): s.note('str',I('vln') if m>55 else I('vlc'),200,m,8,.6,atk=.02,rel=1)
+    for m in(62,66,69,74,78): s.note('br',I('tp'),200,m,4,.8,rel=.3)
+    s.note('b2',I('tuba'),200,38,5,.95); s.hit('b2',O('taiko'),200,.95); crash(s,200,.8)
+    tot+=lv(submix(s,dict(b=.35,b2=1),dict(harp=.4,str=.4,br=.3,b2=.1,fx=.3),2.1),.8); out(master(tot),'mix4')
+if __name__=='__main__': s_mix4()
