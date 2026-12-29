@@ -54,7 +54,7 @@ const F = {
 "icon/192.png": "9cb281d1db29bbb4",
 "icon/512.png": "f249c68f0ef612c2",
 "icon/mask.png": "c09e0a533a2640a5",
-"index.html": "bcb5431388e48db6",
+"index.html": "f8b519d82289aae6",
 "js/app.js": "8927ae9cd7f700c7",
 "js/audio.js": "8ac3e4018e56e6d3",
 "js/charts.js": "15068c94c63bcf51",
