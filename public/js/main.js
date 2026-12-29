@@ -130,7 +130,7 @@ function release(ts, forced) {
 // まず説明と拍の図を見せて、押されてから練習を始める
 function explain(stage, i = 0) {
   if (!stage.prac) return begin(stage); hush(); S = null; A.stop(.2); A.hold = false; mode = 'how'; $('pbox').hidden = $('stop').hidden = true; const p = stage.prac[i]; const h = $('how'); h.style.setProperty('--sc', stage.color); h.style.setProperty('--si', stage.ink);
-  $('hstep').textContent = `${stage.name}　練習 ${i + 1} / ${stage.prac.length}`; $('hk').textContent = p.k; $('ht').innerHTML = p.t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); $('hfig').innerHTML = diagram(stage, p); $('hz').hidden = !p.ev.some(e => e.s === 'zura'); show('how');
+  $('hstep').textContent = `${stage.name}　練習 ${i + 1} / ${stage.prac.length}`; $('hk').textContent = p.k; $('ht').innerHTML = p.t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); $('hfig').innerHTML = diagram(stage, p); $('hh').hidden = !expand(p.ev.map(e => ({ ...e }))).notes.some(n => n.b2 != null); $('hw').textContent = [['裏', '裏＝拍のまん中'], ['16分', '16分＝1拍の4分の1'], ['3連', '3連＝1拍を3つに割る']].filter(w => (p.k + p.t).includes(w[0])).map(w => w[1]).join('　'); $('hz').hidden = !p.ev.some(e => e.s === 'zura'); show('how');
   $('hgo').onclick = async () => { $('hgo').onclick = null; await A.init(); A.sfx('ui'); if (mode === 'how') practice(stage, i); }; $('hskip').onclick = () => { D.seen[stage.id] = 1; store.save(); begin(stage); }; $('hback').onclick = menu;
 }
 function practice(stage, i = 0, keep) {
