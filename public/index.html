@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>ひと押し</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="聴いて、一回だけ押す。ボタンひとつのリズムゲーム。"><meta name="theme-color" content="#ffd23a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon/192.png"><link rel="apple-touch-icon" href="icon/180.png"><meta name="apple-mobile-web-app-title" content="ひと押し"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:'RocknRoll One';src:url(font/rocknroll.woff2) format('woff2');font-display:swap}@font-face{font-family:'Zen Kaku Gothic New';src:url(font/zen500.woff2) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:'Zen Kaku Gothic New';src:url(font/zen700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:light;--red:#e5422f;--ink:#2b1d2f;--pine:#17363a;--sun:#ffcf33;--paper:#fff3dc}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#ffd23a;color:var(--ink);font:500 16px/1.6 'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+h1,h2,.nm,.big,button,#stamp,#ptext{font-family:'RocknRoll One','Hiragino Maru Gothic ProN',sans-serif;font-weight:400}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0}
+button{font-size:16px;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:14px;min-height:46px;padding:8px 20px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px)}button:focus-visible,input:focus-visible{outline:4px solid #58b4c9;outline-offset:2px}
+.big{font-size:22px;padding:12px 34px;background:var(--sun);box-shadow:0 6px 0 var(--ink)}.big:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.scr{position:fixed;inset:0;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){.scr *{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="cv" aria-label="ゲーム画面"></canvas>
+
+<style>
+#title{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;background:none}
+#title h1{font-size:clamp(64px,min(19vw,21vh),150px);line-height:1;color:var(--paper);text-shadow:0 7px 0 var(--ink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;margin-top:min(5vh,40px)}
+#title p{color:var(--ink);font-weight:700;font-size:18px;margin-top:14px}#title .b{padding-bottom:min(2vh,16px)}#tmsg{min-height:1.6em}
+</style>
+<section class="scr" id="title"><div><h1>ひと押し</h1><p>聴いて、一回だけ押す。</p></div><div class="b"><button class="big" id="play">はじめる</button><p id="tmsg" style="color:var(--paper)">音が出ます。イヤホンがおすすめです。</p></div></section>
+
+<style>
+#menu{background:var(--pine);color:var(--paper);--t:clamp(60px,min((100dvh - 172px)/5,(100vw - 476px)/5),112px)}#menu>div{max-width:1200px;margin:auto}
+#menu header{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-bottom:18px}#menu h2{font-size:32px;line-height:1.1}#menu header .row{gap:8px}#devl{font-size:14px;font-weight:700}#menu header button{font-size:14px;padding:6px 14px;min-height:44px}
+.pickbox{display:grid;grid-template-columns:max-content minmax(260px,400px);justify-content:center;gap:28px 36px;align-items:center}
+#list{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:var(--t);gap:18px;overflow-x:auto;padding:20px;margin:-14px -18px -10px}
+#list li{display:grid;gap:12px;position:relative}#list li::before{content:"";position:absolute;left:50%;top:10%;bottom:5%;width:8px;margin-left:-4px;background:#2b5a5c;border-radius:4px}
+#list button{position:relative;width:100%;aspect-ratio:1;min-height:0;padding:0;border-width:4px;border-radius:22%;background:var(--sc);touch-action:manipulation}#list canvas{width:100%;height:100%;display:block;border-radius:17%}
+#list .mix{border-radius:50%;margin-bottom:8px}#list .mix canvas{border-radius:50%}#list .lock{border-color:#6d7f80}
+#list .on{outline:5px solid #ef5a3c;outline-offset:3px;z-index:1}#list button:focus-visible:not(.on){outline-offset:3px}
+#list .gold{border-width:6px;border-color:transparent;background:linear-gradient(var(--sc),var(--sc)) padding-box,linear-gradient(115deg,#d99a14,#ffd84a 28%,#fffbe0 46%,#ffd84a 62%,#d08e0c) 0 0/250% 100% border-box;box-shadow:0 0 14px 2px rgba(255,206,60,.85);animation:gl 2.6s linear infinite}
+#list .rainbow{border-width:6px;border-color:transparent;background:linear-gradient(var(--sc),var(--sc)) padding-box,conic-gradient(from var(--ra),#ff5a5a,#ffb03a,#ffee4a,#5ee07a,#4ac4ff,#9a7bff,#ff6ad0,#ff5a5a) border-box;box-shadow:0 0 16px 3px rgba(255,255,255,.6);animation:rb 4s linear infinite}
+@property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes rb{to{--ra:360deg}}@keyframes gl{from{background-position:0 0,125% 0}to{background-position:0 0,-125% 0}}
+#info{background:var(--sc);color:var(--si);border:4px solid var(--ink);border-radius:22px;overflow:hidden}#ipic{width:100%;height:auto;display:block;border-bottom:4px solid var(--ink)}#info .tx{padding:14px 18px 0}#info h3{font-family:'RocknRoll One',sans-serif;font-weight:400;font-size:25px;line-height:1.3}#ino{font-size:.72em;margin-right:.6em;opacity:.85}#isb{font-size:15px;min-height:3.2em}#ibp{font-size:15px;font-weight:700;min-height:1.6em}#info .row{padding:10px 18px 18px;gap:10px;min-height:86px}#go{font-size:20px;padding:8px 30px}
+@media(max-width:760px),(max-width:980px) and (orientation:portrait){#menu{padding-bottom:0;--t:clamp(50px,min((min(100vw,520px) - 88px)/5,(100dvh - 368px)/5),104px)}#menu header{margin-bottom:4px;gap:8px}#menu h2{font-size:22px}#menu header .row{flex-wrap:nowrap}#devl{display:none}#menu header button{padding:4px 11px;font-size:13px;border-width:2.5px}.pickbox{grid-template-columns:minmax(0,1fr);gap:10px}#list{gap:4px 11px;justify-content:safe center;padding:14px 18px;margin:-8px -18px -6px}#list li{gap:9px}#list .mix{margin-bottom:2px}
+#info{position:sticky;bottom:10px;z-index:2;display:grid;grid-template-columns:112px minmax(0,1fr);border-radius:18px;margin:4px -8px 10px}#ipic{height:100%;object-fit:cover;border:0;border-right:4px solid var(--ink)}#info .tx{padding:10px 14px}#info h3{font-size:18px}#isb{font-size:14px;line-height:1.45;min-height:2.9em}#ibp{font-size:14px}#info .row{grid-column:1/-1;border-top:4px solid var(--ink);padding:10px 12px 14px;flex-wrap:nowrap;min-height:76px}#info .row button{padding:8px 12px;font-size:14px;flex:1}#info #go{font-size:18px;flex:1.4;padding:6px}#isb{min-height:0}}
+@media(max-height:480px) and (min-width:600px){#menu{--t:clamp(42px,calc((100dvh - 156px)/5),80px);padding-top:10px;padding-bottom:4px}#menu header{margin-bottom:2px}#menu h2{font-size:22px}#list{gap:18px;padding:12px 18px;margin:-8px -18px}#list li{gap:8px}#list .mix{margin-bottom:0}#ipic{display:none}#info,.pickbox{align-self:center}#info{position:static;display:block;border:4px solid var(--ink);border-radius:20px;margin:0}}
+</style>
+<section class="scr" id="menu" hidden><div><header><h2>どれを押す？</h2><div class="row"><span id="devl">音の出口</span><button id="dev"></button><button class="tocal">音ズレ・設定</button><button class="tocred">制作</button></div></header><div class="pickbox"><ul id="list"></ul><div id="info"><canvas id="ipic" width="480" height="300" aria-hidden="true"></canvas><div class="tx" aria-live="polite"><h3><span id="ino"></span><span id="inm"></span></h3><p id="isb"></p><p id="ibp"></p></div><div class="row"><button class="big" id="go">遊ぶ</button><button id="gp">練習から</button><button id="g1">一発勝負</button></div></div></div></div></section>
+
+<style>
+#load{display:grid;place-content:center;gap:16px;background:var(--ink);color:var(--paper);text-align:center}#load h2{font-size:32px}#load div{width:min(320px,80vw);height:16px;border:3px solid var(--paper);border-radius:9px;overflow:hidden;margin:auto}#lb{display:block;height:100%;background:var(--sun);width:0}
+#pbox{position:fixed;left:0;right:0;top:max(14px,env(safe-area-inset-top));margin:auto;width:min(560px,calc(100% - 28px));background:var(--paper);border:4px solid var(--ink);border-radius:18px;padding:12px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;pointer-events:none}
+#pbox button{pointer-events:auto}#pstep{font-size:14px;font-weight:700;color:#a82a1f}#ptext{white-space:pre-line;font-size:17px;line-height:1.5;grid-column:1}#pbox #skip{grid-row:1/3;grid-column:2;font-size:14px;padding:6px 14px}#pcount{grid-column:1/-1;height:10px;border-radius:6px;background:#e2cfa6;overflow:hidden}#pcount i{display:block;height:100%;width:calc(var(--n,0)*100%);background:#58c08a;transition:width .1s}
+#pfit{grid-column:1/-1;font-size:14px;font-weight:700;color:#2c7a52}#pfit:empty{display:none}#stop{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:48px;height:48px;padding:0;border-radius:50%;opacity:.75;display:grid;place-content:center;grid-auto-flow:column;gap:5px}#stop i{width:6px;height:18px;background:var(--ink);border-radius:2px}
+#pause{position:fixed;inset:0;background:rgba(20,14,30,.8);display:grid;place-content:center;gap:14px;text-align:center;color:var(--paper)}#pause h2{font-size:34px}
+</style>
+<section class="scr" id="load" hidden><h2 id="ln"></h2><div><i id="lb"></i></div></section>
+<div id="pbox" hidden><span id="pstep"></span><span id="ptext"></span><button id="skip">本番へ</button><div id="pcount"></div><span id="pfit"></span></div>
+<button id="stop" hidden aria-label="一時停止"><i></i><i></i></button>
+<div id="pause" hidden><h2>ひと休み</h2><button class="big" id="resume">つづける</button><button id="retry">最初から</button><button id="quit">一覧へ</button></div>
+
+<style>
+#result{background:var(--sc);color:var(--si);display:grid;place-items:center}#result>div{width:min(860px,100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px 40px;align-items:center}
+#epi{width:100%;max-width:420px;height:auto;display:block;border:4px solid var(--ink);border-radius:20px;margin-bottom:14px}#rname{font-size:18px}#rsay{font-family:'RocknRoll One',sans-serif;font-size:clamp(22px,3vw,28px);line-height:1.4;margin:2px 0 0;text-wrap:balance;word-break:auto-phrase}
+#card{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:20px 22px;position:relative}#card .pt{font-size:88px;line-height:1;font-family:'RocknRoll One',sans-serif}#card .pt small{font-size:24px}#rnew{font-weight:700;color:#a82a1f}
+#stamp{background:var(--paper);pointer-events:none;position:absolute;right:14px;top:14px;white-space:nowrap;font-size:29px;line-height:1.1;color:#c02a1a;border:6px solid #c02a1a;border-radius:14px;padding:12px 14px;transform:rotate(9deg)}[data-rk="0"] #stamp{color:#666;border-color:#666}[data-rk="2"] #stamp{color:#6b4300;border-color:#d99a14;background:linear-gradient(115deg,#ffd84a,#fff6c4 45%,#ffc93a)}[data-rk="3"] #stamp{color:var(--ink);border-color:transparent;background:linear-gradient(#fffdf4,#fffdf4) padding-box,conic-gradient(from var(--ra),#ff5a5a,#ffb03a,#ffee4a,#5ee07a,#4ac4ff,#9a7bff,#ff6ad0,#ff5a5a) border-box;box-shadow:0 0 16px 2px rgba(255,170,210,.8)}.in #stamp{animation:st .35s .9s both cubic-bezier(.2,1.6,.4,1)}[data-rk="3"].in #stamp{animation:st .35s .9s both cubic-bezier(.2,1.6,.4,1),rb 4s linear infinite}@keyframes st{from{transform:rotate(-14deg) scale(3);opacity:0}}
+#rn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}#rn dt{font-size:13px}#rn dd{font-size:24px;font-family:'RocknRoll One',sans-serif;line-height:1.2}
+#hist{height:70px;display:flex;align-items:flex-end;gap:2px;border-bottom:3px solid var(--ink)}#hist i{flex:1;background:#e3a53a;border-radius:3px 3px 0 0}#hist i.j{background:#3f9d6e}.ax{display:flex;justify-content:space-between;font-size:13px}#rtip{font-size:14px;margin-top:6px}#fix{width:100%;margin-top:10px;background:#bfe6cf}
+#rgo{font-weight:700;margin-top:8px}#rgo:empty{display:none}#result .row{margin-top:16px}#result .tocal{background:transparent;color:inherit;border-color:currentColor}
+@media(max-width:700px){#result>div{grid-template-columns:minmax(0,1fr);gap:18px}#card .pt{font-size:72px}#stamp{font-size:23px;padding:10px 12px;top:-17px;right:8px}}
+</style>
+<section class="scr" id="result" hidden><div><div><canvas id="epi" width="600" height="480" aria-hidden="true"></canvas><h2 id="rname"></h2><p id="rsay"></p><p id="rgo"></p><div class="row"><button class="big" id="next">次のステージ</button><button class="big" id="again"></button><button id="back">一覧へ</button><button class="tocal">音ズレ調整</button></div></div>
+<div id="card"><span id="stamp"></span><div class="pt"><span id="rpt"></span><small>点</small></div><span id="rnew">自己ベスト</span><dl id="rn"></dl><div id="hist" aria-hidden="true"></div><div class="ax"><span>早い</span><span>ぴったり</span><span>遅い</span></div><p id="rtip"></p><button id="fix" hidden></button></div></div></section>
+
+<style>
+#cal,#cred{background:var(--sun)}#cal>div,#cred>div{max-width:620px;margin:auto;display:grid;gap:16px}#cal h2,#cred h2{font-size:32px}
+#pad{height:clamp(130px,26vh,210px);background:var(--red);color:var(--paper);font-size:26px;border-width:4px;border-radius:24px;touch-action:none;user-select:none;-webkit-user-select:none}#calr{font-weight:700;min-height:1.6em}
+#cal label{display:grid;grid-template-columns:7em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-weight:700;min-height:44px}#cal input[type=range]{width:100%;accent-color:var(--red);height:44px}#gz{width:28px;height:28px;accent-color:var(--red)}
+#pad{box-shadow:0 0 0 calc(var(--g,0)*16px) var(--paper)}#cal fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}#cal legend{font-weight:700;padding:0}#cal fieldset label{display:flex;gap:8px}#cal [type=radio]{width:24px;height:24px;accent-color:var(--red)}#cal select{font:700 16px "Zen Kaku Gothic New",sans-serif;min-height:46px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);padding:0 10px;width:100%}.nt{font-size:14px}#cred a{color:inherit}#cred li{margin-left:1.2em}
+</style>
+<section class="scr" id="cal" hidden><div><h2>音ズレ調整</h2><fieldset><legend>いまの音の出口</legend><label><input type="radio" name="dv" value="0">スピーカー・有線</label><label><input type="radio" name="dv" value="1">ワイヤレス</label></fieldset><p>「カッ」と聞こえた瞬間にたたきます。補正は、出口ごとに別々に覚えます。</p><button id="pad">たたく</button><p id="calr" aria-live="polite"></p>
+<label>ずれの補正<input type="range" id="off" min="-200" max="450" step="1"><span id="offv"></span></label><label>音量<input type="range" id="vol" min="0" max="100"><span></span></label><label>押した音<select id="snd"><option value="pre">拍にそろえる</option><option value="now">押した瞬間に鳴らす</option></select><span></span></label><p class="nt">「拍にそろえる」なら、少しずれて押しても音は曲の拍で鳴ります。ずれは画面の下のバーで分かります。</p><label>ずれの表示<input type="checkbox" id="gz"><span></span></label>
+<p>iPhoneで音が出ないときは、本体の消音モードを切ってください。</p><div><button class="big" id="calx">これでよし</button></div></div></section>
+<section class="scr" id="cred" hidden><div><h2>制作</h2><p>曲・絵・遊びは、このゲームのために作ったものです。曲の演奏には次の録音素材を使いました。</p><ul>
+<li>Virtuosity Drums、VSCO 2 Community Edition（Versilian Studios）— CC0</li><li>Big Rusty Drums、Growlybass、Black And Green Guitars（Karoryfer Samples）— CC0</li><li>Salamander Grand Piano（Alexander Holm）— <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a>（Jeff Learman）— <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li>FluidR3 GM（Frank Wen）、MIDI.js Soundfonts（Benjamin Gleitzman）— <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li></ul><p>いずれも音程・音色を加工しています。文字はRocknRoll OneとZen角ゴシックNew（SIL OFL）です。</p><p class="nt">版 <span id="ver">2026.12.29.1707</span></p><div><button class="big" id="credx">もどる</button></div></div></section>
+
+<script src="js/map.js"></script><script src="js/charts.js"></script><script src="js/audio.js"></script><script src="js/scenes.js"></script><script src="js/scenes2.js"></script><script src="js/scenes3.js"></script><script src="js/scenes4.js"></script><script src="js/scenes5.js"></script><script src="js/scenes6.js"></script><script src="js/main.js"></script><script src="js/app.js"></script>
+</body></html>

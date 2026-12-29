@@ -1,0 +1,6 @@
+{
+  // Cloudflare の設定。name はダッシュボードで付けるプロジェクト名と同じにすること
+  "name": "hitooshi",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
