@@ -47,17 +47,17 @@ const F = {
 "audio/whale.mp3": "d7237e51caae92aa",
 "audio/yagi.mp3": "1197d4412dfa7185",
 "audio/yuki.mp3": "a795bb54fbfd3b38",
-"font/rocknroll.woff2": "b610eab14c173cf9",
-"font/zen500.woff2": "b255cc370d1166bf",
-"font/zen700.woff2": "5c2ac2f17cfeddf3",
-"icon/180.png": "330a5639fe508984",
-"icon/192.png": "1a513af904ec37cf",
-"icon/512.png": "6b7e5e66fdf09224",
-"icon/mask.png": "e24d2f91a70effa0",
-"index.html": "74e88e5bc30b2ceb",
+"font/rocknroll.woff2": "504ced1459b185ae",
+"font/zen500.woff2": "8838e5e373ae2a52",
+"font/zen700.woff2": "41342075b1d5b56f",
+"icon/180.png": "6f3033c9ac175956",
+"icon/192.png": "9cb281d1db29bbb4",
+"icon/512.png": "f249c68f0ef612c2",
+"icon/mask.png": "c09e0a533a2640a5",
+"index.html": "34774b77133c557e",
 "js/app.js": "8927ae9cd7f700c7",
 "js/audio.js": "950743e61cb31626",
-"js/charts.js": "d42856058e5510a1",
+"js/charts.js": "15068c94c63bcf51",
 "js/main.js": "efed3bc59836b044",
 "js/map.js": "ee77e342cb2f766b",
 "js/move.js": "038bf79fc3abd897",
@@ -67,7 +67,7 @@ const F = {
 "js/scenes4.js": "d628f072296cd29d",
 "js/scenes5.js": "9c80ce1832cb3c98",
 "js/scenes6.js": "380e2998c2da6d2f",
-"manifest.json": "6a5db955d9d5bd88"
+"manifest.json": "7374376bf590fb22"
 };
 const C = 'hitooshi-files', root = new URL('./', location).href, key = p => root + p + '?h=' + F[p];
 // 届いた中身が一覧と同じか確かめてから入れる（公開直後に古いファイルが混ざるのを防ぐ）

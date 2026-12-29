@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>ひと押し</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="聴いて、一回だけ押す。ボタンひとつのリズムゲーム。"><meta name="theme-color" content="#ffd23a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon/192.png"><link rel="apple-touch-icon" href="icon/180.png"><meta name="apple-mobile-web-app-title" content="ひと押し"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<html lang="ja"><head><meta charset="utf-8"><title>ジャストン</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="聴いて、一回だけ押す。ボタンひとつのリズムゲーム。"><meta name="theme-color" content="#ffd23a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon/192.png"><link rel="apple-touch-icon" href="icon/180.png"><meta name="apple-mobile-web-app-title" content="ジャストン"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <style>
 @font-face{font-family:'RocknRoll One';src:url(font/rocknroll.woff2) format('woff2');font-display:swap}@font-face{font-family:'Zen Kaku Gothic New';src:url(font/zen500.woff2) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:'Zen Kaku Gothic New';src:url(font/zen700.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{color-scheme:light;--red:#e5422f;--ink:#2b1d2f;--pine:#17363a;--sun:#ffcf33;--paper:#fff3dc}
@@ -20,10 +20,10 @@ button:active{transform:translateY(2px)}button:focus-visible,input:focus-visible
 
 <style>
 #title{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;background:none}
-#title h1{font-size:clamp(64px,min(19vw,21vh),150px);line-height:1;color:var(--paper);text-shadow:0 7px 0 var(--ink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;margin-top:min(5vh,40px)}
+#title h1{white-space:nowrap;font-size:clamp(48px,min(17vw,21vh),150px);line-height:1;color:var(--paper);text-shadow:0 7px 0 var(--ink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;margin-top:min(5vh,40px)}
 #title p{color:var(--ink);font-weight:700;font-size:18px;margin-top:14px}#title .b{padding-bottom:min(2vh,16px)}#tmsg{min-height:1.6em}
 </style>
-<section class="scr" id="title"><div><h1>ひと押し</h1><p>聴いて、一回だけ押す。</p></div><div class="b"><button class="big" id="play">はじめる</button><p id="tmsg" style="color:var(--paper)">音が出ます。イヤホンがおすすめです。</p></div></section>
+<section class="scr" id="title"><div><h1>ジャストン</h1><p>聴いて、一回だけ押す。</p></div><div class="b"><button class="big" id="play">はじめる</button><p id="tmsg" style="color:var(--paper)">音が出ます。イヤホンがおすすめです。</p></div></section>
 
 <style>
 #menu{background:var(--pine);color:var(--paper);--t:clamp(60px,min((100dvh - 172px)/5,(100vw - 476px)/5),112px)}#menu>div{max-width:1200px;margin:auto}
@@ -80,7 +80,7 @@ button:active{transform:translateY(2px)}button:focus-visible,input:focus-visible
 <p>iPhoneで音が出ないときは、本体の消音モードを切ってください。</p><div><button class="big" id="calx">これでよし</button> <button id="mvopen">記録の引っ越し</button></div></div></section>
 <section class="scr" id="move" hidden><div><h2>記録の引っ越し</h2><p>点数と開いたステージを、別の場所に移します。</p><label for="mvo">ここの記録のコード</label><textarea id="mvo" readonly rows="3"></textarea><div class="row"><button class="big" id="mvc">コピー</button><span id="mvs" aria-live="polite"></span></div><label for="mvi">コードを貼って取りこむ</label><textarea id="mvi" rows="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HITO…"></textarea><div class="row"><button class="big" id="mvg">取りこむ</button><span id="mvr" aria-live="polite"></span></div><p class="nt">両方に記録があるステージは、良いほうが残ります。音ズレの設定は移りません。</p><div><button id="mvx">もどる</button></div></div></section>
 <section class="scr" id="cred" hidden><div><h2>制作</h2><p>曲・絵・遊びは、このゲームのために作ったものです。曲の演奏には次の録音素材を使いました。</p><ul>
-<li>Virtuosity Drums、VSCO 2 Community Edition（Versilian Studios）— CC0</li><li>Big Rusty Drums、Growlybass、Black And Green Guitars（Karoryfer Samples）— CC0</li><li>Salamander Grand Piano（Alexander Holm）— <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a>（Jeff Learman）— <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li>FluidR3 GM（Frank Wen）、MIDI.js Soundfonts（Benjamin Gleitzman）— <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li></ul><p>いずれも音程・音色を加工しています。文字はRocknRoll OneとZen角ゴシックNew（SIL OFL）です。</p><p class="nt">版 <span id="ver">2026.12.29.1713</span></p><div><button class="big" id="credx">もどる</button></div></div></section>
+<li>Virtuosity Drums、VSCO 2 Community Edition（Versilian Studios）— CC0</li><li>Big Rusty Drums、Growlybass、Black And Green Guitars（Karoryfer Samples）— CC0</li><li>Salamander Grand Piano（Alexander Holm）— <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a>（Jeff Learman）— <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li>FluidR3 GM（Frank Wen）、MIDI.js Soundfonts（Benjamin Gleitzman）— <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li></ul><p>いずれも音程・音色を加工しています。文字はRocknRoll OneとZen角ゴシックNew（SIL OFL）です。</p><p class="nt">版 <span id="ver">2026.12.29.1817</span></p><div><button class="big" id="credx">もどる</button></div></div></section>
 
 <script src="js/map.js"></script><script src="js/charts.js"></script><script src="js/audio.js"></script><script src="js/scenes.js"></script><script src="js/scenes2.js"></script><script src="js/scenes3.js"></script><script src="js/scenes4.js"></script><script src="js/scenes5.js"></script><script src="js/scenes6.js"></script><script src="js/main.js"></script><script src="js/move.js"></script><script src="js/app.js"></script>
 </body></html>

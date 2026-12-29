@@ -275,7 +275,7 @@ const STAGES = [
     color: '#d8892b', ink: '#2b1d2f',
     ev: [].concat(seq('dango', 4, 'n n a w n b w n a w n b', 'G'), seq('kingyo', 36, 'p q r q s r s q', 'E'), seq('hiyoko', 68, 'i m u o b j u o', 'H'), seq('tapza', 100, 's f w s f w f t', 'U'),
       seq('dango', 132, 'a w n b n w', 'G'), seq('tapza', 148, 's w f w', 'U'), seq('hiyoko', 164, 'i m u o', 'H'), seq('kingyo', 180, 's r s q', 'E'), [{ s: 'daien', k: 'daien', b: 197 }]),
-    say: { bad: '「アンコールは、またこんど」', ok: '「客席も、いっしょにずれてた」', good: '「全員、整列。礼」', max: '「ひと押しが、みんなの一歩になった」' } },
+    say: { bad: '「アンコールは、またこんど」', ok: '「客席も、いっしょにずれてた」', good: '「全員、整列。礼」', max: '「みんなの『ジャスト』が、トンと鳴った」' } },
 ];
 T.joya = { cue: [[0, 'kati'], [1, 'kati'], [2, 'kati']], hit: [3] };
 T.fin = { cue: [[0, 'don'], [1, 'don']], hit: [] };
