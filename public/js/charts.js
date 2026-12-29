@@ -253,7 +253,7 @@ const STAGES = [
     color: '#8a6fb0', ink: '#ffffff',
     ev: seq('dango', 16, 'n n n n a n n n n a n n a ' + 'n w n w b n w a n n w b n ' + 'w w a b n n w w a b n w ' + 'a b w n a w w n n b w n ' + 'b w w a b n w w w a b ', 'G'),
     prac: [
-      { t: '「コロッ」で岩が来る。\n次の拍で、みんなといっしょに跳ぶ。', ev: seq('dango', 0, 'n n n n n n n n', 'G') },
+      { t: '「コロッ」で岩が落ちてくる。\n目の前に着く拍で、みんなと跳ぶ。', ev: seq('dango', 0, 'n n n n n n n n', 'G') },
       { t: '「せー、の」の次の拍で押して丸まる。\n2拍ころがって、離して開く。', ev: seq('dango', 0, 'a n n a n n', 'G') },
       { t: '「コロコロコロ」は連続の岩。\n仲間が順に跳ぶ。1拍半で自分の番。', ev: seq('dango', 0, 'w n w n w n w n', 'G') }],
     say: { bad: '「だれか、ひとり、まだ丸い」', ok: '「だいたい全員、いる。よし」', good: '「せまい道ほど、息が合うな」', max: '「四ひきで、ひとつの玉だった」' } },
