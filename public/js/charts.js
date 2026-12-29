@@ -292,6 +292,11 @@ T.fin = { cue: [[0, 'don'], [1, 'don']], hit: [] };
 T.hinode = { cue: [[0, 'rin'], [1, 'rin'], [2, 'rin']], hit: [3] };
 T.end = { cue: [[0, 'pound'], [0, 'oni']], hit: [] };
 
+// リミックスの中の「歌う高さ」を、そのとき鳴っている和音に合わせる
+if (typeof AMAP !== 'undefined') { const ch = AMAP.ch.mix, at = b => { let k = ch[0][1]; for (const q of ch) if (q[0] <= b + .01) k = q[1]; return k.map(m => m % 12); };
+  const near = (p, b, len = 0) => { let ok = at(b); for (let t = b + 1; t < b + len; t++) { const w = ok.filter(x => at(t).includes(x)); if (w.length) ok = w; } let r = p, d = 99; for (let m = p - 5; m <= p + 6; m++) if (ok.includes(m % 12) && Math.abs(m - p) < d) { d = Math.abs(m - p); r = m; } return r; };
+  for (const e of STAGES.find(s => s.id === 'mix').ev) if (e.s === 'whale') e.n = e.n.map(([o, l, a, r]) => [o, l, near(a, e.b + o, l), near(r, e.b + e.gap + o, l)]); else if (e.s === 'hyaku') e.n = e.n.map(([o, p]) => [o, near(p, e.b + o)]); }
+
 // 並び順。5つで1列、下から上へ
 const ORDER = 'kaba maki yagi panda mix4 jizo ashika kappa tako mix2 sento bijutsu yuki tokoro mix3 dango kingyo tapza hiyoko mix5 kai whale hyaku mochi mix clock'.split(' '); /* 26個目からはワールド6 */ STAGES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 // 譜面を、鳴らす音 cues と、押す場所 notes にひらく

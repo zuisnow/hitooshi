@@ -6,7 +6,7 @@ const D = store.d; A.vol = D.vol; if (!D.offs) { D.dev = D.off > 70 ? 1 : 0; D.o
 // 押した音は、押してから鳴らすと指と機器の遅れぶん必ずずれて聞こえる。だから拍の位置に先に置いておき、押さなかったら途中で消す
 if (D.snd !== 'now') D.snd = 'pre'; const early = () => D.snd !== 'now';
 // 曲に負けやすい合図は大きめに鳴らす（曲と合図の音量差を測って決めた値）
-const CG = {"kero":1.23,"buun":1.74,"kyun":1.46,"gogo":1.74,"dosu":1.65,"chirin":1.09,"hane":1.74,"don":1.49,"rin":1.74,"toss":1.74,"koto":1.73,"slide":1.39,"slideq":1.27,"cork":1.08,"oke":1.74,"pocha":1.41,"okeH":1.39,"rinY":1.74,"hyu":1.33,"mok":1.74,"ton":1.74,"ten":1.74,"man":1.74,"kid":1.74,"gran":1.74,"dash":1.45,"call":1.43,"pound":1.42,"kati":1.52,"kane":1.74,"koro":1.74,"teke":1.3,"tapA":1.74,"tapB":1.69,"zak":1.69,"paa":1.5,"paH":1.25,"cog1":1.67,"cog2":1.44,"cogR":1.74};
+const CG = {"kero":1.21,"buun":1.74,"kyun":1.41,"gogo":1.74,"dosu":1.6,"chirin":1.09,"hane":1.74,"don":1.73,"rin":1.74,"toss":1.74,"koto":1.71,"slide":1.39,"slideq":1.49,"cork":1.08,"oke":1.74,"pocha":1.41,"okeH":1.42,"rinY":1.74,"hyu":1.34,"mok":1.74,"ton":1.74,"ten":1.74,"koro":1.74,"teke":1.28,"tapA":1.74,"tapB":1.49,"zak":1.74,"paa":1.5,"paH":1.24,"man":1.74,"kid":1.74,"gran":1.74,"dash":1.44,"call":1.51,"pound":1.42,"kati":1.74,"kane":1.74,"cog1":1.67,"cog2":1.44,"cogR":1.74};
 const hush = () => { if (!S || !A.ctx) return; const t = beatOf(A.ctx.currentTime) - .1; for (const q of S.cues) if (q.h && q.b > t) q.h.stop(); for (const n of S.notes) if (n.b > t && n.q) cut(n); };
 const cut = n => { n.h && n.h.stop(); (n.hs || []).forEach(h => h && h.stop()); };
 const RANK = ['TRY AGAIN', 'NO BAD', 'GREAT', 'PERFECT'], RKEY = ['bad', 'ok', 'good', 'max'];
