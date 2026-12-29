@@ -1,4 +1,4 @@
-// ワールド6〜10。ズラシ：札が出たあと、フレーズがまるごと半拍（または16分）うしろへずれる
+// ワールド6〜10。ズラシは○○2だけに入れる。ズラシ：札が出たあと、フレーズがまるごと半拍（または16分）うしろへずれる
 // 新しい場面の型。hold は [押す, 離す]
 const LN = {}; const def = (pre, o) => { for (const [k, [cue, hit, len, hold]] of Object.entries(o)) { T[pre + k] = { cue, hit: hit || [], hold }; LN[pre + k] = len; } };
 const at3 = (n, ...bs) => bs.map((b, i) => [b, Array.isArray(n) ? n[Math.min(i, n.length - 1)] : n]);
@@ -23,7 +23,7 @@ for (const n of [6, 7, 8, 9, 10]) T['fin' + n] = { cue: at3('don', 0, 1, 2), hit
 const LENof = (pre, w) => LN[pre + w] ?? (/[CGEHU]/.test(pre) ? L4[pre + w] || 4 : LEN[w]);
 const sq = (s, from, row, pre) => { let b = from; return row.trim().split(/\s+/).map(w => { const e = { s, k: pre === 't' && w !== 't' ? w : pre + w, b }; b += LENof(pre, w); return e; }); };
 // [始まり, 終わり, ずらす量] のあいだの譜面を、うしろへずらす
-const zz = (ev, spans) => { const o = ev.map(e => { const z = spans.find(([a, b]) => e.b >= a && e.b < b); return z ? { ...e, b: e.b + z[2], z: z[2] } : e; }); for (const [a, b, d] of spans) { o.push({ s: 'zura', k: 'z', b: a + d, d }); if (ev.some(e => e.b >= b)) o.push({ s: 'zura', k: 'm', b, d }); } return o.sort((p, q) => p.b - q.b); };
+const zz = (ev, spans) => { const o = ev.map(e => { const z = spans.find(([a, b]) => e.b >= a && e.b < b); return z ? { ...e, b: e.b + z[2], z: z[2] } : e; }); for (const [a, b, d] of spans) { o.push({ s: 'zura', k: 'z', b: a + d, d }); o.push({ s: 'zura', k: 'm', b, d: ev.some(e => e.b >= b) ? d : 0 }); } return o.sort((p, q) => p.b - q.b); };
 const PF = { kaba: 'K', maki: 'M', yagi: 'Y', panda: 'N', kappa: 'C', sento: '', bijutsu: 'b', yuki: 'y', tokoro: 't', dango: 'G', kingyo: 'E', tapza: 'U', hiyoko: 'H', roket: 'R', kani: 'V', ninja: 'F', daruma: 'D', yaki: 'A', kame: 'I', bou: 'J', tanuki: 'X', ahiru: 'P', rakko: 'Q', hebi: 'W', shishi: 'Z', fugu: 'S', hamu: 'O' };
 const S2 = (s, from, row) => sq(s, from, row, PF[s]);
 // 曲の終わり（to）まで、後半のことばを順番を変えながら続ける
@@ -37,20 +37,20 @@ two_('kaba', { sub: '夜のプール。途中から、返す拍が半拍ずれ�
   prac: [{ ev: S2('kaba', 0, 'u k k d u') }, { ev: zz(S2('kaba', 0, 'u u u k k'), [[8, 16, .5]]) }],
   say: { bad: '「夜のほうが、水、こわい」', ok: '「半分は、浮いてたよ」', good: '「おとなの返し方だねえ」', max: '「月まで、とんとん、いった」' } });
 STAGES.push({ id: 'roket', name: 'ねこのロケット基地', sub: '3つ数えた間かくのまま、発射する', bpm: 126, bpb: 4, end: 182, scene: 'roket', loop: 16, color: '#3b4fa8', ink: '#ffffff',
-  ev: zz(SF('roket', 'a a a a a b a b ' + 'c c a b c c b d a c c ' + 'b c c d b c c c c a b d ' + 'c c b d c c b b c c d a ' + 'b c c d b c c c c b d d'), [[80, 96, .5], [128, 144, .5]]),
+  ev: SF('roket', 'a a a a a b a b ' + 'c c a b c c b d a c c ' + 'b c c d b c c c c a b d ' + 'c c b d c c b b c c d a ' + 'b c c d b c c c c b d d'),
   prac: [{ ev: S2('roket', 0, 'a a a a') }, { ev: S2('roket', 0, 'b b a b') }, { ev: S2('roket', 0, 'c c b c c d') }],
   say: { bad: '「また、池に落ちたにゃ」', ok: '「大気けんは、ぬけたにゃ」', good: '「軌道、ぴったり」', max: '「月の裏がわにも、肉球のあと」' } });
 STAGES.push({ id: 'ahiru', name: 'アヒルの交通整理', sub: '車を止める。小節の頭を、待たずに入る', bpm: 120, bpb: 4, end: 182, scene: 'ahiru', loop: 16, color: '#f0b92e', ink: '#2b1d2f',
-  ev: zz(SF('ahiru', 'a a a b a a b b ' + 'c a c b c c b a ' + 'd a d b c d b b ' + 'c d b c d d c b'), [[80, 96, .5], [144, 160, .5]]),
+  ev: SF('ahiru', 'a a a b a a b b ' + 'c a c b c c b a ' + 'd a d b c d b b ' + 'c d b c d d c b'),
   prac: [{ ev: S2('ahiru', 0, 'a a a a') }, { ev: S2('ahiru', 0, 'b b b b') }, { ev: S2('ahiru', 0, 'c d c d') }],
   say: { bad: '「交差点が、池になった」', ok: '「ガーガー、よし。だいたいよし」', good: '「信号より、信用できる」', max: '「町じゅうの車が、おじぎした」' } });
 /* ---------- ワールド7：3連と16分 ---------- */
 STAGES.push({ id: 'rakko', name: 'ラッコの貝わり', sub: '母さんがたたいた数だけ、おなかの上でたたく', bpm: 118, bpb: 4, end: 182, scene: 'rakko', loop: 16, color: '#3aa6b8', ink: '#ffffff',
-  ev: zz(SF('rakko', 'a a b a a b c b a a c ' + 'd b c a a d e b c ' + 'e d c a a e d d ' + 'c e a a d c e'), [[80, 96, .5], [136, 152, .25]]),
+  ev: SF('rakko', 'a a b a a b c b a a c ' + 'd b c a a d e b c ' + 'e d c a a e d d ' + 'c e a a d c e'),
   prac: [{ ev: S2('rakko', 0, 'a a b a a b') }, { ev: S2('rakko', 0, 'c c d d') }, { ev: S2('rakko', 0, 'e b e b') }],
   say: { bad: '「おなかを、たたいただけ」', ok: '「ふたつ割れて、ひとつ流れた」', good: '「波のほうが、ついてきた」', max: '「真珠まで、出てきちゃった」' } });
 STAGES.push({ id: 'kani', name: 'カニの床屋', sub: '1拍を3つに割って、チョキチョキ切る', bpm: 116, bpb: 4, end: 182, scene: 'kani', loop: 16, color: '#e0644a', ink: '#ffffff',
-  ev: zz(SF('kani', 'a a b b a a a b b ' + 'c c a b b c c d a ' + 'd b c a c b d b b c b ' + 'c c d c b a d c c d ' + 'b c d c c a d d d b c'), [[96, 112, 1 / 3]]),
+  ev: SF('kani', 'a a b b a a a b b ' + 'c c a b b c c d a ' + 'd b c a c b d b b c b ' + 'c c d c b a d c c d ' + 'b c d c c a d d d b c'),
   prac: [{ ev: S2('kani', 0, 'a a a a') }, { ev: S2('kani', 0, 'b b b b b b b b') }, { ev: S2('kani', 0, 'c b c b c c a') }],
   say: { bad: '「耳は、切ってないよ。たぶん」', ok: '「帽子をかぶれば、平気さ」', good: '「お客さん、風が似合うね」', max: '「毛のほうが、列にならんだ」' } });
 two_('ashika', { sub: '夜の海のショー。笛のあとが、もっと細かい', bpm: 130, tint: '#7f8fe8', color: '#2f55b8', ink: '#ffffff',
@@ -59,29 +59,29 @@ two_('ashika', { sub: '夜の海のショー。笛のあとが、もっと細か
   prac: [{ ev: ashika(0, 16, [[1, .5, .5, 1, .5, .5, 1, 1, 2]]) }, { ev: ashika(0, 16, [[1.5, .5, 1.5, .5, 1, 1, 1, 1]]) }],
   say: { bad: '「ボール、どこ。くらい」', ok: '「お客さんは、星だと思ってる」', good: '「魚、箱ごとあげよう」', max: '「灯台が、よけて光った」' } });
 STAGES.push({ id: 'ninja', name: '忍者ガエル', sub: '右の手裏剣は表、左の手裏剣は裏ではじく', bpm: 134, bpb: 4, end: 182, scene: 'ninja', loop: 16, color: '#3f8f5f', ink: '#ffffff',
-  ev: zz(SF('ninja', 'r r r r l l r l r r l r r l l r ' + 'd r l r s d l r d s l l ' + 'x r l d d x s r l l d ' + 's x d d l r x s d l ' + 'x d l s d d x l l s'), [[80, 96, .5], [128, 144, .5]]),
+  ev: SF('ninja', 'r r r r l l r l r r l r r l l r ' + 'd r l r s d l r d s l l ' + 'x r l d d x s r l l d ' + 's x d d l r x s d l ' + 'x d l s d d x l l s'),
   prac: [{ ev: S2('ninja', 0, 'r r r r l l l l') }, { ev: S2('ninja', 0, 'd r d l d r d l') }, { ev: S2('ninja', 0, 's r l s x') }],
   say: { bad: '「おでこは、的ではない」', ok: '「三本に二本。まあ、忍べた」', good: '「うしろにも、目があるケロ」', max: '「手裏剣が、弟子入りした」' } });
 /* ---------- ワールド8：速さと、3つ取り ---------- */
 STAGES.push({ id: 'hebi', name: 'へびの壺', sub: '高い笛は表で、低い笛は裏で、へびが伸びる', bpm: 124, bpb: 4, end: 182, scene: 'hebi', loop: 16, color: '#b8582e', ink: '#ffffff',
-  ev: zz(SF('hebi', 'a a b a b b a b ' + 'c a d b c b d a ' + 'd d c b a d c d ' + 'c d b c d a d c'), [[96, 112, .5]]),
+  ev: SF('hebi', 'a a b a b b a b ' + 'c a d b c b d a ' + 'd d c b a d c d ' + 'c d b c d a d c'),
   prac: [{ ev: S2('hebi', 0, 'a a a a') }, { ev: S2('hebi', 0, 'b b a b') }, { ev: S2('hebi', 0, 'c d c d') }],
   say: { bad: '「へびが、結び目になった」', ok: '「壺から、顔だけは出た」', good: '「しっぽまで、のってたね」', max: '「笛のほうが、踊りだした」' } });
 STAGES.push({ id: 'daruma', name: 'だるまの大縄', sub: '合図の数で、縄の回る速さが変わる', bpm: 128, bpb: 4, end: 182, scene: 'daruma', loop: 16, color: '#d8392e', ink: '#ffffff',
-  ev: zz(SF('daruma', 'a a a b a b a b ' + 'c c a c b c b c ' + 'r b c c a c b r ' + 'c c b b c a c r ' + 'b c b c c b c b'), [[84, 104, .5], [116, 136, .5]]),
-  prac: [{ ev: S2('daruma', 0, 'a a b b') }, { ev: S2('daruma', 0, 'c c c c') }, { ev: zz(S2('daruma', 0, 'b r b r'), [[8, 16, .5]]) }],
+  ev: SF('daruma', 'a a a b a b a b ' + 'c c a c b c b c ' + 'r b c c a c b r ' + 'c c b b c a c r ' + 'b c b c c b c b'),
+  prac: [{ ev: S2('daruma', 0, 'a a b b') }, { ev: S2('daruma', 0, 'c c c c') }, { ev: S2('daruma', 0, 'b r b r') }],
   say: { bad: '「七回ころんだ。あと一回」', ok: '「手も足もないのに、えらい」', good: '「縄のほうが、目を回した」', max: '「両目とも、入れておこう」' } });
 two_('dango', { sub: '岩の谷。せーのと岩が、ずれて来る', bpm: 134, tint: '#ff9f8f', color: '#a8453f', ink: '#ffffff',
   ev: zz(SF('dango', 'n w w a w n n a w ' + 'a w w n a w a w ' + 'w a n w w a a w n ' + 'a w a w n a w w a ' + 'w w a a n w a w w w'), [[48, 64, .5], [96, 112, .5], [144, 160, .5]]),
   prac: [{ ev: S2('dango', 0, 'w w a w w a') }, { ev: zz(S2('dango', 0, 'n n a n w a'), [[8, 16, .5]]) }],
   say: { bad: '「谷が、ひとつ増えた」', ok: '「番号！　……三！」', good: '「岩が、道をゆずったな」', max: '「四ひきとも、傷ひとつなし」' } });
 STAGES.push({ id: 'yaki', name: 'はりねずみのたこ焼き', sub: '焼ける音の間かくどおりに、くるっと返す', bpm: 120, bpb: 4, end: 182, scene: 'yaki', loop: 16, color: '#e08a2e', ink: '#2b1d2f',
-  ev: zz(SF('yaki', 'a a b b b e a ' + 'c b d a d b ' + 'c c d b d d ' + 'a d d c b b b d ' + 'c d d a c'), [[104, 112, .5], [128, 144, .5]]),
+  ev: SF('yaki', 'a a b b b e a ' + 'c b d a d b ' + 'c c d b d d ' + 'a d d c b b b d ' + 'c d d a c'),
   prac: [{ ev: S2('yaki', 0, 'a a') }, { ev: S2('yaki', 0, 'b b b e') }, { ev: S2('yaki', 0, 'c d d') }],
   say: { bad: '「炭になったのは、おまけだよ」', ok: '「中は、とろとろ。外も」', good: '「針より、手が速いねえ」', max: '「たこが、よろこんで入ってる」' } });
 /* ---------- ワールド9：3拍で回る ---------- */
 STAGES.push({ id: 'shishi', name: '獅子舞の歯がため', sub: '2拍を、2つにも3つにも4つにも割る', bpm: 132, bpb: 4, end: 182, scene: 'shishi', loop: 16, color: '#c8322e', ink: '#ffffff',
-  ev: zz(SF('shishi', 'a a c c b b a b ' + 'c b a b c b b c ' + 'b a c b b c a b ' + 'c b c b a b c b'), [[96, 112, .5], [144, 156, .5]]),
+  ev: SF('shishi', 'a a c c b b a b ' + 'c b a b c b b c ' + 'b a c b b c a b ' + 'c b c b a b c b'),
   prac: [{ ev: S2('shishi', 0, 'a a c c') }, { ev: S2('shishi', 0, 'b b b b') }, { ev: S2('shishi', 0, 'a b c b') }],
   say: { bad: '「頭をかむ前に、舌をかんだ」', ok: '「福は、半分こぼれたよ」', good: '「歯の音で、年が明けたね」', max: '「中の人も、泣いていた」' } });
 STAGES.push({ id: 'kame', name: 'カメレオンの昼ごはん', sub: '3拍で回る虫を、舌でつかまえる', bpm: 138, bpb: 4, end: 182, scene: 'kame', loop: 12, color: '#4a9f4a', ink: '#ffffff',
@@ -89,21 +89,21 @@ STAGES.push({ id: 'kame', name: 'カメレオンの昼ごはん', sub: '3拍で�
   prac: [{ ev: S2('kame', 0, 'n n n') }, { ev: S2('kame', 0, 't t t t') }, { ev: S2('kame', 0, 'q q q q n') }],
   say: { bad: '「きょうは、空気がごはん」', ok: '「腹、五分目。色も、五分目」', good: '「舌が、巻き尺みたいだった」', max: '「虫のほうが、入ってきた」' } });
 STAGES.push({ id: 'fugu', name: 'フグの風船', sub: 'あわの数だけふくらんで、裏でしぼむ', bpm: 126, bpb: 4, end: 182, scene: 'fugu', loop: 16, color: '#2f7fc0', ink: '#ffffff',
-  ev: zz(SF('fugu', 'a a b a b b d d a ' + 'c b c d d a c b ' + 'c c d d b a c d d ' + 'b c d d c a b c'), [[80, 96, .5], [136, 152, .5]]),
+  ev: SF('fugu', 'a a b a b b d d a ' + 'c b c d d a c b ' + 'c c d d b a c d d ' + 'b c d d c a b c'),
   prac: [{ ev: S2('fugu', 0, 'a a a a') }, { ev: S2('fugu', 0, 'b b b b') }, { ev: S2('fugu', 0, 'c d d c d d') }],
   say: { bad: '「しぼんだまま、海の底」', ok: '「まあるく、なりかけた」', good: '「うちわになるのは、早いね」', max: '「海が、ひとつ、ふくらんだ」' } });
 STAGES.push({ id: 'bou', name: 'ペンギンの棒高跳び', sub: '棒をついて押し、てっぺんで離す', bpm: 124, bpb: 4, end: 182, scene: 'bou', loop: 12, color: '#2f9fc8', ink: '#ffffff',
-  ev: zz(SF('bou', 'a c c b b c c a ' + 'b b c c a b c ' + 'b c b a c c b ' + 'b b a b c c a c ' + 'b a b b a c c c b b'), [[78, 90, .5], [118, 134, .5]]),
+  ev: SF('bou', 'a c c b b c c a ' + 'b b c c a b c ' + 'b c b a c c b ' + 'b b a b c c a c ' + 'b a b b a c c c b b'),
   prac: [{ ev: S2('bou', 0, 'a a') }, { ev: S2('bou', 0, 'b b b') }, { ev: S2('bou', 0, 'c c b c c') }],
   say: { bad: '「棒だけ、こえたね」', ok: '「おしりが、すこし、さわった」', good: '「飛べない鳥とは、言わせない」', max: '「審判が、バーを見失った」' } });
 /* ---------- ワールド10：ぜんぶ ---------- */
 STAGES.push({ id: 'tanuki', name: 'たぬきの腹つづみ', sub: '目ではなく耳で。16分まじりの節をまねる', bpm: 112, bpb: 4, end: 182, scene: 'tanuki', loop: 16, color: '#8a5a34', ink: '#ffffff',
-  ev: zz(SF('tanuki', 'a a f f b ' + 'c b f g c ' + 'd e g g b ' + 'e d f g e ' + 'd g g e d'), [[96, 112, .25]]),
+  ev: SF('tanuki', 'a a f f b ' + 'c b f g c ' + 'd e g g b ' + 'e d f g e ' + 'd g g e d'),
   prac: [{ ev: S2('tanuki', 0, 'a a') }, { ev: S2('tanuki', 0, 'b f f') }, { ev: S2('tanuki', 0, 'c g g') }],
   say: { bad: '「それは、おなかの虫だね」', ok: '「三こ山むこうまで、聞こえた」', good: '「ぽんと鳴って、月が出た」', max: '「化けたのは、太鼓のほうさ」' } });
 const HB = Array.from({ length: 48 }, (_, i) => +(i < 4 ? 122 : i < 16 ? 122 + (i - 4) * 2.5 : i < 24 ? 152 - (i - 16) * 4.5 : i < 42 ? 116 + (i - 24) * 3.2 : 173.6).toFixed(3));
 STAGES.push({ id: 'hamu', name: 'ハムスターのトロッコ', sub: '下って速く、上って遅く。レールの切れ目を跳ぶ', bpm: 122, bpms: HB, bpb: 4, end: 182, scene: 'hamu', loop: 16, color: '#a8683a', ink: '#ffffff',
-  ev: zz(SF('hamu', 'a a b a c c d b c c ' + 'd b c c a d b c c d ' + 'b d c c b d c c c c ' + 'd b c c d d b c c'), [[112, 128, .5]]),
+  ev: SF('hamu', 'a a b a c c d b c c ' + 'd b c c a d b c c d ' + 'b d c c b d c c c c ' + 'd b c c d d b c c'),
   prac: [{ ev: S2('hamu', 0, 'a a b b') }, { ev: S2('hamu', 0, 'c c a c c b') }, { ev: S2('hamu', 0, 'd d d d') }],
   say: { bad: '「トロッコだけ、先に着いた」', ok: '「ほっぺの種は、無事だった」', good: '「坂の気もちが、わかるんだね」', max: '「レールが、あとから敷かれた」' } });
 two_('tokoro', { sub: '祭りの夜。ためるひまもなく、ずれて来る', bpm: 136, tint: '#d08fd8', color: '#8a3f9f', ink: '#ffffff',
@@ -120,7 +120,7 @@ const mk = (n, name, sub, bpm, ev, o) => STAGES.push({ id: 'mix' + n, name, sub,
 const F_ = (n, b = 197) => [{ s: 'fin' + n, k: 'fin' + n, b }], t2 = (tint, ev) => ev.map(e => ({ ...e, tint }));
 const TI = id => base(id).tint;
 mk(6, '宵の口リミックス', 'ワールド6の4つが、続けて来る', 138, [].concat(clock(4, 'L D L T D L D T', .5), t2(TI('kaba2'), S2('kaba', 36, 'u k k d f k k u d')), S2('roket', 68, 'a b c c d b c c a'), S2('ahiru', 100, 'a b c d b c d'),
-  clock(132, 'D T L D', .5), zz(S2('ahiru', 148, 'a c d a'), [[148, 163, .5]]), S2('roket', 164, 'c c b d c c'), t2(TI('kaba2'), S2('kaba', 180, 'k k d u d')), F_(6)), { color: '#4a4fb0', ink: '#ffffff', say: { bad: '「夜は、まだこれから」', ok: '「提灯が、半分ついた」', good: '「宵の口にしては、上出来」', max: '「一番星が、アンコールした」' } });
+  clock(132, 'D T L D', .5), S2('ahiru', 148, 'a c d a'), S2('roket', 164, 'c c b d c c'), t2(TI('kaba2'), zz(S2('kaba', 180, 'k k d u d'), [[184, 192, .5]])), F_(6)), { color: '#4a4fb0', ink: '#ffffff', say: { bad: '「夜は、まだこれから」', ok: '「提灯が、半分ついた」', good: '「宵の口にしては、上出来」', max: '「一番星が、アンコールした」' } });
 mk(7, '河原リミックス', 'ワールド7の4つが、続けて来る', 130, [].concat(S2('rakko', 4, 'a a b c e d a a b c'), S2('kani', 36, 'a b b c c d b c a c b'), t2(TI('ashika2'), ashika(68, 16, [[1, .5, .5, 1.5, 1.5, 1, 2, 2], [1.5, .5, 1, 1, 1.5, 1.5, 1, 1.5]])), S2('ninja', 100, 'r l d r s x l d r l s r').filter(e => e.b < 130),
   S2('rakko', 132, 'd c a a e'), S2('ninja', 148, 'd l x d r s'), S2('kani', 164, 'd c c b b a'), t2(TI('ashika2'), ashika(180, 16, [[1, .5, .5, 1, 1.5, 1.5, 1, 1]])), F_(7)), { color: '#c8643f', ink: '#ffffff', say: { bad: '「みんな、流されてった」', ok: '「川下で、だいたい会えた」', good: '「石まで、はねていたね」', max: '「川が、逆立ちした」' } });
 mk(8, '縁日リミックス', 'ワールド8の4つが、続けて来る', 134, [].concat(S2('hebi', 4, 'a b c d b c d'), S2('daruma', 36, 'b c c a b c b c'), t2(TI('dango2'), S2('dango', 68, 'w a w w a n w a w')).filter(e => e.b < 98), S2('yaki', 100, 'a b d c'),
@@ -139,7 +139,7 @@ mk(9, '月見リミックス', 'ワールド9の4つが、続けて来る', 144,
   b => S2('hebi', b, 'c d'), b => S2('daruma', b, 'c b'), b => t2(TI('dango2'), S2('dango', b, 'w a')), b => S2('yaki', b, 'd b'),
   b => S2('shishi', b, 'b c'), b => S2('kame', b, 't t q'), b => S2('fugu', b, 'b d d'), b => S2('bou', b, 'b c c'),
   b => S2('tanuki', b, 'g f'), b => S2('hamu', b, 'c c b'), b => t2(TI('tokoro2'), S2('tokoro', b, 't t S')), b => t2(TI('mochi2'), mochi(b, 'x t|x x'))];
-  const Z = new Set([21, 27, 30]); mk(10, 'ジャストン大リミックス', 'これまでの全作品が、かけ足で来る', 138, E.flatMap((f, i) => { const b = 4 + i * 8, v = f(b); return Z.has(i) ? zz(v, [[b, b + 8, .5]]) : v; }).concat([{ s: 'zura', k: 'm', b: 324, d: 0 }], F_(10, 325)), { end: 336, color: '#e0a020', ink: '#2b1d2f', say: { bad: '「みんな、いるよ。もう一回」', ok: '「ここまで来た手だ。大丈夫」', good: '「全員が、きみの名前を呼んでる」', max: '「——ジャストン！」' } }); }
+  const Z = new Set([21, 26, 30]); mk(10, 'ジャストン大リミックス', 'これまでの全作品が、かけ足で来る', 138, E.flatMap((f, i) => { const b = 4 + i * 8, v = f(b); return Z.has(i) ? zz(v, [[b, b + 8, .5]]) : v; }).concat(F_(10, 325)), { end: 336, color: '#e0a020', ink: '#2b1d2f', say: { bad: '「みんな、いるよ。もう一回」', ok: '「ここまで来た手だ。大丈夫」', good: '「全員が、きみの名前を呼んでる」', max: '「——ジャストン！」' } }); }
 const W2 = 'clock kaba2 roket ahiru mix6 rakko kani ashika2 ninja mix7 hebi daruma dango2 yaki mix8 shishi kame fugu bou mix9 tanuki hamu tokoro2 mochi2 mix10'.split(' ');
 { const O = ORDER.filter(x => x !== 'clock').concat(W2); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }
 fitPitch('mix10');
