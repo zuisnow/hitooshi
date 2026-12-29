@@ -293,7 +293,7 @@ T.hinode = { cue: [[0, 'rin'], [1, 'rin'], [2, 'rin']], hit: [3] };
 T.end = { cue: [[0, 'pound'], [0, 'oni']], hit: [] };
 
 // 並び順。5つで1列、下から上へ
-const ORDER = 'kaba maki yagi panda mix4 jizo ashika kappa tako mix2 sento bijutsu yuki tokoro mix3 kai whale hyaku mochi mix dango kingyo tapza hiyoko mix5 clock'.split(' '); /* 最後の1つは、全ワールドのあとに開くおまけ */ STAGES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const ORDER = 'kaba maki yagi panda mix4 jizo ashika kappa tako mix2 sento bijutsu yuki tokoro mix3 kai whale hyaku mochi mix dango kingyo tapza hiyoko mix5 clock'.split(' '); /* 26個目からはワールド6 */ STAGES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 // 譜面を、鳴らす音 cues と、押す場所 notes にひらく
 function expand(evs) {
   const cues = [], notes = [];
