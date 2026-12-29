@@ -28,7 +28,7 @@ def _hey():
             fk=f*k; x=x+sum(a/(1+((fk-F[i])/w)**2) for i,(a,w) in enumerate(((1,100),(.55,140),(.3,200))))*np.sin(k*ph)/k**.3*(fk<8500)
         x=x+.12*sosfilt(butter(2,[1500,7000],'band',fs=SR,output='sos'),_r.standard_normal(n))*np.exp(-u*18); d=int(abs(_r.normal(0,.006))*SR); x=np.roll(x,d); p=_r.uniform(.15,.85); o+=np.stack([x*(1-p),x*p],1)
     return o*np.interp(u,[0,.03,.55,1],[0,1,.7,0])[:,None]
-LEAD=Saw(5200); FAT=Saw(1500,(-.1,0,.1),.5); CLAP=One(_clap()); HEY=One(_hey())
+LEAD=Saw(5200); FAT=Saw(1500,(-.1,0,.1),.5); CLAP=One(_clap()); HEY=One(__import__('seeno').hey())
 M=dict(
  kai=[(0,.25,79),(.5,.25,79),(.75,.6,82),(1.5,.5,79),(2.5,.25,77),(2.75,.8,79),(4,.25,79),(4.5,.25,79),(4.75,.6,82),(5.5,.6,84),(6.5,1.2,82)],
  mochi=[(0,.5,76),(.5,.25,79),(.75,.7,81),(1.5,.5,83),(2,1.,76),(3.5,.5,74),(4,.5,76),(4.5,.25,79),(4.75,.7,81),(5.5,.5,86),(6,1.7,83)],

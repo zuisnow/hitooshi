@@ -313,7 +313,7 @@ function expand(evs) {
       if (e.d <= .5) { const p = evs[ei - 1], end = p && p.k === 'j' ? p.b + p.o + 4 * p.d : -9, r = a - 2 * e.d, y = end > r - 1.01 ? r - .5 : r - 1; if (y >= 0) cues.push({ b: y, s: 'yo', a }); }
       [-2, -1].forEach(q => cues.push({ b: a + q * e.d, s: 'rin' })); [0, 1, 2, 3].forEach(q => cues.push({ b: a + q * e.d, s: 'moku' })); add({ b: a, b2: a + 4 * e.d, i: 0 }); }
     else if (e.k === 'P' || e.k === 'S') { [0, 1].forEach(q => cues.push({ b: e.b + q, s: 'ton' })); const o = e.k === 'P' ? 3 : 2; [0, 1, 2].forEach(q => cues.push({ b: e.b + o + q / 3, s: 'ten' })); add({ b: e.b + 2, b2: e.b + o + 1, i: 0 }); }
-    else if (e.k === 'Ga' || e.k === 'Gb') { cues.push({ b: e.b, s: 'see' }, { b: e.b + 1, s: 'noo' }); add({ b: e.b + 2, b2: e.b + (e.k === 'Ga' ? 4 : 3), i: 0 }); }
+    else if (e.k === 'Ga' || e.k === 'Gb') { cues.push({ b: e.b, s: 'see' }, { b: e.b + 1, s: 'noo' }); add({ b: e.b + 2, b2: e.b + 4, i: 0 }); }
     else if (e.k === 'Ml') { [0, 1].forEach(q => cues.push({ b: e.b + q, s: 'gogo' })); add({ b: e.b + 2, b2: e.b + 3.5, i: 0 }); }
     else { const t = T[e.k], u = e.u || 1; t.cue.forEach(([o, s]) => { if (o >= 0 || e.b > 0) cues.push({ b: e.b + o * u, s }); }); t.hit.forEach((o, i) => add({ b: e.b + o * u, i })); }
   });
