@@ -1,4 +1,4 @@
-import sys; from themes5 import *; from render import out,lv
+import sys; from themes7 import *; from render import out,lv
 def s_tako():
     s=Song(152,46); b=0
     s.pat('ride',O('rd1'),0,'x...x..ox...x..o'*2,vel=.6) if False else None
@@ -43,10 +43,10 @@ def s_mix2():
     tot=lv(submix(s,dict(taiko=1,snare=.7),dict(taiko=.2),1.4))*0+0
     s=mk(); s.pat('snare',O('s1'),0,'........x.xxXXXX',vel=.8); s.pat('kick',O('k1'),0,'X.......X...X...',vel=.8); tako(s,4,8,'A',mel=2,brass=True); crash(s,4,.4,'cr1'); mixtako(s); widen(s,['pno']); tot=lv(submix(s,LT,ST,1.5,pans=dict(pno=-.25,brass=.25)))
     s=mk(); samba(s,36,8,'B',mel=2); crash(s,36,.4,'cr1'); mixsamba(s); widen(s,['str']); tot+=lv(submix(s,LS,SS,1.3,pans=dict(gtr=-.2,brass=.25)))
-    s=mk(); clock(s,68,8,'A',mel=2,u=.5); crash(s,68,.35); mixclock(s); widen(s,['str','pz']); tot+=lv(submix(s,LC,SC,1.7))
+    s=mk(); kappa(s,68,7,'A',mel=1); crash(s,68,.4,'cr1'); mix7(s); widen(s,['str']); tot+=lv(submix(s,L7,S7,1.4,duck=D7,pans=dict(gtr=-.3)))
     s=mk(); jizo(s,96,8,'A'); crash(s,96,.5); mixjizo(s); widen(s,['rg','arp']); tot+=lv(submix(s,LJ,SJ,1.4,duck=DK,pans=dict(rg=-.35,arp=.3)))
     s=mk(); tako(s,128,4,'B',mel=2,brass=True,tr=2); crash(s,128,.45,'cr1'); mixtako(s); widen(s,['pno']); tot+=lv(submix(s,LT,ST,1.5,pans=dict(pno=-.25,brass=.25)))
-    s=mk(); clock(s,144,4,'B',mel=2,u=.5,tr=2); crash(s,144,.4); s.pat('drm',O('s1'),158,'xxXxXXXX',vel=.8); mixclock(s); widen(s,['str','pz']); tot+=lv(submix(s,LC,SC,1.7))
+    s=mk(); kappa(s,144,4,'B',tr=2); crash(s,144,.45,'cr1'); mix7(s); widen(s,['str']); tot+=lv(submix(s,L7,S7,1.4,duck=D7,pans=dict(gtr=-.3)))
     s=mk(); samba(s,160,4,'B',mel=2,tr=2); crash(s,160,.5,'cr1'); mixsamba(s); widen(s,['str']); tot+=lv(submix(s,LS,SS,1.3,pans=dict(gtr=-.2,brass=.25)))
     s=mk(); jizo(s,176,6,'B',tr=2); crash(s,176,.5); mixjizo(s); widen(s,['rg','arp']); tot+=lv(submix(s,LJ,SJ,1.4,duck=DK,pans=dict(rg=-.35,arp=.3)))*1.05
     s=mk(); cres(s,200,.7)

@@ -124,6 +124,9 @@ S['zak']=norm(add((bp(nz(.07),700,5000)*dec(.07,45),.7),(glide(180,80,.09,40)*de
 S['zakY']=norm(add((bp(nz(.08),600,6000)*dec(.08,42),.7),(glide(230,85,.11,36)*dec(.11,28),.8),(cut(O('ss2').get(.8,-2),.08,.04),.35)),.62)
 S['tapA']=norm(add((cut(O('ss2').get(.95,6),.08,.04),.8),(bp(nz(.02),3000,11000)*dec(.02,180),.5)),.5); S['tapB']=norm(add((cut(O('clv').get(.95,9),.07,.03),.7),(bp(nz(.02),3500,12000)*dec(.02,180),.4)),.48); S['tapY']=norm(add((cut(O('ss2').get(.98,2),.1,.05),.8),(bp(nz(.03),2000,9000)*dec(.03,120),.6),(glide(320,160,.06,40)*dec(.06,45),.5)),.62)
 S['tn_dango']=norm(add((cut(I('mar').get(79,.9),.7,.3),.7),(cut(I('hn').get(67,.8),.4,.2),.35)),.5,.1); S['tn_kingyo']=norm(add((cut(I('sham').get(79,.95),.6,.3),.7),(cut(I('koto').get(79,.9),.8,.4),.4)),.5,.1); S['tn_hiyoko']=norm(add((cut(I('flst').get(79,.95),.25,.1),.7),(cut(I('mar').get(79,.8),.4,.2),.4)),.5,.1); S['tn_tapza']=norm(add((cut(I('vib').get(79,.9),.7,.3),.7),(cut(I('piano').get(79,.8),.5,.3),.4)),.5,.1)
+S['sara']=norm(add((sweep_nz(.42,1500,5200)*np.minimum(1,T(.42)/.02)*np.exp(-T(.42)*5),.8),(glide(700,1100,.1,16)*dec(.1,26),.35),(cut(O('clv').get(.6,2),.06,.03),.3)),.5)
+S['koto']=norm(add((cut(O('clv').get(.95,-7),.12,.06),.8),(glide(520,300,.09,30)*dec(.09,34),.5)),.56); S['kyuu']=norm(add((vo([(0,520),(.4,860),(1,800)],.16,((300,2300,3000),(320,2100,2900)),n=2),.8),(cut(O('clv').get(.8,4),.07,.03),.35)),.56)
+S['zuru']=norm(add((cut(O('clv').get(.95,5),.06,.03),.7),(cut(O('ss2').get(.8,6),.06,.03),.4),(np.concatenate([np.zeros(int(.03*SR)),sweep_nz(.13,900,3200)*dec(.13,12)]),.55)),.62); S['tn_kappa']=norm(add((cut(I('vib').get(79,.9),.7,.3),.7),(cut(I('koto').get(79,.9),.7,.35),.45)),.5,.1)
 S['tn_panda']=norm(add((cut(I('koto').get(79,.9),1.,.5),.7),(cut(I('mar').get(79,.8),.6,.3),.5)),.5,.1)
 # 押した音の音程。場面ごとに楽器が違う (基準はG5=79)
 def tn(k,m=79,d=1.1,g=.5): x=cut(I(k).get(m,.85),d,.5); return x*g
@@ -202,7 +205,7 @@ def p_panda(s,b): panda(s,b,4,'A',mel=0,lvl=1)
 L['p_panda']=loop(p_panda,136,4,4,'p_panda',mixpanda,LP,SP)
 from render import *
 from render3 import YB_
-HT=json.load(open('/home/claude/mus/hits.json')); BP=dict(kai=(116,4),mochi=(128,4),mix=(132,4),tako=(152,4),ashika=(116,4),clock=(264,7),mix2=(132,4),sento=(84,4),tokoro=(124,4),yuki=(YB_,4),mix3=(128,4),kaba=(132,4),maki=(112,4),yagi=(124,4),panda=(136,4),mix4=(128,4),dango=(120,4),kingyo=(126,4),hiyoko=(132,4),tapza=(108,4),mix5=(116,4))
+HT=json.load(open('/home/claude/mus/hits.json')); BP=dict(kai=(116,4),mochi=(128,4),mix=(132,4),tako=(152,4),ashika=(116,4),clock=(264,7),mix2=(132,4),sento=(84,4),tokoro=(124,4),yuki=(YB_,4),mix3=(128,4),kaba=(132,4),maki=(112,4),yagi=(124,4),panda=(136,4),mix4=(128,4),dango=(120,4),kingyo=(126,4),hiyoko=(132,4),tapza=(108,4),mix5=(116,4),kappa=(118,4))
 def lean(n,x):
     # 打つ場所に、うすい打楽器を足して曲のほうから寄り添う
     if n not in BP: return x
@@ -212,7 +215,7 @@ def lean(n,x):
         t=h if h2 is None else h2; s.hit('a',O('ss1'),t,.6,hum=0); s.hit('a',O('shk'),t,.7,g=.5,hum=0); s.hit('a',O('k1'),t,.5,g=.45,hum=0)
     y=s.tr('a'); y=y/np.abs(y).max()*.11; m=min(len(x),len(y)); z=x.copy(); z[:m]+=y[:m]; return limit(z,.89)
 META={}
-for n,q in dict(kai='2',mochi='2',whale='2',hyaku='2',mix='2',tako='2',ashika='2',clock='2',jizo='2',mix2='2',sento='2',tokoro='2',yuki='2',bijutsu='2',mix3='2',kaba='2',maki='2',yagi='2',panda='2',mix4='2',dango='2',kingyo='2',hiyoko='2',tapza='2',mix5='2').items():
+for n,q in dict(kai='2',mochi='2',whale='2',hyaku='2',mix='2',tako='2',ashika='2',clock='2',jizo='2',mix2='2',sento='2',tokoro='2',yuki='2',bijutsu='2',mix3='2',kaba='2',maki='2',yagi='2',panda='2',mix4='2',dango='2',kingyo='2',hiyoko='2',tapza='2',mix5='2',kappa='2').items():
     x,_=sf.read(f'/home/claude/mus/{n}.wav',dtype='float32'); x=lean(n,x); enc(lead(x),n,['-q:a',q]); META[n]=len(x)/SR
 CP.update(json.load(open('/home/claude/mus/ch.json'))); json.dump(dict(sfx=pos,loops=L,len=META,ch=CP),open('/home/claude/game/audio/map.json','w'))
 print(json.dumps(pos)); print(L)

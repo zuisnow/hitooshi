@@ -34,6 +34,21 @@ def kingyo(s,b0,bars,part='A',mel=0,lvl=2,tr=0,off=0): # 音頭とディスコ�
                 if c=='x': m=v[(q//2)%len(v)]; s.note('sham',I('sham'),b+q*.25,m+(0 if q%8 else 12),.24,.9)
             for q in(.5,1.5,2.5,3.5): [s.note('gtr',I('gst'),b+q,m+12 if m<62 else m,.16,.8,ms=k*2) for k,m in enumerate(v[1:])]
             for m in v[1:]: s.note('str',I('vln'),b,m+12,3.9,.55,atk=.05)
+# かっぱの流しそうめん: 夏の夕方のシティポップ (E)
+QA=[(45,(56,59,61,64)),(47,(54,57,59,63)),(44,(56,59,63,66)),(37,(56,59,61,64)),(42,(54,57,61,64)),(47,(54,57,61,64)),(40,(56,59,63,66)),(40,(56,59,62,64))]
+QB=[(42,(54,57,61,64)),(44,(56,59,63,66)),(45,(56,59,61,64)),(47,(54,57,59,63)),(42,(54,57,61,64)),(44,(56,59,63,66)),(45,(56,59,61,64)),(47,(54,57,61,64))]
+QM=_m8([[(.5,71,.5),(1,73,.5),(1.5,76,1.2),(3,73,.9)],[(0,75,1.4),(1.5,73,.5),(2.5,71,1.2)],[(.5,71,.5),(1,75,.5),(1.5,78,1.2),(3,75,.9)],[(0,76,1.4),(1.5,73,.5),(2.5,71,1.2)],[(.5,69,.5),(1,73,.5),(1.5,76,1.2),(3,78,.9)],[(0,76,1.4),(1.5,73,.5),(2.5,71,1.2)],[(0,71,.9),(1,75,.9),(2,78,1.8)],[(0,76,1.4),(1.5,74,.5),(2.5,71,1.2)]])
+def kappa(s,b0,bars,part='A',mel=0,lvl=2,tr=0,off=0):
+    for i in range(bars):
+        b,rt,v=chords(s,i,off,QA,QB,part,b0,tr); r=rt-12 if rt>44 else rt
+        for t,m,d,a in((0,r,.7,.95),(.75,r+12,.2,.7),(1.5,r,.4,.85),(2,r,.4,.9),(2.5,r+12,.2,.75),(3,r+7,.4,.85),(3.5,r+12,.3,.75)): s.note('bass',I('bass'),b+t,m,d,a)
+        s.pat('kick',O('k1'),b,'X...X...X...X...' if lvl>1 else 'X.....x.X.......',vel=.95,hum=.5); s.pat('snare',O('s1'),b,'....X.......X..g' if i%4<3 else '....X..g.x..XxXX',vel=.85); s.pat('hat',O('hc1'),b,'x.xxx.xxx.xxx.xx',vel=.42); s.pat('hat',O('ho1'),b,'..x...x...x...x.',vel=.36,dur=.12)
+        for t in(.5,1.75,2.5,3.75): [s.note('gtr',I('gst'),b+t,m+12 if m<59 else m,.14,.8,ms=k*2) for k,m in enumerate(v[1:])]
+        for t,d in((0,1.3),(1.5,2.3)): [s.note('pno',I('rhodes'),b+t,m,d,.62) for m in v]
+        if lvl>1:
+            s.pat('perc',O('conh'),b,'..x..x.x..x..xx.',vel=.45,pn=.35); [s.note('str',I('vln'),b,m+12,3.9,.5,atk=.06) for m in v[1:]]
+            if i%2: [s.note('pic',I('vib'),b+3+k*.25,v[k%4]+12,.4,.6) for k in range(4)]
+    if mel: s.mel('lead',I('fl'),b0,[q for q in QM if q[0]<bars*4],.8,tr,atk=.01); s.mel('lead2',I('vib'),b0,[q for q in QM if q[0]<bars*4],.6,tr)
 def hiyoko(s,b0,bars,part='A',mel=0,lvl=2,tr=0,off=0): # 足踏みの大行進
     for i in range(bars):
         b,rt,v=chords(s,i,off,HC,HB,part,b0,tr); f=rt+7 if rt<40 else rt-5
@@ -64,6 +79,6 @@ def mix7(s):
     if 'kick' in t: t['kick']=comp(sat(bq(bq(t['kick'],'pk',60,1.1,5),'pk',3200,1,3),1.3),-14,4,.012,.09)
     if 'snare' in t: t['snare']=comp(bq(bq(t['snare'],'pk',200,1,3),'hs',5000,.7,2),-16,3.5,.009,.12)
     t['bass']=comp(sat(bq(t['bass'],'pk',75,.9,3)*1.3,1.6),-20,4)
-L7=dict(bass=1.05,cb=.6,tuba=.6,cel=.6,stg=.5,kick=1.15,snare=.8,hat=.38,taiko=.7,kane=.24,brass=.62,sham=.6,gtr=.42,str=.42,stab=.45,acc=.35,pic=.35,perc=.28,ride=.45,pno=.6,fx=.45)
-S7=dict(bass=0,cb=.05,tuba=.08,cel=.1,stg=.18,kick=.02,snare=.12,hat=.05,taiko=.2,kane=.15,brass=.24,sham=.14,gtr=.08,str=.34,stab=.15,acc=.12,pic=.3,perc=.1,ride=.12,pno=.15,fx=.3); D7=('kick',('bass','cel'),1.4)
-FN=dict(dango=(dango,120),kingyo=(kingyo,126),hiyoko=(hiyoko,132),tapza=(tapza,108))
+L7=dict(bass=1.05,cb=.6,tuba=.6,cel=.6,stg=.5,kick=1.15,snare=.8,hat=.38,taiko=.7,kane=.24,brass=.62,sham=.6,gtr=.42,str=.42,stab=.45,acc=.35,pic=.35,perc=.28,ride=.45,pno=.6,lead=.6,lead2=.34,fx=.45)
+S7=dict(bass=0,cb=.05,tuba=.08,cel=.1,stg=.18,kick=.02,snare=.12,hat=.05,taiko=.2,kane=.15,brass=.24,sham=.14,gtr=.08,str=.34,stab=.15,acc=.12,pic=.3,perc=.1,ride=.12,pno=.15,lead=.26,lead2=.25,fx=.3); D7=('kick',('bass','cel'),1.4)
+FN=dict(dango=(dango,120),kingyo=(kingyo,126),hiyoko=(hiyoko,132),tapza=(tapza,108),kappa=(kappa,118))

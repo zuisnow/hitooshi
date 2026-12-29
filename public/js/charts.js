@@ -57,10 +57,12 @@ Object.assign(T, {
   Ut: { cue: [[0, 'tapA'], [1, 'tapA']], hit: [2, 3] }, Us: { cue: [[0, 'tapA'], [J, 'tapB'], [1, 'tapA']], hit: [2, 2 + J, 3] }, Uw: { cue: [[0, 'tapA'], [1 / 3, 'tapB'], [J, 'tapB'], [1, 'tapA']], hit: [2, 2 + 1 / 3, 2 + J, 3] }, Uf: { cue: [[0, 'tapA'], [J, 'tapB'], [1, 'tapA'], [1 + J, 'tapB']], hit: [2, 2 + J, 3, 3 + J] },
   daien: { cue: [[0, 'don'], [1, 'don'], [2, 'don']], hit: [3] },
 });
+// かっぱの流しそうめん：上から来て、節で「コトッ」、次の拍ですくう
+Object.assign(T, { Cn: { cue: [[0, 'sara'], [1, 'koto']], hit: [2] }, Cq: { cue: [[0, 'kyuu']], hit: [1] }, Cw: { cue: [[0, 'sara'], [.5, 'sara'], [1, 'koto'], [1.5, 'koto']], hit: [2, 2.5] } });
 // 種類ごとの長さを足しながら並べる
 const LEN = { u: 4, f: 4, k: 2, n: 2, o: 2, r: 4, l: 4, j: 2, q: 2, m: 2, x: 4, A: 4, B: 4, C: 8, W: 4, P: 4, S: 4, t: 2, g: 4, d: 4, s: 4, h: 2, z: 4, a: 4, b: 8, c: 4, e: 16 };
-const L4 = { Gn: 2, Gw: 2 }; // 前置きつきで長さが違うもの
-const seq = (s, from, row, pre = '') => { let b = from; return row.trim().split(/\s+/).map(w => { const e = { s, k: pre === 't' ? (w === 't' ? 'tt' : w) : pre + w, b }; b += /[GEHU]/.test(pre) ? L4[pre + w] || 4 : LEN[w]; return e; }); };
+const L4 = { Gn: 2, Gw: 2, Cn: 2, Cq: 2 }; // 前置きつきで長さが違うもの
+const seq = (s, from, row, pre = '') => { let b = from; return row.trim().split(/\s+/).map(w => { const e = { s, k: pre === 't' ? (w === 't' ? 'tt' : w) : pre + w, b }; b += /[CGEHU]/.test(pre) ? L4[pre + w] || 4 : LEN[w]; return e; }); };
 const line = (s, from, step, rows) => rows.split('|').flatMap((r, i) => r.trim().split(/\s+/).filter(Boolean).map(w => {
   const m = w.match(/^([a-z]+)([\d.]*)$/); return { s, k: ({ m: 'man', k: 'kid', g: 'gran', d: 'dash' })[m[1]] || m[1], b: from + i * step + (+m[2] || 0) };
 }));
@@ -159,10 +161,18 @@ const STAGES = [
       { t: '鈴の間かくが、歩く速さ。\nたぬきが「よっ！」と言ったら、速い鈴が来る。', ev: jizo(0, [1, .5, 1, .5]) },
       { t: 'その中間もある。\n4つ数えて、5つ目で止まる。', ev: jizo(0, [.75, .75, 1, .75]) }],
     say: { bad: '「……見えておるぞ、ぜんぶ」', ok: '「しっぽだけ、見えておった」', good: '「はて。風か」', max: '「今日は、だれも来なかったのう」' } },
+  { id: 'kappa', name: 'かっぱの流しそうめん', sub: '節で「コトッ」、その次の拍ですくう', bpm: 118, bpb: 4, end: 182, scene: 'kappa', loop: 16,
+    color: '#57b7d9', ink: '#2b1d2f',
+    ev: seq('kappa', 16, 'n n n n n n n n n q n n n q n n ' + 'w n n w n q w n n w q q ' + 'n q n q w n n n q n q w w ' + 'w w n n q q w n q w w q n ' + 'n q w n q w q q w w n n', 'C'),
+    prac: [
+      { t: 'そうめんが流れてくる。\n節で「コトッ」と鳴ったら、次の拍ですくう。', ev: seq('kappa', 0, 'n n n n n n n n', 'C') },
+      { t: '「キュッ」はきゅうり。速い。\nすぐ次の拍ですくう。', ev: seq('kappa', 0, 'n q n q n n q q', 'C') },
+      { t: '「サラサラ」と続いたら2つ。\n「コトコト」のあと、半拍で2回。', ev: seq('kappa', 0, 'w n n w n q', 'C') }],
+    say: { bad: '「つゆだけ、飲んだ」', ok: '「おなか七分目。わるくない」', good: '「一本も、川に返さなかったね」', max: '「お皿の水まで、おいしくなった」' } },
   { id: 'mix2', name: '初日の出リミックス', sub: 'ワールド2の4つが、続けて来る', bpm: 132, bpb: 4, end: 208, scene: 'tako',
     color: '#ff8a5c', ink: '#2b1d2f',
-    ev: [].concat(tako(4, 's|q q2|w|o o2|q q1 q2|s|o o2|w'), ashika(36, 16, [[2, 1, 1, 1.5, 1.5, 1, 2, 2], [1.5, 1.5, 1, .5, .5, 1, 2, 2]]), clock(68, 'L D T D L T D T', .5),
-      jizo(96, [1, .75, .5, 'w']), tako(128, 'o o2|q q1 q2|s|w'), clock(144, 'L D T D', .5), ashika(160, 16, [[1, 1, 1.5, 1.5, 1, 2, 1, 1]]), jizo(176, [.75, 'w']), [{ s: 'jizo', k: 'j', b: 192, d: .5, o: 1 }],
+    ev: [].concat(tako(4, 's|q q2|w|o o2|q q1 q2|s|o o2|w'), ashika(36, 16, [[2, 1, 1, 1.5, 1.5, 1, 2, 2], [1.5, 1.5, 1, .5, .5, 1, 2, 2]]), seq('kappa', 68, 'n n n q w n n q n w n q', 'C'),
+      jizo(96, [1, .75, .5, 'w']), tako(128, 'o o2|q q1 q2|s|w'), seq('kappa', 144, 'n q w n n w', 'C'), ashika(160, 16, [[1, 1, 1.5, 1.5, 1, 2, 1, 1]]), jizo(176, [.75, 'w']), [{ s: 'jizo', k: 'j', b: 192, d: .5, o: 1 }],
       [{ s: 'hinode', k: 'hinode', b: 197 }]),
     say: { bad: '「日が、のぼりそこねた」', ok: '「雲ごしに、見えた気がする」', good: '「あけまして、おめでとう」', max: '「太陽が、きみを待っていた」' } },
   { id: 'sento', name: '銭湯の桶', sub: '拍のすきま、裏だけをたたく', bpm: 84, bpb: 4, end: 134, scene: 'sento', loop: 16,
@@ -283,7 +293,7 @@ T.hinode = { cue: [[0, 'rin'], [1, 'rin'], [2, 'rin']], hit: [3] };
 T.end = { cue: [[0, 'pound'], [0, 'oni']], hit: [] };
 
 // 並び順。5つで1列、下から上へ
-const ORDER = 'kaba maki yagi panda mix4 jizo ashika tako clock mix2 sento bijutsu yuki tokoro mix3 kai whale hyaku mochi mix dango kingyo tapza hiyoko mix5'.split(' '); STAGES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const ORDER = 'kaba maki yagi panda mix4 jizo ashika kappa tako mix2 sento bijutsu yuki tokoro mix3 kai whale hyaku mochi mix dango kingyo tapza hiyoko mix5 clock'.split(' '); /* 最後の1つは、全ワールドのあとに開くおまけ */ STAGES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 // 譜面を、鳴らす音 cues と、押す場所 notes にひらく
 function expand(evs) {
   const cues = [], notes = [];

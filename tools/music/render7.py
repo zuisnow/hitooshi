@@ -1,8 +1,8 @@
 import sys; from themes7 import *; from render import out,lv
 def full(n):
-    f,bpm=FN[n]; s=Song(bpm,46); f(s,0,4,'A',lvl=1); f(s,16,8,'A'); f(s,48,8,'B'); f(s,80,8,'A'); f(s,112,8,'B',lvl=2); f(s,144,8,'A',tr=2)
+    f,bpm=FN[n]; s=Song(bpm,46); f(s,0,4,'A',lvl=1); f(s,16,8,'A',mel=1); f(s,48,8,'B'); f(s,80,8,'A',mel=1); f(s,112,8,'B',lvl=2); f(s,144,8,'A',tr=2)
     for q in(16,48,80,112,144): crash(s,q,.45 if q>16 else .3,'cr1')
-    cres(s,48,.4); cres(s,144,.5); c=dict(dango=(38,(57,62,65,69,74)),kingyo=(43,(55,62,67,70,74)),hiyoko=(36,(55,60,64,67,72)),tapza=(34,(58,62,65,70,74)))[n]
+    cres(s,48,.4); cres(s,144,.5); c=dict(dango=(38,(57,62,65,69,74)),kingyo=(43,(55,62,67,70,74)),hiyoko=(36,(55,60,64,67,72)),tapza=(34,(58,62,65,70,74)),kappa=(40,(56,59,64,68,71)))[n]
     s.note('bass',I('bass'),176,c[0]+2,4,.95); s.hit('kick',O('k2'),176,.98); s.hit('taiko',O('taiko'),176,.95); crash(s,176,.7)
     for m in c[1]: s.note('brass',I('tp') if m>58 else I('tb'),176,m+2,2.4,.9); s.note('str',I('vln'),176,max(m,57)+2,4,.6)
     mix7(s); widen(s,['str']); out(master(auto(submix(s,L7,S7,1.4,duck=D7,pans=dict(gtr=-.3,stab=.2)),s,[(0,-.5),(16,-1.2),(48,-.5),(80,-.9),(112,-.2),(144,.7)]),-14.5,hs=2),n)
@@ -10,6 +10,7 @@ def s_dango(): full('dango')
 def s_kingyo(): full('kingyo')
 def s_hiyoko(): full('hiyoko')
 def s_tapza(): full('tapza')
+def s_kappa(): full('kappa')
 def s_mix5():
     N=54; B=116; mk=lambda:Song(B,N,4,6); tot=0; s=mk(); s.pat('snare',O('s1'),0,'g.g.x.x.xxxxXXXX',vel=.8); s.pat('taiko',O('taiko'),0,'X.....x.X.x.X.X.',vel=.9)
     tot=lv(submix(s,dict(snare=.7,taiko=1),dict(taiko=.2),1.4))*.0
