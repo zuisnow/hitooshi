@@ -28,7 +28,7 @@ const A = {
     const [o, d] = AMAP.sfx[name], n = this.ctx.createBufferSource(), a = this.ctx.createGain();
     const root = { call: 69, sing: 69, bell: 72, blow: 72 }[name] || (name.startsWith('tn_') ? 79 : 0); n.buffer = s.b; const rate = p && root ? 2 ** ((p - root) / 12) : 1;
     n.playbackRate.value = rate; n.connect(a); a.connect(this.fx); a.gain.value = g;
-    const t = Math.max(when, this.ctx.currentTime); n.start(t, s.z + o, d);
+    const t = Math.max(when - (LEAD[name] || 0), this.ctx.currentTime); n.start(t, s.z + o, d);
     const h = { stop: (at = 0) => { const q = Math.max(at, this.ctx.currentTime); a.gain.cancelScheduledValues(q); a.gain.setValueAtTime(g, q); a.gain.setTargetAtTime(0, q, .035); try { n.stop(q + .3); } catch {} } };
     if (len) h.stop(t + len - .03);
     return h;
@@ -55,4 +55,6 @@ const A = {
   },
   heard(perf = performance.now()) { if (this.off === null) this.off = this.ctx.currentTime - performance.now() / 1000; return perf / 1000 + this.off - this.lat; },
 };
+// 立ち上がりがゆっくりな音は、そのぶん早く出して、耳には拍ちょうどに届くようにする
+const LEAD = { tn_tokoro: .045, sing: .02, guu: .022, gyu: .012, shinobi: .01, gyuD: .006, tn_kaba: .004, tn_bijutsu: .004 };
 const clampN = (x, m) => Math.max(-m, Math.min(m, x));
