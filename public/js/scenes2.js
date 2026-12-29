@@ -64,6 +64,12 @@ Object.assign(Scenes, {
     for (const e of S.evs) { if (e.s !== 'ashika' || b < e.b || b > e.b + e.n[e.n.length - 1] + 1.6) continue; const t = b - e.b; if (t < e.n[0]) { const u = t / 2, h = t < 1 ? 0 : 1; if (t >= 1) { const v = t - 1; ball(mix(-190, nx, v), mix(150, ny - 32, v) - Math.sin(v * Math.PI) * 190, v * 5); } else ball(-190, 150 - Math.sin(u * 2 * Math.PI) * 30, 0); done = true; break; }
       let i = 0; while (i < e.n.length - 1 && t >= e.n[i + 1]) i++; const n = e.notes[i], d = e.iv[i]; if (d === undefined) { const v = t - e.n[i]; ball(nx + v * 210, ny - 32 - Math.sin(clamp(v / 1.6) * Math.PI) * 280, v * 6); break; } const u = (t - e.n[i]) / d, H = { .5: 74, 1: 150, 1.5: 226, 2: 318 }[d], y = ny - 32 - H * 4 * u * (1 - u), sq = u < .1 || u > .94 ? .12 : 0; G(nx + (n.st <= 0 ? Math.sin(u * Math.PI) * 60 : 0), y, 0, 1 + sq, 1 - sq, () => ball(0, 0, u * d * 4)); break; }
     if (ns < .3 && nl.st === 2) rays(nx, ny, 9, 44 + ns * 150, 72 + ns * 190, '#fff', 10, Math.PI, 6.283); if (bad && ns < .8) { rays(nx, ny + 30, 6, 60, 82, '#ef4a3d', 9, -2.8, .2); }
+  }, over(S) { const b = S.b; // 夜の色より上に描く
+    // 半拍で続けて突く前に「！」。前のひと突きのあと(長くて1拍半前)から、連打の1発目まで
+    for (const e of S.evs) if (e.s === 'ashika' && b >= e.b) e.iv.forEach((d, j) => {
+      if (d > .5 || e.iv[j - 1] <= .5) return; const to = e.b + e.n[j], from = Math.max(to - 1.5, j ? e.b + e.n[j - 1] : e.b); if (b < from || b >= to + .1) return;
+      const k = back(clamp((b - from) * 6)) * 1.5; G(196, 86, .12 + Math.sin(b * Math.PI * 4) * .08, k, k, () => { P('M-13 -58L13 -58L7 -12L-7 -12Z', '#ffd23a', INK, 6); O(0, 6, 9, 9, '#ffd23a', INK, 6); });
+    });
   } },
   clock: { draw(S) {
     const { vx, vy, b } = S, e = [...S.evs].reverse().find(q => q.s === 'clock' && b >= q.b - .02) || S.evs.find(q => q.s === 'clock'), U = e.u || 1, bt = (b - e.b) / U, st = Math.floor(b / U + 1e-6) + ez(fr(b / U) * 3); R(-vx, -vy, vx * 2, vy * 2, '#8fdcc6'); for (let x = -Math.ceil(vx / 84) * 84; x < vx; x += 84) R(x, -vy, 42, vy * 2, '#9fe5d1'); R(-vx, 240, vx * 2, vy, '#f0b45e', INK, 6);

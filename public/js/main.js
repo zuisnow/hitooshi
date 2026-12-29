@@ -31,7 +31,7 @@ function badge(S, k) { G(0, -S.vy + (S.prac ? S.vy * 2 - 74 : 44), -.04, k, k, (
 let epi = null;
 // 場面のつなぎ。次の場面が、形を広げながら前の場面の上に現れる。黒い幕で隠さない
 const FINALE = /^(joya|hinode|yukifin|matsuri|daien|fin\d+)$/;
-function scn(S, name, tint) { let q = S; if (FINALE.test(name) && S.smile) { q = Object.create(S); q.notes = S.notes.map(n => n.ev.s === name && n.st !== undefined && !(n.st > 0) ? Object.assign(Object.create(n), { st: 1 }) : n); } Scenes[name].draw(q); if (tint) shade(S, tint); } // ここまでの出来がGREATなら、最後の一打をはずしても笑顔で終わる
+function scn(S, name, tint) { let q = S; if (FINALE.test(name) && S.smile) { q = Object.create(S); q.notes = S.notes.map(n => n.ev.s === name && n.st !== undefined && !(n.st > 0) ? Object.assign(Object.create(n), { st: 1 }) : n); } Scenes[name].draw(q); if (tint) shade(S, tint); if (Scenes[name].over) Scenes[name].over(q); } // ここまでの出来がGREATなら、最後の一打をはずしても笑顔で終わる
 const TR = [
   (u, R_, x, y) => { c.arc(0, 0, R_ * u, 0, 6.3); }, // まる
   (u, R_, x, y) => { const e = -x - y * .7 + (x * 2 + y * 1.4) * u; c.moveTo(-x - y - 40, -y - 20); c.lineTo(e + y * .7, -y - 20); c.lineTo(e - y * .7, y + 20); c.lineTo(-x - y - 40, y + 20); c.closePath(); }, // ななめ
