@@ -1,4 +1,5 @@
 from themes import *; import json,subprocess
+import inst; inst.OLD[0]=True; [inst._m.pop(k,None) for k in('koto','vib','sax')]
 r=np.random.default_rng(3); T=lambda d:np.arange(int(d*SR))/SR
 def st(x): return np.stack([x,x],1).astype(np.float32) if x.ndim==1 else x.astype(np.float32)
 def nz(d): return r.standard_normal(int(d*SR))
@@ -168,6 +169,7 @@ def enc(x,name,q):
     sf.write('/tmp/a.wav',np.clip(x,-1,1),SR); subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/a.wav','-c:a','libmp3lame',*q,f'/home/claude/game/audio/{name}.mp3'],check=True)
 def lead(x): h=np.zeros((int(.5*SR),2),np.float32); h[int(.1*SR)]=.95; return np.concatenate([h,x])
 enc(np.concatenate(buf),'sfx',['-b:a','160k'])
+inst.OLD[0]=False; [inst._m.pop(k,None) for k in('koto','vib','sax')]
 # ループ(練習・タイトル)
 CP={}
 def loop(f,bpm,bpb,bars,name,mixf,lv_,snd,t60=1.4,lufs=-18):

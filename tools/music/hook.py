@@ -1,5 +1,5 @@
 # サビの層: 覚えやすい2小節の形を3回くり返し、4回目で開く。和音に合わせて音だけ動かす
-import eng; from themes7 import *; from render import *; import sys,json
+import eng; from eng import *; from themes7 import *; from render import *; import sys,json
 class Saw:
     rel=.09
     def __init__(s,cut=5200,det=(-.13,-.06,0,.07,.12),sub=0): s.c={}; s.cut=cut; s.det=det; s.sub=sub
@@ -28,13 +28,22 @@ def _hey():
             fk=f*k; x=x+sum(a/(1+((fk-F[i])/w)**2) for i,(a,w) in enumerate(((1,100),(.55,140),(.3,200))))*np.sin(k*ph)/k**.3*(fk<8500)
         x=x+.12*sosfilt(butter(2,[1500,7000],'band',fs=SR,output='sos'),_r.standard_normal(n))*np.exp(-u*18); d=int(abs(_r.normal(0,.006))*SR); x=np.roll(x,d); p=_r.uniform(.15,.85); o+=np.stack([x*(1-p),x*p],1)
     return o*np.interp(u,[0,.03,.55,1],[0,1,.7,0])[:,None]
-LEAD=Saw(5200); FAT=Saw(1500,(-.1,0,.1),.5); CLAP=One(_clap()); HEY=None
+LEAD=Saw(5200); FAT=Saw(1500,(-.1,0,.1),.5); CLAP=None; HEY=None
 def _stab(): # 合いの手は、声ではなく金管と鉦で
     n=int(.3*SR); o=np.zeros((n,2),np.float32)
     for ins,m,g in(('tpst',72,.6),('tpst',79,.5),('tbst',60,.6),('sham',72,.4)): x=I(ins).get(m,.95)[:n]; o[:len(x)]+=x/np.abs(x).max()*g
     for d,g in(('agh',.5),('tamb',.4)): x=O(d).get(.95)[:n]; o[:len(x)]+=x/np.abs(x).max()*g
     return o*np.interp(np.arange(n)/n,[0,.55,1],[1,.7,0])[:,None]
 HEY=One(_stab())
+class Claps: # 本物の手拍子(6人ぶんの録音)を、毎回ちがう2つ重ねて左右に
+    def __init__(s): s.i=0; s.c={}
+    def get(s,v=.8,p=0):
+        s.i+=1; k=s.i%6
+        if k not in s.c:
+            f=lambda j,q: soxr.resample(load(sorted(glob.glob(R+'vcsl/**/Clap_rr*.wav',recursive=True))[j%6]),SR*q,SR)[:int(.42*SR)]
+            a,b=f(k,1.),f(k+3,.94); m=min(len(a),len(b)); a=a[:m]/np.abs(a).max(); b=b[:m]/np.abs(b).max(); d=int(.006*SR); b=np.concatenate([np.zeros((d,2)),b[:-d]]); x=np.stack([a[:,0]+.45*b[:,0],.45*a[:,1]+b[:,1]],1); x[-2000:]*=np.linspace(1,0,2000)[:,None]; x=bq(x,'hp',220); s.c[k]=(x/np.abs(x).max()).astype(np.float32)
+        return s.c[k]
+CLAP=Claps()
 M=dict(
  kai=[(0,.25,79),(.5,.25,79),(.75,.6,82),(1.5,.5,79),(2.5,.25,77),(2.75,.8,79),(4,.25,79),(4.5,.25,79),(4.75,.6,82),(5.5,.6,84),(6.5,1.2,82)],
  mochi=[(0,.5,76),(.5,.25,79),(.75,.7,81),(1.5,.5,83),(2,1.,76),(3.5,.5,74),(4,.5,76),(4.5,.25,79),(4.75,.7,81),(5.5,.5,86),(6,1.7,83)],
@@ -69,7 +78,7 @@ CFG=dict(kappa=sec('kappa',(8,16,.5),(48,80,1),(112,144,1),(144,176,1.2)),mix5=[
 CLAPS=dict(kappa=(1,3),dango=(1,3),kingyo=(1,3),hiyoko=(1,3),tapza=(1,3),kai=(1,3),mochi=(1,3),ashika=(1,3),jizo=(1,3),sento=(2,),yuki=(1,3),maki=(1,3),yagi=(1,3),panda=(1,3),tako=(1,3),tokoro=(),kaba=(1.5,3),whale=(),hyaku=(2,),clock=())
 HEYS=('kai','ashika','yuki','maki','jizo','tako','kingyo','kappa')
 # ---- 元の旋律をサビだけ休ませ、低音の根音を控える ----
-NT=[]; ROOT=[]; ST=dict(args=None,mute=[]); _in=Song.__init__; _me=Song.mel; _no=Song.note
+NT=[]; ROOT=[]; NT_=[]; ROOT_=[]; ST=dict(args=None,mute=[]); _in=Song.__init__; _me=Song.mel; _no=Song.note
 def init(s,*a,**k): _in(s,*a,**k); ST['args']=ST['args'] or (a,k)
 def mel(s,k,ins,b0,notes,*a,**kw): return _me(s,k,ins,b0,[q for q in notes if not any(p<=b0+q[0]<e for p,e in ST['mute'])],*a,**kw)
 def note(s,k,ins,beat,m,*a,**kw):
@@ -78,6 +87,7 @@ def note(s,k,ins,beat,m,*a,**kw):
     return _no(s,k,ins,beat,m,*a,**kw)
 def snap(p,pc): return min((q for q in range(p-6,p+7) if q%12 in pc),key=lambda q:(abs(q-p),q))
 def layer(x,n):
+    ROOT_[:]=ROOT; NT_[:]=NT
     cf=CFG.get(n)
     if not cf: return x
     a,k=ST['args']; s=Song(*a,**k); q=s.bpb if n!='mix2' else 4; ch=sorted(CHS)
@@ -124,7 +134,7 @@ def layer(x,n):
             if nm in HEYS and i%4==3: s.hit('hey',HEY,b+q-1,.9,g=.8,hum=0); s.hit('hey',HEY,b+q-.5 if nm!='tako' else b+q-.333,.9,g=.65,hum=0)
         if g>=1:
             for t in((0,.25,.5,.75) if nm not in('whale','clock') else()): s.hit('low',O('taiko'),b0-1+t,.6+.12*t*4,g=.5)
-    lv_=dict(lead=.95,syn=.5,pad=.55,clap=.5,low=.8,hey=.42); sd=dict(lead=.2,syn=.14,pad=.12,clap=.12,low=.03,hey=.16)
+    lv_=dict(lead=1.05,syn=.26,pad=.4,clap=.5,low=.8,hey=.42); sd=dict(lead=.2,syn=.14,pad=.12,clap=.12,low=.03,hey=.16)
     if 'syn' in s.t: s.t['syn']=bq(bq(s.t['syn'],'hp',240),'pk',3000,1,-2)
     if 'pad' in s.t: s.t['pad']=comp(s.t['pad'],-20,3)
     y=submix(s,lv_,sd,1.5); m=min(len(x),len(y)); x=x[:m]; y=y[:m]; on=on[:m]
@@ -134,10 +144,13 @@ def layer(x,n):
     z=x*e[:,None]+y*k
     z=z+.3*sat(bq(comp(z,-28,5,.004,.1)*2.2,'lp',7000),1.6)*r(z)/.3   # 並列の圧縮で密度を出す
     print(n,'hook %.1fdB'%(20*np.log10(k*r(y[on])/r(x[on])))); return z
+def thick(z,n,chs=None):
+    from heavy import from_hook
+    a,k=ST['args']; q=a[2] if len(a)>2 else k.get('bpb',4); return from_hook(z,(a,k),n,CFG.get(n,[]),[list(c) for c in(chs or CHS)],list(ROOT_),list(NT_),q)
 def go(names):
     import render,render2,render3,render4,render5,render6,render7
     def out2(x,n):
-        z=layer(x,n) ; h=hasattr(CHS,'clear'); z=master(z,-13.8,hs=.5,lowg=1); _o(z,n)
+        z=layer(x,n); z=thick(z,n); z=master(z,-13.8,hs=1.5,lowg=.5); _o(z,n)
     _o=render.out; Song.__init__=init; Song.mel=mel; Song.note=note
     for r in(render,render2,render3,render4,render5,render6,render7): r.out=out2
     for n in names:

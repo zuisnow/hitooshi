@@ -1,5 +1,11 @@
 from eng import *
 _m={}
+OLD=[False] # 押した音は、前からの楽器のまま
+class Low: # 本物の音域より上は、1オクターブ下で吹く
+    def __init__(s,i): s.i=i; s.rel=i.rel; s.top=i.ms[-1]+3
+    def get(s,m,v=.8):
+        while m>s.top: m-=12
+        return s.i.get(m,v)
 def G(p): return sorted(glob.glob(R+p))
 def lay(rx,mp=None):
     def f(p):
@@ -8,6 +14,7 @@ def lay(rx,mp=None):
 NOTE=r'([A-G][#b]?-?\d)'
 def I(n):
     if n in _m: return _m[n]
+    if OLD[0] and n in('koto','vib','sax'): _m[n]=Inst(n,G(f"mjs/FluidR3_GM/{dict(koto='koto',vib='vibraphone',sax='alto_sax')[n]}-mp3/*.mp3"),r'^'+NOTE+r'\.',None,0,rel=dict(koto=.8,vib=.5,sax=.08)[n],tune=False); return _m[n]
     V='vsco/'
     D=dict(
      piano=lambda:Inst(n,G('sal/Samples/[A-G]*v*.flac'),r'^'+NOTE+'v',lay(r'v(\d+)\.'),0,rel=.25),
@@ -31,13 +38,20 @@ def I(n):
      tp=lambda:Inst(n,G(V+'Brass/Trumpet/susvib/*.wav'),r'_'+NOTE+'_',lay(r'_v(\d)'),None,rel=.1),
      tbst=lambda:Inst(n,G(V+'Brass/Tenor Trombone/stac/*.wav'),r'_'+NOTE+'_',lay(r'_v(\d)'),None,rel=.08),
      tb=lambda:Inst(n,G(V+'Brass/Tenor Trombone/sus/*.wav'),r'_'+NOTE+'_',lay(r'_v(\d)'),None,rel=.12),
+     hnst=lambda:Inst(n,G(V+'Brass/F Horn/stac/*.wav'),r'_'+NOTE+'_',lay(r'_v(\d)'),None,rel=.1),
+     tubaR=lambda:Inst(n,G(V+'Brass/Tuba/sus/*.wav'),r'_'+NOTE+'_',lay(r'_v(\d)'),None,rel=.15),
+     tubast=lambda:Inst(n,G(V+'Brass/Tuba/stac/*.wav'),r'_'+NOTE+'_',lay(r'_v(\d)'),None,rel=.1),
+     vib=lambda:Inst(n,glob.glob(R+'vcsl/Idiophones/Struck Idiophones/Vibraphone/**/Vibes_soft*.wav',recursive=True),r'_'+NOTE+'_',lay(r'_v(\d)'),None,rel=.6),
+     koto=lambda:Inst(n,[f for f in sorted(glob.glob(R+'vcsl/Chordophones/Zithers/Dan Tranh/**/*.wav',recursive=True)) if re.search(r'#?\d_(mf|f|ff)_1',f)],r'^'+NOTE+'_',lay(r'\d_(mf|f|ff)_',dict(mf=0,f=1,ff=2)),None,rel=.7),
+     bell=lambda:Inst(n,glob.glob(R+'vcsl/Idiophones/Struck Idiophones/Tubular Bells 1/**/*_f*.wav',recursive=True),r'_'+NOTE+'_',None,0,rel=1.5,tune=False),
+     sax=lambda:Low(Inst(n,sorted(glob.glob(R+'vcsl/Aerophones/Reed Aerophones/Tenor Saxophone/**/*NV_Main*.wav',recursive=True)),r'_'+NOTE+'_',lay(r'_vl(\d)'),None,rel=.09)),
      hn=lambda:Inst(n,G(V+'Brass/F Horn/sus/*.wav'),r'_'+NOTE+'_',lay(r'_v(\d)'),None,rel=.25),
      fl=lambda:Inst(n,G(V+'Woodwinds/Flute/susvib/*.wav'),r'_'+NOTE+'_',None,None,rel=.1),
      flst=lambda:Inst(n,G(V+'Woodwinds/Flute/stac/*.wav'),r'_'+NOTE+'_',None,None,rel=.08),
      glock=lambda:Inst(n,G(V+'Percussion/Glock/*.wav'),r'_'+NOTE,None,None,rel=.8,tune=False),
      mar=lambda:Inst(n,G(V+'Percussion/Marimba/*.wav'),r'_'+NOTE+'_',None,None,rel=.5),
      **{k:(lambda q=q,rl=rl:Inst(n,G(f'mjs/FluidR3_GM/{q}-mp3/*.mp3'),r'^'+NOTE+r'\.',None,0,rel=rl,tune=False)) for k,q,rl in(
-        ('sham','shamisen',.15),('koto','koto',.8),('shaku','shakuhachi',.12),('vib','vibraphone',.5),('sax','alto_sax',.08),('choir','choir_aahs',.35),('cel','celesta',.6),('kal','kalimba',.4),('mbox','music_box',.8))})
+        ('sham','shamisen',.15),('shaku','shakuhachi',.12),('choir','choir_aahs',.35),('cel','celesta',.6),('kal','kalimba',.4),('mbox','music_box',.8))})
     _m[n]=D[n](); return _m[n]
 def vk(a,b): return [(a,b),('mid_','%s_'%b)] 
 def vd(sub,w):  # virtuosity kit: mid+oh+spot
@@ -58,6 +72,7 @@ def O(n):
      shk=lambda:One([(P+'LShaker_Shake1D*',1)]), shu=lambda:One([(P+'LShaker_Shake1U*',1)]), tamb=lambda:One([(P+'Tamb1*',1)]), cow=lambda:One([(P+'Cowbell1*',1)]),
      conh=lambda:One([(P+'Conga_22*_101_*',1)]), conl=lambda:One([(P+'Tumba*_101_*',1)]), conm=lambda:One([(P+'Conga_17*_71_*',1)]), tri=lambda:One([(P+'Triangle1_Hit_*',1)]), trm=lambda:One([(P+'Triangle1_HitM*',1)]), clv=lambda:One([(P+'Claves*',1)]),
      slb=lambda:One([(P+'Sleigh*',1)]), agh=lambda:One([(P+'Agogo_High*',1)]), agl=lambda:One([(P+'Agogo_Low*',1)]), bgh=lambda:One([(P+'BongoH*',1)]), bgl=lambda:One([(P+'BongoL*',1)]), cab=lambda:One([(P+'Cabasa*',1)]), btree=lambda:One([(P+'BellTree*',1)]), vsl=lambda:One([(P+'Vibraslap*_71_*',1)]), whs=lambda:One([(P+'*Whistle_Short*',1)]),
+     claps=lambda:One([('vcsl/Idiophones/Struck Idiophones/Claps/Clap_rr*',1)],rx=r'zz(\d)'), bd=lambda:One([('vcsl/Membranophones/Struck Membranophones/Bass Drum 1/*',1)],rx=r'_v(\d)'), clash=lambda:One([('vcsl/Idiophones/Struck Idiophones/Clash Cymbals 1/*ff*',1)],rx=r'zz(\d)'),
      taiko=lambda:One([('vsco/VSCO 1 Percussion/drums/other/ethnic/giant/mallet/*hit_ff*',1)],rx=r'zz(\d)'), tstk=lambda:One([('vsco/VSCO 1 Percussion/drums/other/ethnic/giant/sticks/*hit_f_*',1)],rx=r'zz(\d)'), trim=lambda:One([('vsco/VSCO 1 Percussion/drums/other/ethnic/giant/*rimshot*',1)],rx=r'zz(\d)'),
      gong=lambda:One([('vsco/VSCO 1 Percussion/varMetal/Gong/gong_hit_f.wav',1)]), cresc=lambda:One([('vsco/Percussion/susCymb1-cresc-M*',1)],rx=r'zz(\d)'), tub=lambda:One([('vsco/Percussion/TB_hit_C4*',1)],rx=r'zz(\d)'), anv=lambda:One([('vsco/Percussion/Anvil*',1)],rx=r'zz(\d)'))
     _o[n]=D[n](); return _o[n]

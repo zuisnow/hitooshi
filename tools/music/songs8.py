@@ -130,12 +130,18 @@ def ending(s,n,g,H,E,brk,F,fin):
     s.note('bass',I('bass'),E,rb if rb>=31 else rb+12,6,.95); s.hit('low',O('taiko'),E,.95); s.hit('low',O('k2'),E,.95); crash(s,E,.85)
     if n=='mix': s.hit('fx',O('gong'),E,.9,g=.8)
     s.t['bass']=comp(bq(s.t['bass'],'pk',85,1,2),-20,3); s.t['syn']=bq(bq(s.t['syn'],'hp',240),'pk',3000,1,-2); s.t['str']=bq(s.t['str'],'hp',220); s.t['key']=bq(s.t['key'],'hp',170); widen(s,['str','key'])
-    x=submix(s,dict(kick=1.3,snare=1.,bass=1.35,sub=.55,low=.7,hat=.4,clap=.5,perc=.42,comp=.5,key=.6,str=.5,pad=.3,choir=.45,lead=.86,syn=.5,riff=.66,acc=.4,hey=.4,harp=.6,end=1.,fx=.55),dict(kick=.01,bass=0,sub=0,snare=.12,low=.06,hat=.05,clap=.12,comp=.1,key=.16,str=.35,choir=.4,lead=.22,syn=.14,riff=.18,acc=.05,hey=.16,harp=.4,end=.35,fx=.3),1.5,duck=('kick',('bass','sub','str','pad','key'),1.9),pans=dict(comp=-.35,riff=.22,key=.1))
+    x=submix(s,dict(kick=1.3,snare=1.,bass=1.35,sub=.3,low=.7,hat=.4,clap=.5,perc=.42,comp=.5,key=.6,str=.5,pad=.16,choir=.45,lead=.95,syn=.27,riff=.66,acc=.4,hey=.4,harp=.6,end=1.,fx=.55),dict(kick=.01,bass=0,sub=0,snare=.12,low=.06,hat=.05,clap=.12,comp=.1,key=.16,str=.35,choir=.4,lead=.22,syn=.14,riff=.18,acc=.05,hey=.16,harp=.4,end=.35,fx=.3),1.5,duck=('kick',('bass','sub','str','pad','key'),1.9),pans=dict(comp=-.35,riff=.22,key=.1))
     x=auto(x,s,[(0,-1),(F[0][0],-1.5),(F[1][0],0),(F[2][0],-1.2),(F[3][0],-1),(fin,.6)]+([(100,-1.8),(132,.6),(148,-1),(164,.6)] if n=='mix5' else []))
     if n in QUIET: x=mute(x,s,QUIET[n])
     x=x+.28*sat(bq(comp(x,-28,5,.004,.1)*2.2,'lp',7000),1.6)*np.sqrt((x**2).mean())/.3
     if n in QUIET: x=mute(x,s,QUIET[n])
-    import render; render.out(master(x,-13.8,hs=.8,lowg=1),n)
+    import render; from heavy import heavy
+    seg=[]; pf=None
+    for b,p,f,i,tr,a,e in BAR:
+        r=(crd(g['A' if p=='I' else p].split()[i%8])[0]+tr)%12; L=0 if p!='C' else 2 if b>=fin else 1; k=(p,L); seg.append((b,4,r,H[b][1],L,L>0 and k!=pf)); pf=k
+    seg.append((E,5,er[0],er[2],2,True)); x=heavy(x,((g['bpm'],E//4+4,4,6),{}),n,seg,4,tri=all(q[3]=='tri' for q in F))
+    if n in QUIET: x=mute(x,s,QUIET[n])
+    render.out(master(x,-13.8,hs=1.5,lowg=.5),n)
 BAR=[]
 from themes3 import mute
 if __name__=='__main__':

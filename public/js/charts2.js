@@ -140,6 +140,6 @@ mk(9, '月見リミックス', 'ワールド9の4つが、続けて来る', 144,
   b => S2('shishi', b, 'b c'), b => S2('kame', b, 't t q'), b => S2('fugu', b, 'b d d'), b => S2('bou', b, 'b c c'),
   b => S2('tanuki', b, 'g f'), b => S2('hamu', b, 'c c b'), b => t2(TI('tokoro2'), S2('tokoro', b, 't t S')), b => t2(TI('mochi2'), mochi(b, 'x t|x x'))];
   const Z = new Set([21, 26, 30]); mk(10, 'ジャストン大リミックス', 'これまでの全作品が、かけ足で来る', 138, E.flatMap((f, i) => { const b = 4 + i * 8, v = f(b); return Z.has(i) ? zz(v, [[b, b + 8, .5]]) : v; }).concat(F_(10, 325)), { end: 336, color: '#e0a020', ink: '#2b1d2f', say: { bad: '「みんな、いるよ。もう一回」', ok: '「ここまで来た手だ。大丈夫」', good: '「全員が、きみの名前を呼んでる」', max: '「——ジャストン！」' } }); }
-const W2 = 'clock kaba2 roket ahiru mix6 rakko kani ashika2 ninja mix7 hebi daruma dango2 yaki mix8 shishi kame fugu bou mix9 tanuki hamu tokoro2 mochi2 mix10'.split(' ');
+const W2 = 'kaba2 roket ahiru clock mix6 rakko kani ashika2 ninja mix7 hebi daruma dango2 yaki mix8 shishi kame fugu bou mix9 tanuki hamu tokoro2 mochi2 mix10'.split(' ');
 { const O = ORDER.filter(x => x !== 'clock').concat(W2); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }
 fitPitch('mix10');

@@ -14,7 +14,7 @@ def run(names):
     def out2(x,n):
         tr=TR[0]; TR[0]=0; ra=RA[0]; RA[0]=1.
         for i,q in enumerate(CHS): CHS[i]=[q[0],[m+tr for m in q[1]]]
-        z=hook.layer(x,n); a,k=hook.ST['args']; s=Song(*a,**k); ch=sorted(CHS); end=max(b for b,_ in ch)
+        z=hook.layer(x,n); z=hook.thick(z,n); a,k=hook.ST['args']; s=Song(*a,**k); ch=sorted(CHS); end=max(b for b,_ in ch)
         cf=[(p,q) for p,q,_,g in hook.CFG[n] if g>=.7]; bars=int(end//4)
         for i in range(4,bars):
             b=i*4; full=any(p<=b<q for p,q in cf); v=[c for t,c in ch if t<=b+.01][-1]; top=[m+12 if m<62 else m for m in v][-4:]
@@ -24,7 +24,7 @@ def run(names):
                 s.pat('low',O('taiko'),b,'X.....X.X...X.X.',vel=.8)
             if i%8==7: s.pat('low',O('s1'),b+2,'xxXxXXXX',vel=.7)
         s.t['arp']=bq(s.t['arp'],'hp',420) if 'arp' in s.t else s.tr('arp'); y=submix(s,dict(hat=.34,kick=.8,perc=.3,arp=.36,low=.55),dict(kick=.01,hat=.05,perc=.1,arp=.3,low=.05),1.4); m=min(len(z),len(y)); r=lambda q:np.sqrt((q.astype(np.float64)**2).mean()+1e-12)
-        z=z[:m]+y[:m]*r(z)/r(y[:m])*.34; z=master(z,-13.8,hs=.6,lowg=.5); _o(z,n+'2'); TR[0]=tr; RA[0]=ra
+        z=z[:m]+y[:m]*r(z)/r(y[:m])*.34; z=master(z,-13.8,hs=1.2,lowg=.5); _o(z,n+'2'); TR[0]=tr; RA[0]=ra
     Song.__init__=init; Song.mel=m0; Song.note=note
     for r in R_: r.out=out2
     for n in names:

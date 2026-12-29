@@ -4,7 +4,9 @@ def stems(s,lv_):
 def out(x,n):
     import json,os
     # 和音を書き出す（ゲームの打点の音程用）
-    p='/home/claude/mus/ch.json'; J=json.load(open(p)) if os.path.exists(p) else {}; J[n]=sorted(CHS); json.dump(J,open(p,'w')); CHS.clear()
+    p='/home/claude/mus/ch.json'; J=json.load(open(p)) if os.path.exists(p) else {}; new=[list(c) for c in sorted(CHS)]
+    if J.get(n)!=json.loads(json.dumps(new)): J[n]=new; json.dump(J,open(p,'w')); print('和音が変わった',n)
+    CHS.clear()
     rep(x,n); sf.write(f'/home/claude/mus/{n}.wav',x,SR)
 def s_kai():
     s=Song(116,42); b=0
