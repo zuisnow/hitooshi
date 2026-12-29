@@ -116,7 +116,7 @@ const STAGES = [
       { t: 'ろうそくが灯るリズムを1小節聴く。\n次の小節で、同じリズムで吹き消す。', ev: hyaku(0, [h('F', 0, 1, 2), h('G', 0, 1, 2)]) },
       { t: '拍の裏に灯ることもある。\n体で数えて、同じ場所で消す。', ev: hyaku(0, [h('F', 0, 1.5, 2), h('G', 0, .75, 1.5)]) }],
     say: { bad: '「一本、消し忘れておるぞ」', ok: '「おや、うしろに誰かおるな」', good: '「お見事。もう何も見えぬ」', max: '「……百本目は、だれが消した？」' } },
-  { id: 'mix', name: '年越しリミックス', sub: 'ワールド4の4つが、続けて来る', bpm: 132, bpb: 4, end: 206, scene: 'kai',
+  { id: 'mix', name: '年越しリミックス', sub: 'ワールド5の4つが、続けて来る', bpm: 132, bpb: 4, end: 206, scene: 'kai',
     color: '#33357f', ink: '#ffd76a',
     ev: [].concat(
       line('kai', 8, 4, 'm|k k2|m|d d2|g|k k2|m|d k2'),
@@ -293,7 +293,7 @@ T.hinode = { cue: [[0, 'rin'], [1, 'rin'], [2, 'rin']], hit: [3] };
 T.end = { cue: [[0, 'pound'], [0, 'oni']], hit: [] };
 
 // 並び順。5つで1列、下から上へ
-const ORDER = 'kaba maki yagi panda mix4 jizo ashika kappa tako mix2 sento bijutsu yuki tokoro mix3 kai whale hyaku mochi mix dango kingyo tapza hiyoko mix5 clock'.split(' '); /* 26個目からはワールド6 */ STAGES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const ORDER = 'kaba maki yagi panda mix4 jizo ashika kappa tako mix2 sento bijutsu yuki tokoro mix3 dango kingyo tapza hiyoko mix5 kai whale hyaku mochi mix clock'.split(' '); /* 26個目からはワールド6 */ STAGES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 // 譜面を、鳴らす音 cues と、押す場所 notes にひらく
 function expand(evs) {
   const cues = [], notes = [];

@@ -117,7 +117,7 @@ function finish(dead) {
   $('rtip').textContent = es.length < 5 ? '' : Math.abs(mean) < 8 ? 'かたよりなし。あとは一打ずつの正確さです。' : `だいたい${Math.abs(mean).toFixed(0)}ミリ秒${mean < 0 ? '早い' : '遅い'}。${mean < 0 ? '少し待つと合います。' : '少し早く出ると合います。'}`;
   const fx = es.length >= 8 && Math.abs(mean) >= 12; $('fix').hidden = !fx; $('fix').textContent = `${Math.abs(mean).toFixed(0)}ミリ秒のずれを直してもう一回`; $('fix').onclick = () => { setOff(Math.round(D.off + mean)); begin(cur); };
   pick = first && nxt && unlocked(nxt) ? ix + 1 : ix; const go = nxt && unlocked(nxt) && !(rk < 1 && !dead); $('next').hidden = !go; $('again').classList.toggle('big', !go); $('next').onclick = () => { pick = ix + 1; playPick(); };
-  $('rgo').textContent = first ? !nxt ? '全ワールド、合格です。' : s.id === 'mix5' ? '隠れていたワールド6が、現れました。' : isMix(s) ? `ワールド${Math.floor(ix / 5) + 2}が開きました。` : `次の「${nxt.name}」が開きました。` : nxt && !unlocked(nxt) ? '70点以上で、次のステージが開きます。' : '';
+  $('rgo').textContent = first ? !nxt ? '全ワールド、合格です。' : ix === 24 ? '隠れていたワールド6が、現れました。' : isMix(s) ? `ワールド${Math.floor(ix / 5) + 2}が開きました。` : `次の「${nxt.name}」が開きました。` : nxt && !unlocked(nxt) ? '70点以上で、次のステージが開きます。' : '';
   $('again').textContent = rk ? 'もう一回' : 'やり直す'; root.classList.remove('in'); void root.offsetWidth; root.classList.add('in'); setTimeout(() => mode === 'result' && A.sfx(['j_bad', 'j_ok', 'j_great', 'j_great'][rk]), 250); drawMenu();
 }
 /* ---------- 一覧 ---------- */
