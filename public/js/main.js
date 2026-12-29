@@ -2,7 +2,7 @@
 const $ = i => document.getElementById(i), cv = $('cv'), JUST = .045, OK = .100, FAR = .140;
 c = cv.getContext('2d'); const down = new Set(); let S = null, mode = 'title', dpr = 1;
 const store = { d: { best: {}, off: 0, vol: 1, gauge: true, seen: {} }, load() { try { Object.assign(this.d, JSON.parse(localStorage.getItem('hitooshi') || '{}')); } catch {} }, save() { try { localStorage.setItem('hitooshi', JSON.stringify(this.d)); } catch {} } }; store.load(); if (store.d.v !== 2) { store.d.v = 2; store.d.off = 0; store.d.seen = {}; store.save(); } // 判定の測り方を変えたので、補正は練習からやり直す
-const D = store.d; A.vol = D.vol; if (!D.offs) { D.dev = D.off > 70 ? 1 : 0; D.offs = D.dev ? [0, D.off] : [D.off, null]; } D.snd = D.snd || 'auto';
+const D = store.d; A.vol = D.vol; A.fix = (D.lats || {})[D.dev || 0] ?? null; if (!D.offs) { D.dev = D.off > 70 ? 1 : 0; D.offs = D.dev ? [0, D.off] : [D.off, null]; } D.snd = D.snd || 'auto';
 // 押した音は、押してから鳴らすと指と機器の遅れぶん必ずずれて聞こえる。だから拍の位置に先に置いておき、押さなかったら途中で消す
 if (D.snd !== 'now') D.snd = 'pre'; const early = () => D.snd !== 'now';
 // 曲に負けやすい合図は大きめに鳴らす（曲と合図の音量差を測って決めた値）
@@ -64,7 +64,8 @@ function step() {
   if (S.paused) return; schedule(); const tn = A.heard() - D.off / 1000, b = S.b = beatOf(tn); S.sp = S.tp.sp(b); // 絵も補正後の時計で動かす。音と絵が同じ瞬間にそろう
   for (const q of S.cues) if ((q.s === 'kati' || q.s === 'kane') && q.b <= b && q.b > b - .5) S.sig = q;
   if (S.scenes) { let k = 0; while (k + 1 < S.scenes.length && b >= S.scenes[k + 1].b) k++; if (S.scene !== S.scenes[k].s) { S.scene = S.scenes[k].s; S.wipe = b; } }
-  for (const n of S.notes) { if (n.st === undefined && tn > at(n.b) + S.far) miss(n); if (S.hold === n && tn > at(n.b2) + S.far) release(null, true); }
+  const fr_ = performance.now(), jam = fr_ - (S.lf || fr_) > 45 && (S.jn = (S.jn || 0) + 1) < 4; if (!jam) S.jn = 0; S.lf = fr_; // 画面が固まった直後は、たまっていた指の操作が届くまで失敗を決めない
+  if (!jam) for (const n of S.notes) { if (n.st === undefined && tn > at(n.b) + S.far) miss(n); if (S.hold === n && tn > at(n.b2) + .2) release(null, true); }
   if (S.prac) { $('pcount').style.setProperty('--n', S.hitN / S.prac.need); return; }
   if (!S.over && b > S.end) { S.over = true; finish(); }
 }
@@ -76,25 +77,25 @@ function holdOn(n, t) { const sc = n.ev.s; if (sc === 'jizo') n.h = A.sfx('shino
 function holdOff(n, t, st) { return [A.tone(n.ev.s, n.tone, st === 2 ? 1 : .4, t), A.sfx({ jizo: 'pita', tokoro: 'nyu', maki: 'dogan', dango: 'ponD' }[n.ev.s] || 'spout', t, { g: st === 2 ? 1 : .6 })]; }
 function bad(n) { const s = n.ev.s; late({ matsuri: 'kara', daien: 'kara', kappa: 'bocha', dango: 'marD', kingyo: 'bocha', hiyoko: 'poka', tapza: 'kara', panda: 'pusu', kai: 'ng', mochi: 'ouch', whale: 'bubble', hyaku: 'ghost', joya: 'kara', tako: 'wari', ashika: 'bota', clock: 'bane', jizo: 'kora', hinode: 'kara', sento: 'suber', tokoro: 'bocha', yuki: 'zubo', bijutsu: 'jiji', kaba: 'bashan', maki: 'gon', yagi: 'ng', yukifin: 'zubo' }[s]); if (S.prac) S.hitN = 0; if (S.one) { S.over = true; hush(); A.stop(.25); setTimeout(() => S && finish(true), 900); } }
 function judge(d) { const a = Math.abs(d); return a <= JUST ? 2 : a <= OK ? 1 : 0; }
-function press(ts) {
+function press(ts, id) {
   if (!S || S.paused || S.over) return; S.cold = 0; const t = A.heard(ts) - D.off / 1000; S.press = S.b = Math.max(S.b, beatOf(t));
   if (S.auto) return; let best = null; for (const n of S.notes) if (n.st === undefined) { const d = t - at(n.b); if (d < (S.far > FAR ? -S.far : -OK)) { if (n.b > S.b + 4) break; continue; } /* 早すぎる手は、その拍を使わずに「余計な手」だけにする */ if (d <= S.far && (!best || Math.abs(d) < Math.abs(best.d))) best = { n, d }; }
-  hit(best);
+  if (best && S.hold) release(ts); /* 離すのと次を押すのが重なったら、ここで離したことにする */ S.pid = id; hit(best);
 }
 function hit(best) {
   if (!best) { S.stray++; const s = S.scene; if (s === 'yagi') { const e = S.evs.find(e => e.k === 'Ym' && S.b > e.b && S.b < e.b + 1.6); if (e && !e.ate) { e.ate = S.b; late('musha'); if (S.prac) S.hitN = 0; return; } } if (early()) S.slip = S.b; else A.sfx({ kai: 'kara', mochi: 'poka', whale: 'dive', hyaku: 'poka', joya: 'kara' }[s] || 'poka', 0, { g: .8 }); if (S.prac) S.hitN = Math.max(0, S.hitN - 1); return; }
   const { n, d } = best; if (S.prac) autoFit(d); const st = judge(d); n.st = st; n.done = S.b; S.errs.push(d * 1000); S.marks.push({ d, st, b: S.b });
   const c0 = Math.abs(d) < .02, pre = n.q || early();
-  if (n.b2) { if (st) { S.hold = n; if (!pre) holdOn(n, 0); } else { n.h && n.h.stop(); n.st2 = 0; S.errs.push(null); bad(n); } return; }
+  if (n.b2) { if (st) { S.hold = n; S.holdId = S.pid; if (!pre) holdOn(n, 0); } else { n.h && n.h.stop(); n.st2 = 0; S.errs.push(null); bad(n); } return; }
   if (!st) { cut(n); return bad(n); } if (pre && !n.q && A.lat + D.off / 1000 < .07) { n.q = 1; n.hs = hitSnd(n, at(n.b), 2, 1); } // 休んだあとの一打目
   if (!pre) { hitSnd(n, 0, st, c0); if (st === 1) A.sfx('poka', 0, { g: .5 }); } good(st);
 }
 const HITS = { matsuri: 'asa', daien: 'asa', kappa: 'zuru', dango: 'hopD', kingyo: 'shan', hiyoko: 'zakY', tapza: 'tapY', panda: 'patan', kai: 'pi', mochi: 'flip', hyaku: 'blow', tako: 'catch', ashika: 'boing', clock: 'poppo', hinode: 'asa', sento: 'kapo', tokoro: 'toki', yuki: 'tobu', bijutsu: 'pachi', kaba: 'boyo', maki: 'pakan', yagi: 'petan', yukifin: 'asa' };
 // 練習中、毎回同じだけずれるなら機器の遅れとみなして自動で合わせる
-function autoFit(d) { const l = S.lag; l.push(d); if (l.length < 4) return; const a = l.slice(-6).sort((x, y) => x - y), m = (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2, sp = a[a.length - 1] - a[0]; if (sp < .09 && Math.abs(m) > .012) { setOff(Math.round(D.off + m * 1000)); S.lag = []; $('pfit').textContent = `機器の遅れを${Math.abs(Math.round(m * 1000))}ミリ秒ぶん直しました`; } }
+function autoFit(d) { const l = S.lag; l.push(d); if (l.length < 4) return; const a = l.slice(-6).sort((x, y) => x - y), m = (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2, sp = a[a.length - 1] - a[0]; if (sp < .09 && Math.abs(m) > ((D.lats || {})[D.dev] == null ? .012 : .05)) { setOff(Math.round(D.off + m * 1000)); S.lag = []; $('pfit').textContent = `機器の遅れを${Math.abs(Math.round(m * 1000))}ミリ秒ぶん直しました`; } }
 const good = st => { if (S.prac && ++S.hitN >= S.prac.need) nextPrac(); };
 function release(ts, forced) {
-  if (!S || !S.hold) return; const n = S.hold; S.hold = null; S.rel = S.b; const pre = n.q || early(); if (!pre && n.h) n.h.stop(); const d = forced ? 9 : A.heard(ts) - D.off / 1000 - at(n.b2), a = Math.abs(d); n.st2 = a <= JUST * 1.4 ? 2 : a <= OK * 1.4 ? 1 : 0; n.done = S.b; S.errs.push(a > .5 ? null : d * 1000); if (a < .5) S.marks.push({ d, st: n.st2, b: S.b });
+  if (!S || !S.hold) return; const n = S.hold; S.hold = null; S.rel = S.b; const pre = n.q || early(); if (!pre && n.h) n.h.stop(); const d = forced ? 9 : A.heard(ts) - D.off / 1000 - at(n.b2) - .02 /* 指は、離そうとしてから離れるまで少しかかる */, a = Math.abs(d); n.st2 = a <= .07 ? 2 : a <= .17 ? 1 : 0; n.done = S.b; S.errs.push(a > .5 ? null : d * 1000); if (a < .5) S.marks.push({ d, st: n.st2, b: S.b });
   if (n.st2) { if (!pre) holdOff(n, 0, n.st2); good(n.st2); } else { n.q2 = 1; if (n.h) n.h.stop(); if (n.hs) n.hs.forEach(h => h && h.stop()); bad(n); }
 }
 /* ---------- 練習 ---------- */
@@ -142,7 +143,7 @@ function thumb(k, i) { // 小さい絵は主役に寄せる
 const FOC = { clock: [0, 40, .62], kai: [60, 120, .62], mochi: [-60, 110, .62], whale: [130, 90, .62], hyaku: [140, 150, .65], mix: [10, 20, .6], tako: [-90, 70, .62], ashika: [10, 130, .8], kappa: [140, 110, .72], jizo: [-110, 160, .68], mix2: [0, 40, .55], sento: [204, 110, .8], tokoro: [10, 90, .8], yuki: [-70, 0, .62], bijutsu: [-120, 150, .75], mix3: [0, 90, .62], kaba: [-200, 120, .75], maki: [-30, 120, .75], yagi: [10, 110, .8], panda: [190, 130, .75], mix4: [0, 90, .62], dango: [150, 110, .72], kingyo: [0, 160, .72], hiyoko: [50, 170, .72], tapza: [170, 120, .75], mix5: [0, 130, .6] };
 async function menu() { hush(); loadTok = null; A.hold = false; S = null; mode = 'menu'; $('stop').hidden = $('pbox').hidden = true; drawMenu(); show('menu'); if (A.ctx) { A.stop(.2); await bgm(); } }
 async function bgm() { try { await A.load('title'); if (mode !== 'menu' && mode !== 'title') return; titleT0 = A.ctx.currentTime + .1; A.song('title', titleT0, AMAP.loops.title, .4); } catch {} }
-const playPick = async how => { const s = STAGES[pick]; if (!unlocked(s)) return; await A.init(); if (!(D.fit || {})[D.dev]) { await calOpen(); calNext = () => playPick(how); $('calr').textContent = '遊ぶ前に、音の遅れを合わせます。8回以上たたいてください。'; $('calx').textContent = '合わせずに遊ぶ'; return; } // 端末の遅れを知らないまま始めない
+const playPick = async how => { const s = STAGES[pick]; if (!unlocked(s)) return; await A.init(); if ((D.lats || {})[D.dev] == null) { await calOpen(); calNext = () => playPick(how); $('calr').textContent = '遊ぶ前に、音の遅れを合わせます。8回以上たたいてください。'; $('calx').textContent = '合わせずに遊ぶ'; return; } // 端末の遅れを知らないまま始めない
  A.sfx('go'); if (how === 1) enter(s, true); else if (how === 2) begin(cur = s, true); else enter(s, !D.seen[s.id]); };
 $('list').onclick = async e => { const t = e.target.closest('button'); if (!t) return; const i = +t.dataset.i; if (i === pick) return playPick(); await A.init(); A.sfx('ui'); choose(i); };
 $('go').onclick = () => playPick(); $('gp').onclick = () => playPick(1); $('g1').onclick = () => playPick(2);
@@ -150,7 +151,7 @@ $('list').onkeydown = e => { const d = { ArrowUp: 1, ArrowDown: -1, ArrowRight: 
 $('play').onclick = async () => { $('play').disabled = true; $('play').textContent = '読み込み中'; try { await A.init(); await A.load('sfx'); A.sfx('go'); await menu(); } catch (e) { $('tmsg').textContent = '音を読み込めませんでした。再読み込みしてみてください。'; } $('play').disabled = false; $('play').textContent = 'はじめる'; };
 $('again').onclick = () => begin(cur); $('back').onclick = menu; $('skip').onclick = () => { const s = S && S.stage; if (s) { D.seen[s.id] = 1; store.save(); begin(s); } };
 /* ---------- 一時停止 ---------- */
-function pause() { down.clear(); if (!S || S.paused || S.over || mode !== 'play') return; S.paused = true; if (S.hold) { S.hold.h && S.hold.h.stop(); } A.ctx.suspend(); $('pause').hidden = false; $('resume').focus(); }
+function pause() { down.clear(); if (!S || S.paused || S.over || mode !== 'play') return; S.paused = true; if (S.hold) { S.hold.h && S.hold.h.stop(); } A.ctx.suspend(); /* 再開時は長押しの前から */ $('pause').hidden = false; $('resume').focus(); }
 $('stop').onclick = pause; $('resume').onclick = async () => { $('pause').hidden = true; if (S && !S.prac) { for (const q of S.cues) if (q.h && q.b > S.b - 4) q.h.stop(); for (const n of S.notes) if (n.q && n.b > S.b - 1) cut(n); } await A.ctx.resume(); A.reset(); if (!S) return;
   if (!S.prac) { let p = S.b - 5; if (S.hold) { const n = S.hold; p = Math.min(p, n.b - 2); n.st = undefined; n.done = undefined; S.hold = null; S.errs.pop(); } p = Math.max(0, p); const w = A.ctx.currentTime + .25; A.song(S.id, w, 0, .25, S.tp.t(p)); S.t0 = w - S.tp.t(p); S.ci = S.cues.findIndex(q => q.b >= p); if (S.ci < 0) S.ci = S.cues.length; S.press = S.rel = -99; S.marks = []; S.b = p; S.lb = S.slip = undefined; for (const n of S.notes) if (n.b >= p) n.q = n.q2 = 0; }
   S.paused = false; };
@@ -158,24 +159,28 @@ $('retry').onclick = async () => { $('pause').hidden = true; await A.ctx.resume(
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); if (document.hidden && A.ctx && !S) A.ctx.suspend(); else if (A.ctx && !(S && S.paused)) A.ctx.resume(); }); addEventListener('blur', pause);
 /* ---------- 入力 ---------- */
  const isKey = e => e.code === 'Space' || e.code === 'Enter' || /^(Key[A-Z]|Arrow)/.test(e.code);
-addEventListener('keydown', e => { if (e.code === 'Escape') { if (S) S.paused ? $('resume').click() : pause(); return; } if (mode === 'cal' && isKey(e) && !e.repeat && !e.target.closest('input,#cal button')) { e.preventDefault(); calTap(e.timeStamp); return; } if (mode !== 'play' || !S || S.paused || !isKey(e) || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (e.repeat || down.has(e.code)) return; down.add(e.code); press(e.timeStamp); });
-addEventListener('keyup', e => { if (down.delete(e.code) && !down.size) release(e.timeStamp); if (mode === 'play' && S && !S.paused && isKey(e)) e.preventDefault(); });
-cv.addEventListener('pointerdown', e => { if (mode !== 'play' || e.button) return; e.preventDefault(); if (document.activeElement) document.activeElement.blur(); down.add('p' + e.pointerId); press(e.timeStamp); });
-for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (down.delete('p' + e.pointerId) && !down.size) release(e.timeStamp); });
+addEventListener('keydown', e => { if (e.code === 'Escape') { if (S) S.paused ? $('resume').click() : pause(); return; } if (mode === 'cal' && isKey(e) && !e.repeat && !e.target.closest('input,#cal button')) { e.preventDefault(); calTap(e.timeStamp); return; } if (mode !== 'play' || !S || S.paused || !isKey(e) || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (e.repeat || down.has(e.code)) return; down.add(e.code); press(e.timeStamp, e.code); });
+addEventListener('keyup', e => { if (down.delete(e.code)) lift(e.timeStamp, e.code); if (mode === 'play' && S && !S.paused && isKey(e)) e.preventDefault(); });
+cv.addEventListener('pointerdown', e => { if (mode !== 'play' || e.button) return; e.preventDefault(); if (document.activeElement) document.activeElement.blur(); down.add('p' + e.pointerId); press(e.timeStamp, 'p' + e.pointerId); });
+// 長押しは、押した指が離れたときだけ終わる。端末が操作を取り消しただけ（pointercancel）なら、指が画面から離れるまで待つ
+const lift = (ts, id) => { if (S && S.hold && (S.holdId === id || !down.size)) release(ts); };
+addEventListener('pointerup', e => { const id = 'p' + e.pointerId; if (down.delete(id)) lift(e.timeStamp, id); });
+addEventListener('pointercancel', e => { if (e.pointerType === 'touch') return; const id = 'p' + e.pointerId; if (down.delete(id)) lift(e.timeStamp, id); });
+for (const t of ['touchend', 'touchcancel']) addEventListener(t, e => { if (e.touches.length) return; let had = 0; for (const k of [...down]) if (k[0] === 'p' && down.delete(k)) had = 1; if (had && S && S.hold) release(e.timeStamp); });
 addEventListener('contextmenu', e => { if (mode === 'play') e.preventDefault(); }); addEventListener('touchstart', e => { if (e.target === cv) e.preventDefault(); }, { passive: false });
 /* ---------- 音ズレ調整 ---------- */
 let cal = null; const CS = .6;
 let calNext = null;
-async function calOpen() { calNext = null; $('calx').textContent = 'これでよし'; await A.init(); await A.load('sfx'); A.stop(); A.hold = false; mode = 'cal'; show('cal'); $('off').value = D.off; $('offv').textContent = D.off + ' ミリ秒'; $('vol').value = D.vol * 100; $('gz').checked = D.gauge; cal = { t0: A.ctx.currentTime + .4, i: 0, e: [] }; $('calr').textContent = '音に合わせて、8回以上たたいてください。'; }
+async function calOpen() { calNext = null; $('calx').textContent = 'これでよし'; await A.init(); await A.load('sfx'); A.stop(); A.hold = false; A.fix = null; mode = 'cal'; show('cal'); $('off').value = D.off; $('offv').textContent = D.off + ' ミリ秒'; $('vol').value = D.vol * 100; $('gz').checked = D.gauge; cal = { t0: A.ctx.currentTime + .4, i: 0, e: [] }; $('calr').textContent = '音に合わせて、8回以上たたいてください。'; }
 setInterval(() => { if (mode !== 'cal' || !cal) return; while (cal.t0 + cal.i * CS < A.ctx.currentTime + .2) { A.sfx(cal.i % 4 ? 'tock' : 'tick', cal.t0 + cal.i * CS); cal.i++; } }, 50);
-function calTap(ts) { const t = A.heard(ts) - cal.t0, e = (t - Math.floor((t + .15) / CS) * CS) * 1000; $('pad').animate([{ transform: 'scale(.95)' }, { transform: 'none' }], 120); cal.e.push(e); if (cal.e.length > 24) cal.e.shift(); if (cal.e.length < 8) { $('calr').textContent = `あと${8 - cal.e.length}回`; return; } const a = [...cal.e].sort((x, y) => x - y), m = Math.round(a[a.length >> 1]), sd = a[Math.floor(a.length * .8)] - a[Math.floor(a.length * .2)]; if (sd > 90) { $('calr').textContent = 'ばらつきが大きめです。続けてたたくと落ち着きます。'; return; } setOff(m); cal.ok = 1; $('calx').textContent = calNext ? 'これで遊ぶ' : 'これでよし'; $('calr').textContent = `ずれは${m}ミリ秒。ボタンの光と音が重なっていれば、合っています。`; }
+function calTap(ts) { if (A.fix == null) A.fix = A.lat; const t = A.heard(ts) - cal.t0, e = (t - Math.floor((t + .15) / CS) * CS) * 1000; $('pad').animate([{ transform: 'scale(.95)' }, { transform: 'none' }], 120); cal.e.push(e); if (cal.e.length > 24) cal.e.shift(); if (cal.e.length < 8) { $('calr').textContent = `あと${8 - cal.e.length}回`; return; } const a = [...cal.e].sort((x, y) => x - y), m = Math.round(a[a.length >> 1]), sd = a[Math.floor(a.length * .8)] - a[Math.floor(a.length * .2)]; if (sd > 90) { $('calr').textContent = 'ばらつきが大きめです。続けてたたくと落ち着きます。'; return; } setOff(m); cal.ok = 1; $('calx').textContent = calNext ? 'これで遊ぶ' : 'これでよし'; $('calr').textContent = `ずれは${m}ミリ秒。ボタンの光と音が重なっていれば、合っています。`; }
 const setOff = v => { D.off = Math.max(-200, Math.min(450, v)); D.offs[D.dev] = D.off; $('off').value = D.off; $('offv').textContent = D.off + ' ミリ秒'; store.save(); };
 $('pad').addEventListener('pointerdown', e => { e.preventDefault(); calTap(e.timeStamp); }); $('off').oninput = e => setOff(+e.target.value); $('vol').oninput = e => { D.vol = A.vol = e.target.value / 100; A.out.gain.value = D.vol; store.save(); }; $('gz').onchange = e => { D.gauge = e.target.checked; store.save(); };
 const DEV = ['スピーカー・有線', 'ワイヤレス'];
-function setDev(i) { D.dev = i; const v = D.offs[i], nw = v == null; setOff(nw ? 0 : v); if (nw) D.offs[i] = null; store.save(); devUI(); return nw; } // 補正は出口ごとに別々に覚える
+function setDev(i) { D.dev = i; A.fix = mode === 'cal' ? null : (D.lats || {})[i] ?? null; const v = D.offs[i], nw = v == null; setOff(nw ? 0 : v); if (nw) D.offs[i] = null; store.save(); devUI(); return nw; } // 補正は出口ごとに別々に覚える
 function devUI() { $('dev').textContent = D.dev ? 'ワイヤレス' : 'スピーカー'; $('dev').setAttribute('aria-label', '音の出口：' + DEV[D.dev] + '。押すと切り替え'); document.querySelectorAll('[name=dv]').forEach(e => e.checked = +e.value === D.dev); $('snd').value = D.snd; }
 $('dev').onclick = () => { if (setDev(1 - D.dev)) calOpen(); }; document.querySelectorAll('[name=dv]').forEach(e => e.onchange = () => { setDev(+e.value); if (cal) { cal.e = []; cal.ok = 0; } $('calr').textContent = 'この音で、8回以上たたいてください。'; }); $('snd').onchange = e => { D.snd = e.target.value; store.save(); }; devUI();
-$('calx').onclick = () => { D.fit = { ...D.fit, [D.dev]: 1 }; store.save(); const f = calNext; calNext = null; if (f) { cal = null; f(); } else menu(); }; document.querySelectorAll('.tocal').forEach(b => b.onclick = calOpen);
+$('calx').onclick = () => { D.fit = { ...D.fit, [D.dev]: 1 }; A.fix = A.fix ?? A.lat; D.lats = { ...D.lats, [D.dev]: A.fix }; store.save(); const f = calNext; calNext = null; if (f) { cal = null; f(); } else menu(); }; document.querySelectorAll('.tocal').forEach(b => b.onclick = calOpen);
 document.querySelectorAll('.tocred').forEach(b => b.onclick = () => { mode = 'cred'; show('cred'); }); $('credx').onclick = menu;
 /* 動作確認用 */
 window.__game = { get calT0() { return cal && cal.t0; }, toMove() { A.stop(.2); pick = -1; cal = null; mode = 'move'; show('move'); }, A, D, STAGES, get S() { return S; }, press, release, begin, start, finish, enter, menu, practice, show, get mode() { return mode; }, set b(v) { S.t0 = A.ctx.currentTime - S.tp.t(v); }, err: d => press(performance.now() + d) };

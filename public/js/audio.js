@@ -42,16 +42,16 @@ const A = {
   stop(f = .06) { const p = this.playing; if (!p) return; this.playing = null; const t = this.ctx.currentTime; p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(p.g.gain.value, t); p.g.gain.linearRampToValueAtTime(0, t + f); try { p.n.stop(t + f + .02); } catch {} },
   // いま耳に届いている音の時刻。
   // currentTimeは階段状に進むので直近2秒の最大値を真の線とみなす。出力遅延の申告値は揺れるので、中央値をとって演奏中は動かさない
-  off: null, q: [], ls: [], lat: 0, hold: false, far: 0,
+  off: null, q: [], ls: [], lat: 0, fix: null, hold: false, pt: 0,
   reset() { this.off = null; this.q = []; },
   tick() {
     if (this.ctx.state !== 'running') return this.reset();
-    const p = performance.now() / 1000, d = this.ctx.currentTime - p; this.q.push([p, d]); while (this.q[0][0] < p - 2) this.q.shift();
+    const p = performance.now() / 1000, d = this.ctx.currentTime - p; this.q.push([p, d]); while (this.q[0][0] < p - 1) this.q.shift(); const dt = Math.min(.1, p - this.pt); this.pt = p;
     let m = -1e9; for (const e of this.q) if (e[1] > m) m = e[1];
-    if (this.off === null || Math.abs(m - this.off) > .05) this.off = m; else this.off += clampN(m - this.off, .0005);
+    if (this.off === null || Math.abs(m - this.off) > .05) this.off = m; else this.off += clampN(m - this.off, .06 * dt);
     const c = this.ctx, l = c.outputLatency > 0 ? c.outputLatency : (c.baseLatency || .01) + .015; if (!(l < .7)) return;
     this.ls.push(l); if (this.ls.length > 121) this.ls.shift(); const md = [...this.ls].sort((a, b) => a - b)[this.ls.length >> 1];
-    if (!this.hold || !this.lat) this.lat = md; else { this.far = Math.abs(md - this.lat) > .06 ? this.far + 1 : 0; if (this.far > 90) { this.lat = md; this.far = 0; } } // 演奏中に機器をつなぎ替えたときだけ追従
+    if (this.fix != null) this.lat = this.fix; else if (!this.hold || !this.lat) this.lat = md; // 音合わせをしたときの値に固定。端末の申告は途中で変わるので、演奏中は追わない
   },
   heard(perf = performance.now()) { if (this.off === null) this.off = this.ctx.currentTime - performance.now() / 1000; return perf / 1000 + this.off - this.lat; },
 };
