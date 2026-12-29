@@ -19,3 +19,12 @@ S['ghost']=norm(add((sweep_nz(.6,300,1500)*np.interp(T(.6),[0,.2,.6],[0,1,0]),.8
 # ズラシ：まき戻る音 → つんのめる太鼓。もどし：上がる鈴
 S['zura']=norm(add((sweep_nz(.34,5200,500)*np.interp(T(.34),[0,.02,.34],[0,1,.1]),.6),(_sl(980,330,.34,1),.45),(np.concatenate([np.zeros(int(.24*SR)),st(_d('t1',.95,3,.16,.08)).mean(1)]),.7)),.56)
 S['modo']=norm(add(*[(np.concatenate([np.zeros(int(q*.075*SR)),st(_c('cel',m,.9,.26,.14)).mean(1)]),.6) for q,m in enumerate((79,83,86,91))]),.52)
+# カニのハサミ：頭の一瞬だけ高く、あとが薄かったので、密度を上げて刃の鳴りを少し長く残す
+def _big(k,pk,ring,f0,d):
+    a=S[k].mean(1); n=max(len(a),int(d*SR)); x=np.zeros(n); x[:len(a)]=a/np.abs(a).max(); t=np.arange(n)/SR
+    r=bp(np.random.default_rng(7).standard_normal(n),f0*.8,f0*2.6)*np.exp(-t/(d*.33)); r=r/np.abs(r).max(); w=sum(np.sin(2*np.pi*f0*q*t)*g for q,g in((1,1),(1.51,.6),(2.32,.4)))*np.exp(-t/(d*.4))/2
+    y=np.tanh((x+ring*(.6*r+.5*w))*2.6); S[k]=norm(y,pk,.012)
+_o={k:S[k].copy() for k in('cho','kiC','choL','chokiY')}
+_big('cho',.35,.5,2700,.1); _big('kiC',.34,.5,3900,.09); _big('choL',.42,.5,1500,.13); _big('chokiY',.52,.4,2300,.11)
+for _k,_v in _o.items():
+    f=lambda x:20*np.log10(np.sqrt((np.pad(x.mean(1),(0,6000))[:int(.1*SR)]**2).mean())); print('ハサミ',_k,'%.1f → %.1f dB'%(f(_v),f(S[_k])),'長さ %.2f→%.2f'%(len(_v)/SR,len(S[_k])/SR))
