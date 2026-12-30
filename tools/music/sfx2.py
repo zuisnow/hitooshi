@@ -25,3 +25,11 @@ S['poko']=norm(add((glide(320,760,.11,-9)*dec(.11,18),.9),(cut(O('conh').get(.8,
 _t=T(2.6); S['pukuL']=norm(np.sin(2*np.pi*np.cumsum(150+90*(_t/2.6)**.6+7*np.sin(2*np.pi*9*_t))/SR)*np.interp(_t,[0,.05,2.3,2.6],[0,1,.9,0])*(.75+.25*np.sin(2*np.pi*9*_t)),.24,.1); S['puha']=norm(add((sweep_nz(.3,4200,600)*dec(.3,9),.7),(glide(620,160,.24,9)*dec(.24,10),.7),(cut(O('conh').get(.95,2),.1,.05),.4)),.62)
 S['gata']=norm(add((cut(O('t1').get(.95,-3),.13,.06),.8),(bp(nz(.05),900,5000)*dec(.05,60),.5)),.54); S['goto']=norm(add((cut(O('t2').get(.95,-1),.14,.06),.8),(bp(nz(.05),500,3000)*dec(.05,60),.5)),.54); S['kii']=norm(add((bp(_bz(2300,1900,.2),1500,8000),.7),(cut(O('tri').get(.7,6),.12,.06),.4)),.42); S['tetsu']=norm(add((cut(O('agl').get(.98,-2),.26,.14),.8),(cut(I('cel').get(72,.9),.24,.12),.4)),.54)
 S['tn_ahiru']=_t2('tpst','vib',.5,.6,.3); S['tn_rakko']=_t2('kal','mar'); S['tn_hebi']=_t2('sax','koto',.4,.7,.25,.6); S['tn_shishi']=_t2('koto','mar'); S['tn_fugu']=_t2('vib','kal'); S['tn_hamu']=_t2('mar','tpst',.7,.35,.5,.2)
+# 単純な3つ
+S['kami']=norm(add((sweep_nz(.13,2600,8200)*dec(.13,20),.75),(cut(O('conh').get(.9,7),.07,.03),.55),(cut(O('clv').get(.9,7),.05,.03),.5)),.56)
+S['ponH']=norm(add((cut(O('taiko').get(.9,5),.22,.12),.8),(cut(O('clv').get(.95,-10),.09,.05),.7),(bp(nz(.05),700,3500)*dec(.05,70),.4)),.72)
+S['kaki']=norm(add((cut(O('clv').get(.98,3),.12,.06),.9),(cut(O('agh').get(.8,5),.1,.05),.35)),.58)
+S['kanK']=norm(add((cut(O('agl').get(.95,5),.14,.08),.55),(cut(O('anv').get(.8,3),.16,.1),.45),(cut(O('ss2').get(.95,-3),.09,.04),.6),(glide(230,120,.1,30)*dec(.1,26),.5)),.68)
+S['bui']=norm(add((sweep_nz(.2,900,4200)*dec(.2,14),.7),(cut(O('conm').get(.95,3),.12,.06),.7),(glide(300,620,.12,-9)*dec(.12,18),.4)),.56)
+S['paku']=norm(add((bp(nz(.05),900,5000)*dec(.05,60),.7),(cut(O('conh').get(.98,1),.1,.05),.7),(cut(O('ss1').get(.8,2),.06,.03),.3)),.64)
+S['tn_hanko']=_t2('mar','vib'); S['tn_kitsu']=_t2('mar','cel',.7,.35); S['tn_mogu']=_t2('tpst','mar',.5,.6,.3)
