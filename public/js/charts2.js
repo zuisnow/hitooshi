@@ -75,7 +75,7 @@ STAGES.push({ id: 'daruma', name: 'だるまの大縄', sub: '合図の数で、
   ev: SF('daruma', 'a a a b a b a b ' + 'c c a c b c b c ' + 'r b c c a c b r ' + 'c c b b c a c r ' + 'b c b c c b c b'),
   prac: [{ ev: S2('daruma', 0, 'a a b b') }, { ev: S2('daruma', 0, 'c c c c') }, { ev: S2('daruma', 0, 'b r b r') }],
   say: { bad: '「七回ころんだ。あと一回」', ok: '「手も足もないのに、えらい」', good: '「縄のほうが、目を回した」', max: '「両目とも、入れておこう」' } });
-two_('dango', { sub: '岩の谷。せーのと岩が、ずれて来る', bpm: 134, tint: '#ff9f8f', color: '#a8453f', ink: '#ffffff',
+two_('dango', { sub: '岩の谷。笛と岩が、ずれて来る', bpm: 134, tint: '#ff9f8f', color: '#a8453f', ink: '#ffffff',
   ev: zz(SF('dango', 'n w w a w n n a w ' + 'a w w n a w a w ' + 'w a n w w a a w n ' + 'a w a w n a w w a ' + 'w w a a n w a w w w'), [[48, 64, .5], [96, 112, .5], [144, 160, .5]]),
   prac: [{ ev: S2('dango', 0, 'w w a w w a') }, { ev: zz(S2('dango', 0, 'n n a n w a'), [[8, 16, .5]]) }],
   say: { bad: '「谷が、ひとつ増えた」', ok: '「番号！　……三！」', good: '「岩が、道をゆずったな」', max: '「四ひきとも、傷ひとつなし」' } });

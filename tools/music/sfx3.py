@@ -28,3 +28,9 @@ _o={k:S[k].copy() for k in('cho','kiC','choL','chokiY')}
 _big('cho',.35,.5,2700,.1); _big('kiC',.34,.5,3900,.09); _big('choL',.42,.5,1500,.13); _big('chokiY',.52,.4,2300,.11)
 for _k,_v in _o.items():
     f=lambda x:20*np.log10(np.sqrt((np.pad(x.mean(1),(0,6000))[:int(.1*SR)]**2).mean())); print('ハサミ',_k,'%.1f → %.1f dB'%(f(_v),f(S[_k])),'長さ %.2f→%.2f'%(len(_v)/SR,len(S[_k])/SR))
+# だんごむしの「せーの」：体育の先生の、玉入りの笛。「ピー」「ピッ」。近い高さの音が3つ重なり、玉がころがって震える
+def _fue(d,up=0.):
+    t=T(d); r=1+.012*np.sin(2*np.pi*34*t); g=np.minimum(1,t/.012)*np.minimum(1,(d-t)/.018); x=0
+    for f,a in((2480,1.),(2790,.8),(3120,.45)): x=x+a*np.sin(2*np.pi*np.cumsum(f*r*(1+up*t/d-.05*np.exp(-t*70)))/SR)
+    x=x*(.68+.32*np.sin(2*np.pi*34*t+1)); return (np.tanh(x*.9)+.22*bp(nz(d),2200,8000))*g
+S['see']=norm(_fue(.38),.5); S['noo']=norm(add((_fue(.13,.05),.9),(_d('clv',.85,6,.05,.03),.25)),.62)

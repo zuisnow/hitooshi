@@ -251,7 +251,7 @@ const STAGES = [
     ev: [].concat(seq('kaba', 4, 'u u k k f k k u d f', 'K'), seq('maki', 36, 'n n n o n r o n l n n r n', 'M'), seq('yagi', 68, 'j j q m j q x m j x j q m j', 'Y'), seq('panda', 100, 's n n x x n n s n n x', 'N'),
       seq('kaba', 132, 'u k k f d', 'K'), seq('panda', 148, 'n n x n n x', 'N'), seq('maki', 164, 'n o r o n r', 'M'), seq('yagi', 180, 'x q m x j q', 'Y'), [{ s: 'matsuri', k: 'matsuri', b: 197 }]),
     say: { bad: '「太鼓、やぶれちゃった」', ok: '「まあ、祭りだしね」', good: '「もう一周、踊っていこう」', max: '「今年の祭りは、終わりたくないな」' } },
-  { id: 'dango', name: 'だんごむし探検隊', sub: '「せーの」で丸まり、同じ拍で開く', bpm: 120, bpb: 4, end: 182, scene: 'dango', loop: 16,
+  { id: 'dango', name: 'だんごむし探検隊', sub: '笛の「ピー、ピッ」で丸まり、同じ拍で開く', bpm: 120, bpb: 4, end: 182, scene: 'dango', loop: 16,
     color: '#8a6fb0', ink: '#ffffff',
     ev: seq('dango', 16, 'n n n n a n n n n a n n a ' + 'n w n w b n w a n n w b n ' + 'w w a b n n w w a b n w ' + 'a b w n a w w n n b w n ' + 'b w w a b n w w w a b ', 'G'),
     prac: [
