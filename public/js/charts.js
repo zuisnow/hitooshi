@@ -116,7 +116,7 @@ const STAGES = [
       { t: 'ろうそくが灯るリズムを1小節聴く。\n次の小節で、同じリズムで吹き消す。', ev: hyaku(0, [h('F', 0, 1, 2), h('G', 0, 1, 2)]) },
       { t: '拍の裏に灯ることもある。\n体で数えて、同じ場所で消す。', ev: hyaku(0, [h('F', 0, 1.5, 2), h('G', 0, .75, 1.5)]) }],
     say: { bad: '「一本、消し忘れておるぞ」', ok: '「おや、うしろに誰かおるな」', good: '「お見事。もう何も見えぬ」', max: '「……百本目は、だれが消した？」' } },
-  { id: 'mix', name: '年越しリミックス', sub: 'ワールド5の4つが、続けて来る', bpm: 132, bpb: 4, end: 206, scene: 'kai',
+  { id: 'mix', name: 'リミックス5', sub: 'ワールド5の4つが、続けて来る', bpm: 132, bpb: 4, end: 206, scene: 'kai',
     color: '#33357f', ink: '#ffd76a',
     ev: [].concat(
       line('kai', 8, 4, 'm|k k2|m|d d2|g|k k2|m|d k2'),
@@ -171,7 +171,7 @@ const STAGES = [
       { t: '「キュッ」はきゅうり。速い。\nすぐ次の拍ですくう。', ev: seq('kappa', 0, 'n q n q n n q q', 'C') },
       { t: '「サラサラ」と続いたら2つ。\n「コトコト」のあと、半拍で2回。', ev: seq('kappa', 0, 'w n n w n q', 'C') }],
     say: { bad: '「つゆだけ、飲んだ」', ok: '「おなか七分目。わるくない」', good: '「一本も、川に返さなかったね」', max: '「お皿の水まで、おいしくなった」' } },
-  { id: 'mix2', name: '初日の出リミックス', sub: 'ワールド2の4つが、続けて来る', bpm: 132, bpb: 4, end: 208, scene: 'tako',
+  { id: 'mix2', name: 'リミックス2', sub: 'ワールド2の4つが、続けて来る', bpm: 132, bpb: 4, end: 208, scene: 'tako',
     color: '#ff8a5c', ink: '#2b1d2f',
     ev: [].concat(tako(4, 's|q q2|w|o o2|q q1 q2|s|o o2|w'), ashika(36, 16, [[2, 1, 1, 1.5, 1.5, 1, 2, 2], [1.5, 1.5, 1, .5, .5, 1, 2, 2]]), seq('kappa', 68, 'n n n q w n n q n w n q', 'C'),
       jizo(96, [1, .75, .5, 'w']), tako(128, 'o o2|q q1 q2|s|w'), seq('kappa', 144, 'n q w n n w', 'C'), ashika(160, 16, [[1, 1, 1.5, 1.5, 1, 2, 1, 1]]), jizo(176, [.75, 'w']), [{ s: 'jizo', k: 'j', b: 192, d: .5, o: 1 }],
@@ -209,7 +209,7 @@ const STAGES = [
       { t: 'すばやく3つなら、2拍あとと、その次。', ev: seq('bijutsu', 0, 'a c a c', 'b') },
       { t: '2つなら、6拍あと。\n本番では、そのあいだ音楽が止まる。', ev: seq('bijutsu', 0, 'b b', 'b') }],
     say: { bad: '「石像が、もう帰ってしまった」', ok: '「1部屋、ついたままだったぞ」', good: '「闇でも、時計いらずだな」', max: '「静けさまで、きみの言うとおりだ」' } },
-  { id: 'mix3', name: '冬じたくリミックス', sub: 'ワールド3の4つが、続けて来る', bpm: 128, bpb: 4, end: 208, scene: 'sento',
+  { id: 'mix3', name: 'リミックス3', sub: 'ワールド3の4つが、続けて来る', bpm: 128, bpb: 4, end: 208, scene: 'sento',
     color: '#5f7fd0', ink: '#ffffff',
     ev: [].concat(seq('sento', 4, 'A B A B C A B'), seq('tokoro', 36, 'P S t t P S t t P t t', 't'), seq('yuki', 68, 'g d h h s d h h s g', 'y'), seq('bijutsu', 100, 'a c b a c b', 'b'),
       seq('sento', 132, 'A B C'), seq('bijutsu', 148, 'a c b', 'b'), seq('yuki', 164, 'd h h s d', 'y'), seq('tokoro', 180, 'S t t P t', 't'), [{ s: 'yukifin', k: 'yukifin', b: 197 }]),
@@ -246,7 +246,7 @@ const STAGES = [
       { t: 'しゃぼん玉は、ゆっくり3拍半。\n急がず、これも裏で返す。', ev: seq('panda', 0, 's n n s n n', 'N') },
       { t: '「ハイッ」で羽根つき。\n相手の「カッ」のすぐあと、裏を3回。', ev: seq('panda', 0, 'x n n x n n', 'N') }],
     say: { bad: '「すずしかった。風だけは来てた」', ok: '「笹、半分わけてあげる」', good: '「いい風だ。日が暮れるまでやろう」', max: '「羽根が、地面を忘れてるよ」' } },
-  { id: 'mix4', name: '夕まつりリミックス', sub: 'ワールド1の4つが、続けて来る', bpm: 128, bpb: 4, end: 208, scene: 'kaba',
+  { id: 'mix4', name: 'リミックス1', sub: 'ワールド1の4つが、続けて来る', bpm: 128, bpb: 4, end: 208, scene: 'kaba',
     color: '#c65a7c', ink: '#ffffff',
     ev: [].concat(seq('kaba', 4, 'u u k k f k k u d f', 'K'), seq('maki', 36, 'n n n o n r o n l n n r n', 'M'), seq('yagi', 68, 'j j q m j q x m j x j q m j', 'Y'), seq('panda', 100, 's n n x x n n s n n x', 'N'),
       seq('kaba', 132, 'u k k f d', 'K'), seq('panda', 148, 'n n x n n x', 'N'), seq('maki', 164, 'n o r o n r', 'M'), seq('yagi', 180, 'x q m x j q', 'Y'), [{ s: 'matsuri', k: 'matsuri', b: 197 }]),
@@ -283,7 +283,7 @@ const STAGES = [
       { t: '「タタタタン」は3連。\n1拍を3つに割って、4打。', ev: seq('tapza', 0, 'w t w t', 'U') },
       { t: '「タンタ、タンタ」は、はねて4打。', ev: seq('tapza', 0, 'f s f w', 'U') }],
     say: { bad: '「床が、いちばん拍手してた」', ok: '「チーズ代くらいは出そうだ」', good: '「幕が、閉まりたがらない」', max: '「足が六本に、見えなかった」' } },
-  { id: 'mix5', name: '大団円リミックス', sub: 'みんなで合わせる4つが、続けて来る', bpm: 116, bpb: 4, end: 208, scene: 'dango',
+  { id: 'mix5', name: 'リミックス4', sub: 'みんなで合わせる4つが、続けて来る', bpm: 116, bpb: 4, end: 208, scene: 'dango',
     color: '#d8892b', ink: '#2b1d2f',
     ev: [].concat(seq('dango', 4, 'n n a w n b w n a w n b', 'G'), seq('kingyo', 36, 'p q r q s r s q', 'E'), seq('hiyoko', 68, 'i m u o b j u o', 'H'), seq('tapza', 100, 's f w s f w f t', 'U'),
       seq('dango', 132, 'a w n b n w', 'G'), seq('tapza', 148, 's w f w', 'U'), seq('hiyoko', 164, 'i m u o', 'H'), seq('kingyo', 180, 's r s q', 'E'), [{ s: 'daien', k: 'daien', b: 197 }]),
@@ -331,6 +331,9 @@ function tempo(stage) {
   return { t: b => { const i = Math.max(0, Math.min(n, Math.floor(b / q))); return m[i] + (b - i * q) * sp(i); }, b: t => { let i = 0; while (i < n && t >= m[i + 1]) i++; return i * q + (t - m[i]) / sp(i); }, sp: b => sp(Math.floor(b / q)) };
 }
 // 押したときに鳴る音程。いまの和音の中から、前の音に近いところを上がり下がりする
+// 練習など、旋律の表(tones.js)がない所で使う。和音の音をなめらかにたどる
 function tune(notes, ch, loop) {
   let p = 77, up = 1; for (const n of notes) { const b = loop ? n.b % loop : n.b; let k = null; for (const q of ch) { if (q[0] <= b + .01) k = q[1]; else break; } if (!k) continue;
     const pool = []; for (let m = 71; m <= 86; m++) if (k.some(x => (x - m) % 12 === 0)) pool.push(m); const c = pool.filter(m => up > 0 ? m > p : m < p); if (!c.length || Math.abs((c[up > 0 ? 0 : c.length - 1]) - p) > 7) up = -up; const c2 = pool.filter(m => up > 0 ? m > p : m < p); p = c2.length ? (up > 0 ? c2[0] : c2[c2.length - 1]) : pool[0]; n.tone = p; } }
+// 本番の押した音は、曲の主旋律の音にする。表は tools/music/tones.js が作る
+const melody = (id, notes) => { const t = typeof TONES !== 'undefined' && TONES[id]; if (!t || t.length !== notes.length * 2) return; notes.forEach((n, i) => { n.tone = t.charCodeAt(i * 2) + 22; n.tone2 = t.charCodeAt(i * 2 + 1) + 22; }); };

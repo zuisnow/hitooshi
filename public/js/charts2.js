@@ -137,13 +137,13 @@ STAGES.push({ id: 'mogu', name: 'モグラの新聞配達', sub: '飛んでく�
 const mk = (n, name, sub, bpm, ev, o) => STAGES.push({ id: 'mix' + n, name, sub, bpm, bpb: 4, end: 208, scene: ev[0].s === 'zura' ? ev[1].s : ev[0].s, ev, prac: null, ...o });
 const F_ = (n, b = 197) => [{ s: 'fin' + n, k: 'fin' + n, b }], t2 = (tint, ev) => ev.map(e => ({ ...e, tint }));
 const TI = id => base(id).tint;
-mk(6, '宵の口リミックス', 'ワールド6の4つが、続けて来る', 138, [].concat(clock(4, 'L D L T D L D T', .5), t2(TI('kaba2'), S2('kaba', 36, 'u k k d f k k u d')), S2('roket', 68, 'a b c c d b c c a'), S2('ahiru', 100, 'a b c d b c d'),
+mk(6, 'リミックス6', 'ワールド6の4つが、続けて来る', 138, [].concat(clock(4, 'L D L T D L D T', .5), t2(TI('kaba2'), S2('kaba', 36, 'u k k d f k k u d')), S2('roket', 68, 'a b c c d b c c a'), S2('ahiru', 100, 'a b c d b c d'),
   clock(132, 'D T L D', .5), S2('ahiru', 148, 'a c d a'), S2('roket', 164, 'c c b d c c'), t2(TI('kaba2'), zz(S2('kaba', 180, 'k k d u d'), [[184, 192, .5]])), F_(6)), { color: '#4a4fb0', ink: '#ffffff', say: { bad: '「夜は、まだこれから」', ok: '「提灯が、半分ついた」', good: '「宵の口にしては、上出来」', max: '「一番星が、アンコールした」' } });
-mk(7, '河原リミックス', 'ワールド7の4つが、続けて来る', 130, [].concat(S2('rakko', 4, 'a a b c e d a a b c'), S2('kani', 36, 'a b b c c d b c a c b'), t2(TI('ashika2'), ashika(68, 16, [[1, .5, .5, 1.5, 1.5, 1, 2, 2], [1.5, .5, 1, 1, 1.5, 1.5, 1, 1.5]])), S2('ninja', 100, 'r l d r s x l d r l s r').filter(e => e.b < 130),
+mk(7, 'リミックス7', 'ワールド7の4つが、続けて来る', 130, [].concat(S2('rakko', 4, 'a a b c e d a a b c'), S2('kani', 36, 'a b b c c d b c a c b'), t2(TI('ashika2'), ashika(68, 16, [[1, .5, .5, 1.5, 1.5, 1, 2, 2], [1.5, .5, 1, 1, 1.5, 1.5, 1, 1.5]])), S2('ninja', 100, 'r l d r s x l d r l s r').filter(e => e.b < 130),
   S2('rakko', 132, 'd c a a e'), S2('ninja', 148, 'd l x d r s'), S2('kani', 164, 'd c c b b a'), t2(TI('ashika2'), ashika(180, 16, [[1, .5, .5, 1, 1.5, 1.5, 1, 1]])), F_(7)), { color: '#c8643f', ink: '#ffffff', say: { bad: '「みんな、流されてった」', ok: '「川下で、だいたい会えた」', good: '「石まで、はねていたね」', max: '「川が、逆立ちした」' } });
-mk(8, '縁日リミックス', 'ワールド8の4つが、続けて来る', 134, [].concat(S2('hebi', 4, 'a b c d b c d'), S2('daruma', 36, 'b c c a b c b c'), t2(TI('dango2'), S2('dango', 68, 'w a w w a n w a w')).filter(e => e.b < 98), S2('hanko', 100, 'a b d a c c b b e d b d a'),
+mk(8, 'リミックス8', 'ワールド8の4つが、続けて来る', 134, [].concat(S2('hebi', 4, 'a b c d b c d'), S2('daruma', 36, 'b c c a b c b c'), t2(TI('dango2'), S2('dango', 68, 'w a w w a n w a w')).filter(e => e.b < 98), S2('hanko', 100, 'a b d a c c b b e d b d a'),
   S2('hebi', 132, 'd c b d'), S2('hanko', 148, 'c b d c e b'), t2(TI('dango2'), zz(S2('dango', 164, 'w a w w a'), [[164, 179, .5]])), S2('daruma', 181, 'c b c b').map(e => ({ ...e, b: e.b - 1 })), F_(8)), { color: '#b83a4a', ink: '#ffffff', say: { bad: '「金魚も、逃げてった」', ok: '「りんごあめ、半分あげる」', good: '「太鼓が、手をとめて見てた」', max: '「屋台が、列になって踊った」' } });
-mk(9, '月見リミックス', 'ワールド9の4つが、続けて来る', 144, [].concat(S2('shishi', 4, 'a b c b a b c b'), S2('kitsu', 36, 'a a b b a b b'), S2('fugu', 68, 'a b c d d b c'), S2('bou', 100, 'a b c c b b c c b'),
+mk(9, 'リミックス9', 'ワールド9の4つが、続けて来る', 144, [].concat(S2('shishi', 4, 'a b c b a b c b'), S2('kitsu', 36, 'a a b b a b b'), S2('fugu', 68, 'a b c d d b c'), S2('bou', 100, 'a b c c b b c c b'),
   S2('shishi', 132, 'b c b a'), S2('kitsu', 148, 'b a b'), S2('bou', 164, 'b c c b b'), S2('fugu', 180, 'b d d c'), F_(9)), { color: '#3a5a9f', ink: '#ffffff', say: { bad: '「月が、くもに帰った」', ok: '「だんごは、まだ三つある」', good: '「影まで、そろっていたね」', max: '「月のほうが、見あげてた」' } });
 // リミックス10：これまでの全部。1つ8拍で、39作品をかけ抜ける
 { const E = [
@@ -157,7 +157,7 @@ mk(9, '月見リミックス', 'ワールド9の4つが、続けて来る', 144,
   b => S2('hebi', b, 'c d'), b => S2('daruma', b, 'c b'), b => t2(TI('dango2'), S2('dango', b, 'w a')), b => S2('hanko', b, 'c b d'),
   b => S2('shishi', b, 'b c'), b => S2('kitsu', b, 'b a'), b => S2('fugu', b, 'b d d'), b => S2('bou', b, 'b c c'),
   b => S2('mogu', b, 'c a'), b => S2('hamu', b, 'c c b'), b => t2(TI('tokoro2'), S2('tokoro', b, 't t S')), b => t2(TI('mochi2'), mochi(b, 'x t|x x'))];
-  const Z = new Set([21, 26, 30]); mk(10, 'ジャストン大リミックス', 'これまでの全作品が、かけ足で来る', 138, E.flatMap((f, i) => { const b = 4 + i * 8, v = f(b); return Z.has(i) ? zz(v, [[b, b + 8, .5]]) : v; }).concat(F_(10, 325)), { end: 336, color: '#e0a020', ink: '#2b1d2f', say: { bad: '「みんな、いるよ。もう一回」', ok: '「ここまで来た手だ。大丈夫」', good: '「全員が、きみの名前を呼んでる」', max: '「——ジャストン！」' } }); }
+  const Z = new Set([21, 26, 30]); mk(10, 'リミックス10', 'これまでの全作品が、かけ足で来る', 138, E.flatMap((f, i) => { const b = 4 + i * 8, v = f(b); return Z.has(i) ? zz(v, [[b, b + 8, .5]]) : v; }).concat(F_(10, 325)), { end: 336, color: '#e0a020', ink: '#2b1d2f', say: { bad: '「みんな、いるよ。もう一回」', ok: '「ここまで来た手だ。大丈夫」', good: '「全員が、きみの名前を呼んでる」', max: '「——ジャストン！」' } }); }
 const LATER = []; // たこ焼き・カメレオン・腹つづみは、覚える形が多いので先のワールドへ回す
 const W2 = 'kaba2 roket ahiru clock mix6 rakko kani ashika2 ninja mix7 hanko hebi daruma dango2 mix8 kitsu shishi fugu bou mix9 mogu hamu tokoro2 mochi2 mix10'.split(' ');
 { const O = ORDER.filter(x => x !== 'clock').concat(W2); for (let i = STAGES.length; i--;) if (!O.includes(STAGES[i].id)) LATER.push(...STAGES.splice(i, 1)); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }
