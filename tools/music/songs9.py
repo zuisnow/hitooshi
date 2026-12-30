@@ -73,9 +73,9 @@ add('mix9',MX('off','st','half','st',('off','st','st','st')),bpm=144,A='Eb Bb Cm
  mA='0,70 1,75 2,79 3,75|0,77 2,74|0,75 1,72 2,75 3,79|0,79 2,74',mB='0,84 2,79|0,82 2,79|0,80 1,84 2,87|0,87 2,82',
  mC='0,84 1,80 2,75 3,80|0,82 1.5,77 2,74|0,79 1,82 2,86 3,82|0,84 2,79|0,80 1,84 2,87 3,84|0,86 1.5,82 2,77|0,79 1,82 2,87|0,85 2,82',lead=('vib','vln'),comp='gst',key='rhodes',riff='cel',col='slb')
 # 大リミックス: 8拍ごとに場面のノリへ寄る。サビに戻るたびに1音ずつ上がる
-FE='st st st off st st st tri off half st tri st st tri off st half half st st st st st st tri st st st st st st off off st st st st tri st'.split()
+FE='st st st st st st st st st st st off off off off off st st st st st half half st st st st st st st tri tri tri tri half'.split()
 PT=[('A',0),('C',0),('A',0),('B',0),('C',2),('A',2),('C',2),('B',2),('C',4),('C',4)]
-add('mix10',[(4+i*8,12+i*8,PT[i//4][0],f,PT[i//4][1]) for i,f in enumerate(FE)],bpm=138,E=328,fin=260,A='D A Bm F#m G D Em A',B='Bm F#m G D Em F#m G A',C='G A F#m Bm Em A D D7',end='F#',
+add('mix10',[(4+i*8,12+i*8,PT[i//4][0],f,PT[i//4][1]) for i,f in enumerate(FE)],bpm=138,E=288,fin=228,A='D A Bm F#m G D Em A',B='Bm F#m G D Em F#m G A',C='G A F#m Bm Em A D D7',end='F#',
  mA='0,74 .5,78 1,81 1.5,78 2,74 3,78|0,76 2,73 3,69|0,74 .5,78 1,83 2,81 3,78|0,81 2,78',mB='0,83 3,81|0,81 2,78|0,79 1,83 2,86|0,86 2,81',
  mC='0,83 .5,83 1,86 1.5,83 2,79 3,83|0,81 1,85 2,88|0,85 .5,81 1,78 2,81 3,85|0,83 1.5,78 2,74|0,79 .5,81 1,83 2,88 3,86|0,85 1.5,81 2,76|0,78 .5,81 1,86 2,86 3,81|0,84 1,81 2,78',lead=('tp','vib'),comp='gst',key='piano',riff='mar',col='tamb')
 def p_loop(n): # 練習用: 旋律なしの4小節
