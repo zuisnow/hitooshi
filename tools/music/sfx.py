@@ -213,7 +213,7 @@ from render3 import YB_
 HT=json.load(open('/home/claude/mus/hits.json')); BP=dict(kai=(116,4),mochi=(128,4),mix=(132,4),tako=(152,4),ashika=(116,4),clock=(264,7),mix2=(132,4),sento=(84,4),tokoro=(124,4),yuki=(YB_,4),mix3=(128,4),kaba=(132,4),maki=(112,4),yagi=(124,4),panda=(136,4),mix4=(128,4),dango=(120,4),kingyo=(126,4),hiyoko=(132,4),tapza=(108,4),mix5=(116,4),kappa=(118,4),**BP2)
 def lean(n,x):
     # 打つ場所に、うすい打楽器を足して曲のほうから寄り添う
-    if n not in BP: return x
+    if n not in BP or n=='mix10': return x # リミックス10は並びが毎回変わるので、曲に打つ場所を混ぜない
     bp_,q=BP[n]; bars=len(bp_) if hasattr(bp_,'__len__') else int(len(x)/SR*bp_/60/q)+1; s=Song(bp_,bars,q,1)
     for h,h2,sc in HT[n]:
         if sc in('whale','hyaku','jizo','bijutsu','joya','hinode','yukifin','matsuri','daien'): continue

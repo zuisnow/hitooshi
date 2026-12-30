@@ -295,9 +295,9 @@ T.hinode = { cue: [[0, 'rin'], [1, 'rin'], [2, 'rin']], hit: [3] };
 T.end = { cue: [[0, 'pound'], [0, 'oni']], hit: [] };
 
 // リミックスの中の「歌う高さ」を、そのとき鳴っている和音に合わせる
-const fitPitch = id => { if (typeof AMAP === 'undefined' || !AMAP.ch[id]) return; const ch = AMAP.ch[id], at = b => { let k = ch[0][1]; for (const q of ch) if (q[0] <= b + .01) k = q[1]; return k.map(m => m % 12); };
+const fitPitch = (id, ev) => { if (typeof AMAP === 'undefined' || !AMAP.ch[id]) return; const ch = AMAP.ch[id], at = b => { let k = ch[0][1]; for (const q of ch) if (q[0] <= b + .01) k = q[1]; return k.map(m => m % 12); };
   const near = (p, b, len = 0) => { let ok = at(b); for (let t = b + 1; t < b + len; t++) { const w = ok.filter(x => at(t).includes(x)); if (w.length) ok = w; } let r = p, d = 99; for (let m = p - 5; m <= p + 6; m++) if (ok.includes(m % 12) && Math.abs(m - p) < d) { d = Math.abs(m - p); r = m; } return r; };
-  for (const e of STAGES.find(s => s.id === id).ev) if (e.s === 'whale') e.n = e.n.map(([o, l, a, r]) => [o, l, near(a, e.b + o, l), near(r, e.b + e.gap + o, l)]); else if (e.s === 'hyaku') e.n = e.n.map(([o, p]) => [o, near(p, e.b + o)]); }; fitPitch('mix')
+  for (const e of ev || STAGES.find(s => s.id === id).ev) if (e.s === 'whale') e.n = e.n.map(([o, l, a, r]) => [o, l, near(a, e.b + o, l), near(r, e.b + e.gap + o, l)]); else if (e.s === 'hyaku') e.n = e.n.map(([o, p]) => [o, near(p, e.b + o)]); }; fitPitch('mix')
 
 // 並び順。5つで1列、下から上へ
 const ORDER = 'kaba maki yagi panda mix4 jizo ashika kappa tako mix2 sento bijutsu yuki tokoro mix3 dango kingyo tapza hiyoko mix5 kai whale hyaku mochi mix clock'.split(' '); /* 26個目からはワールド6 */ STAGES.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
@@ -335,5 +335,10 @@ function tempo(stage) {
 function tune(notes, ch, loop) {
   let p = 77, up = 1; for (const n of notes) { const b = loop ? n.b % loop : n.b; let k = null; for (const q of ch) { if (q[0] <= b + .01) k = q[1]; else break; } if (!k) continue;
     const pool = []; for (let m = 71; m <= 86; m++) if (k.some(x => (x - m) % 12 === 0)) pool.push(m); const c = pool.filter(m => up > 0 ? m > p : m < p); if (!c.length || Math.abs((c[up > 0 ? 0 : c.length - 1]) - p) > 7) up = -up; const c2 = pool.filter(m => up > 0 ? m > p : m < p); p = c2.length ? (up > 0 ? c2[0] : c2[c2.length - 1]) : pool[0]; n.tone = p; } }
-// 本番の押した音は、曲の主旋律の音にする。表は tools/music/tones.js が作る
-const melody = (id, notes) => { const t = typeof TONES !== 'undefined' && TONES[id]; if (!t || t.length !== notes.length * 2) return; notes.forEach((n, i) => { n.tone = t.charCodeAt(i * 2) + 22; n.tone2 = t.charCodeAt(i * 2 + 1) + 22; }); };
+// 主旋律(mel: [拍, 長さ, 高さ])から、押した音の高さを決める
+const lineOf = (notes, mel, ch) => { const med = [...mel.map(q => q[2])].sort((a, b) => a - b)[mel.length >> 1], sh = Math.round((78 - med) / 12) * 12, fold = m => { m += sh; while (m > 87) m -= 12; while (m < 70) m += 12; return m; }, at = b => { let k = ch[0][1]; for (const q of ch) if (q[0] <= b + .01) k = q[1]; else break; return [...new Set(k.map(m => m % 12))]; }; let prev = null, pb = -9;
+  const pick = b => { let i = -1; for (let j = 0; j < mel.length; j++) if (mel[j][0] <= b + .17) i = j; else break; const c = mel[i], nx = mel[i + 1]; if (c && Math.abs(c[0] - b) <= .17) return fold(c[2]); const k = at(b), cur = c && b < c[0] + Math.max(c[1], 1) + .5 ? fold(c[2]) : null, to = nx && nx[0] - b < 4 ? fold(nx[2]) : cur ?? 78, from = prev != null && b - pb < 3 ? prev : cur ?? to; let best = null, bs = 1e9;
+    for (let m = 70; m <= 87; m++) { if (!k.includes(m % 12)) continue; const sc = Math.abs(m - (from + to) / 2) + (cur != null && Math.abs(m - cur) === 1 ? 6 : 0) + (k.some(x => (m - x + 144) % 12 === 1) ? 2 : 0) + ((to - from) * (m - from) < 0 ? 3 : 0) + (m === from ? 4 : 0) + (Math.abs(m - from) > 7 ? 6 : 0); if (sc < bs) { bs = sc; best = m; } } return best ?? cur ?? 78; };
+  for (const n of notes) { const m = pick(n.b); prev = m; pb = n.b; let r = m; if (n.b2 != null) { r = pick(n.b2); if (r === m) { const k = at(n.b2); for (let q = m + 3; q <= Math.min(88, m + 9); q++) if (k.includes(q % 12)) { r = q; break; } } prev = r; pb = n.b2; } n.tone = m; n.tone2 = r; } };
+// 本番の押した音は、曲の主旋律の音にする。並びが変わるステージは、その場で決める。表は tools/music/tones.js が作る
+const melody = (id, notes) => { if (typeof MELS !== 'undefined' && MELS[id]) return lineOf(notes, MELS[id], AMAP.ch[id]); const t = typeof TONES !== 'undefined' && TONES[id]; if (!t || t.length !== notes.length * 2) return; notes.forEach((n, i) => { n.tone = t.charCodeAt(i * 2) + 22; n.tone2 = t.charCodeAt(i * 2 + 1) + 22; }); };

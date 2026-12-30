@@ -146,6 +146,7 @@ mk(8, 'リミックス8', 'ワールド8の4つが、続けて来る', 134, [].c
 mk(9, 'リミックス9', 'ワールド9の4つが、続けて来る', 144, [].concat(S2('shishi', 4, 'a b c b a b c b'), S2('kitsu', 36, 'a a b b a b b'), S2('fugu', 68, 'a b c d d b c'), S2('bou', 100, 'a b c c b b c c b'),
   S2('shishi', 132, 'b c b a'), S2('kitsu', 148, 'b a b'), S2('bou', 164, 'b c c b b'), S2('fugu', 180, 'b d d c'), F_(9)), { color: '#3a5a9f', ink: '#ffffff', say: { bad: '「月が、くもに帰った」', ok: '「だんごは、まだ三つある」', good: '「影まで、そろっていたね」', max: '「月のほうが、見あげてた」' } });
 // リミックス10：これまでの全部。1つ8拍で、39作品をかけ抜ける
+const MIXUP = {};
 { const E = [
   b => S2('kaba', b, 'u k k'), b => S2('maki', b, 'n n r'), b => S2('yagi', b, 'j q x'), b => S2('panda', b, 'n n x'),
   b => jizo(b, ['w']), b => ashika(b, 8, [[1, 1.5, 1.5]]), b => S2('kappa', b, 'n q w'), b => tako(b, 's|q q2'),
@@ -157,8 +158,13 @@ mk(9, 'リミックス9', 'ワールド9の4つが、続けて来る', 144, [].c
   b => S2('hebi', b, 'c d'), b => S2('daruma', b, 'c b'), b => t2(TI('dango2'), S2('dango', b, 'w a')), b => S2('hanko', b, 'c b d'),
   b => S2('shishi', b, 'b c'), b => S2('kitsu', b, 'b a'), b => S2('fugu', b, 'b d d'), b => S2('bou', b, 'b c c'),
   b => S2('mogu', b, 'c a'), b => S2('hamu', b, 'c c b'), b => t2(TI('tokoro2'), S2('tokoro', b, 't t S')), b => t2(TI('mochi2'), mochi(b, 'x t|x x'))];
-  const Z = new Set([21, 26, 30]); mk(10, 'リミックス10', 'これまでの全作品が、かけ足で来る', 138, E.flatMap((f, i) => { const b = 4 + i * 8, v = f(b); return Z.has(i) ? zz(v, [[b, b + 8, .5]]) : v; }).concat(F_(10, 325)), { end: 336, color: '#e0a020', ink: '#2b1d2f', say: { bad: '「みんな、いるよ。もう一回」', ok: '「ここまで来た手だ。大丈夫」', good: '「全員が、きみの名前を呼んでる」', max: '「——ジャストン！」' } }); }
+  const Z = new Set([21, 26, 30]), lay = o => o.flatMap((j, i) => { const b = 4 + i * 8, v = E[j](b); return Z.has(j) ? zz(v, [[b, b + 8, .5]]) : v; }).concat(F_(10, 325)); MIXUP.lay = lay; MIXUP.n = E.length; MIXUP.z = Z;
+  mk(10, 'リミックス10', '全作品が、毎回ちがう順番で来る', 138, lay(E.map((_, i) => i)), { end: 336, color: '#e0a020', ink: '#2b1d2f', say: { bad: '「みんな、いるよ。もう一回」', ok: '「ここまで来た手だ。大丈夫」', good: '「全員が、きみの名前を呼んでる」', max: '「——ジャストン！」' } }); }
 const LATER = []; // たこ焼き・カメレオン・腹つづみは、覚える形が多いので先のワールドへ回す
 const W2 = 'kaba2 roket ahiru clock mix6 rakko kani ashika2 ninja mix7 hanko hebi daruma dango2 mix8 kitsu shishi fugu bou mix9 mogu hamu tokoro2 mochi2 mix10'.split(' ');
 { const O = ORDER.filter(x => x !== 'clock').concat(W2); for (let i = STAGES.length; i--;) if (!O.includes(STAGES[i].id)) LATER.push(...STAGES.splice(i, 1)); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }
 fitPitch('mix10');
+// リミックス10は、遊ぶたびに並びを変える。1拍前に合図が鳴るもの(PRE)は、最後の手が早く終わるもの(EARLY)のあとにだけ置く
+MIXUP.order = () => { const PRE = [4, 29, 39], EARLY = [5, 6, 18, 20, 22, 27, 30, 36, 37], LATE = [0, 3, 8, 11, 13, 19, 23, 25, 28, 31, 32, 35, 39], sh = a => { for (let i = a.length; i-- > 1;) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  for (;;) { const o = sh([...Array(MIXUP.n).keys()].filter(i => !PRE.includes(i))), p = sh([...EARLY]); sh([...PRE]).forEach((x, i) => o.splice(o.indexOf(p[i]) + 1, 0, x)); if (MIXUP.z.has(o[0]) || o[0] === MIXUP.last || o.some((x, i) => MIXUP.z.has(x) && LATE.includes(o[i - 1]))) continue; MIXUP.last = o[0]; return o; } };
+STAGES.find(s => s.id === 'mix10').mixup = () => { const ev = MIXUP.lay(MIXUP.order()); fitPitch('mix10', ev); return ev; };
