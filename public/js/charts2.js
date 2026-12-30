@@ -164,3 +164,63 @@ const LATER = []; // たこ焼き・カメレオン・腹つづみは、覚え�
 const W2 = 'kaba2 roket ahiru clock mix6 rakko kani ashika2 ninja mix7 hanko hebi daruma dango2 mix8 kitsu shishi fugu bou mix9 mogu hamu tokoro2 mochi2 mix10'.split(' ');
 { const O = ORDER.filter(x => x !== 'clock').concat(W2); for (let i = STAGES.length; i--;) if (!O.includes(STAGES[i].id)) LATER.push(...STAGES.splice(i, 1)); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }
 fitPitch('mix10');
+
+/* ================ ワールド11〜13：3拍子・はねる拍・変わる拍子 ================ */
+const J3 = 1 / 3;
+def('fl', { a: [at3('wana', 0), [2], 2], b: [at3('wana', 0, 1), [2, 3], 2], c: [at3('wana', 0, .5), [2, 2.5], 2], d: [at3('wana', .5), [2.5], 2], e: [at3('wana', 0, .5, 1), [2, 2.5, 3], 2], r: [[], [], 2] }); // 輪投げ：いつも2拍あと
+def('sw', { a: [at3('zun', 0), [1, 2], 3], b: [at3(['zun', 'cha'], 0, 1), [2], 3], c: [at3('kuru3', 0), [], 6, [3, 6]], e: [at3(['zun', 'chir'], 0, .5), [1, 1.5, 2], 3], d: [at3(['hpA', 'hpB', 'hpC'], 0, 1, 2), [3, 5, 7], 9] }); // ワルツ
+def('ts', { a: [at3('dobo', 0), [1], 2], b: [at3(['tsun', 'dobo'], 0, 1), [2], 4], c: [at3(['tsun', 'tsun', 'dobo'], 0, 1, 2), [3], 4], g: [at3(['tsun', 'dobo'], 0, J), [1 + J], 2], h: [at3(['tsun', 'tsun', 'tsun', 'dobo'], 0, J, 1, 1 + J), [2 + J], 4], f: [at3('tsun', 0, 1), [], 2], x: [at3(['tsun', 'tsun', 'tsun'], 0, J, 1), [], 2] }); // 釣り：ドボンの1拍あとだけ
+def('fu', { a: [at3('kaiD', 0, 1), [], 4, [2, 3]], b: [at3('kaiK', 0, J3, J), [1, 1 + J3, 1 + J], 2], c: [at3('kaiT', 0, J, 2 * J), [2, 2 + J, 2 + 2 * J], 4] }); // 船こぎ：8分の6拍子
+def('aw', { a: [at3('kaneA', 0, J, 1), [2, 2 + J, 3], 4], b: [at3('kaneA', 0, 1), [2, 3], 4], c: [at3('fueA', 0), [1 + J, 2 + J, 3], 4], d: [at3('kaneA', 0, J, 1, 1 + J), [2, 2 + J, 3, 3 + J], 4], e: [at3('oodo', 0, 1), [3], 4] }); // 阿波おどり
+def('yd', { a: [at3(['taka', 'haya'], 0, 2), [], 4, [1, 3]], b: [at3(['taka', 'haya'], 0, 1), [], 4, [1, 2]], c: [at3(['taka', 'haya'], 0, 1.5), [], 4, [1, 2.5]], d: [at3(['taka', 'haya'], 0, 2.5), [], 4, [1, 3.5]], e: [at3(['taka', 'haya'], 0, 4), [], 6, [1, 5]], f: [at3(['taka', 'haya'], 0, .5), [], 2, [1, 1.5]] }); // ヤドカリ：1拍あとに押し、1拍あとに離す
+def('rk', { a: [at3(['suz', 'suz', 'suzE'], 0, 1, 2), [3, 4], 5], b: [at3(['suz', 'suzE'], 0, 1), [2, 3, 4], 5], c: [at3(['suz', 'suz', 'suz', 'suzE'], 0, 1, 2, 3), [4], 5], d: [at3('suzE', 0), [1, 2, 3, 4], 5] }); // ラクダ：5拍の残りを打つ
+def('kt', { c: [at3('kaki', 0, .25, .5), [1, 1 + J3, 1 + J], 4] });
+def('kg', { 1: [at3('st1', 0), [1], 2], 2: [at3(['st2', 'st1'], 0, 1), [2], 3], 3: [at3(['st3', 'st2', 'st1'], 0, 1, 2), [3], 4], 4: [at3(['st4', 'st3', 'st2', 'st1'], 0, 1, 2, 3), [4], 5], t: [at3(['st2', 'st1'], 0, .5), [1], 2], u: [at3(['st4', 'st3', 'st2', 'st1'], 0, .5, 1, 1.5), [2], 3] }); // カンガルー：段の数だけ下りて、地面で着地
+Object.assign(PF, { flam: 'fl', swan: 'sw', tsuri: 'ts', fune: 'fu', awao: 'aw', yado: 'yd', raku: 'rk', kang: 'kg' });
+for (const n of [11, 12, 13]) T['fin' + n] = { cue: at3('don', 0, 1, 2), hit: [3] };
+STAGES.push(...LATER.splice(0));
+STAGES.push({ id: 'flam', name: 'フラミンゴの輪投げ', sub: '投げた輪は、いつも2拍あとに首へ届く', bpm: 126, bpb: 4, end: 182, scene: 'flam', loop: 16, color: '#ff7f9c', ink: '#2b1d2f',
+  ev: SF('flam', 'a a a a b a b r ' + 'a b b a c a c r ' + 'b d a d c b d r ' + 'c c b d e a c r ' + 'e b d c c e d b', 174),
+  prac: [{ ev: S2('flam', 0, 'a a a a b b b r') }, { ev: S2('flam', 0, 'c d a c d c b r') }],
+  say: { bad: '「輪が、くつに入った」', ok: '「首が長くて、よかったね」', good: '「輪のほうが、寄ってくる」', max: '「首から、足まで、満員」' } });
+STAGES.push({ id: 'swan', name: '白鳥のワルツ', sub: '3拍子。「ズン」のあとの、2拍をふむ', bpm: 166, bpb: 3, end: 210, scene: 'swan', loop: 12, color: '#7fa8e8', ink: '#2b1d2f',
+  ev: S2('swan', 12, 'a a a a b b a a a b a b c a a c ' + 'a e a e b a c d a e c b a ' + 'c c a e d b a d c a e ' + 'e a d b c e e a'),
+  prac: [{ ev: S2('swan', 0, 'a a b a') }, { ev: S2('swan', 0, 'c a a') }, { ev: S2('swan', 0, 'd e') }],
+  say: { bad: '「みずうみに、しりもち」', ok: '「足は水の中。ばれてない」', good: '「羽のさきまで、三拍子」', max: '「月が、もう一曲とねだった」' } });
+STAGES.push({ id: 'tsuri', name: 'ネコの釣り堀', sub: '「ドボン」の1拍あとに上げる。「ツン」は、がまん', bpm: 132, bpb: 4, end: 182, scene: 'tsuri', loop: 16, color: '#3fa89a', ink: '#ffffff',
+  ev: SF('tsuri', 'a a b a a c b ' + 'a g b f a c g a ' + 'h a g x a b g g a ' + 'c h x a g f a g h ' + 'g g x a h g f g a c'),
+  prac: [{ ev: S2('tsuri', 0, 'a a b a a c') }, { ev: S2('tsuri', 0, 'g g f a h x a') }],
+  say: { bad: '「長ぐつを、三足つった」', ok: '「今夜は、小魚だにゃ」', good: '「ヌシが、目をそらした」', max: '「魚のほうから、びくに入った」' } });
+STAGES.push({ id: 'fune', name: 'ウサギの船こぎ', sub: '8分の6拍子。太鼓に合わせて、ぐいっとこぐ', bpm: 98, bpb: 4, end: 146, scene: 'fune', loop: 16, color: '#2f86c9', ink: '#ffffff',
+  ev: SF('fune', 'a a b b a b b ' + 'c a c b b a ' + 'b b c a b b c ' + 'a b b c b b c a', 140),
+  prac: [{ ev: S2('fune', 0, 'a a a a') }, { ev: S2('fune', 0, 'b b b b a b b') }, { ev: S2('fune', 0, 'c c b b c') }],
+  say: { bad: '「ぐるぐる回って、岸についた」', ok: '「となり村には、着いたよ」', good: '「波が、道をあけた」', max: '「船が、月まで行く気でいる」' } });
+STAGES.push({ id: 'awao', name: 'スズメの阿波おどり', sub: '鉦は同じ形で返す。笛が鳴ったら、裏・裏・表', bpm: 122, bpb: 4, end: 182, scene: 'awao', loop: 16, color: '#e8566f', ink: '#ffffff',
+  ev: SF('awao', 'b b a b a a b e ' + 'c c a e c d a b ' + 'd c a d e c d c ' + 'a d c e d c c d ' + 'c d e c d a c d'),
+  prac: [{ ev: S2('awao', 0, 'b a b a') }, { ev: S2('awao', 0, 'c c a c') }, { ev: S2('awao', 0, 'd e d e') }],
+  say: { bad: '「となりの連に、まざってた」', ok: '「踊らにゃ損。だいたい得」', good: '「足袋が、地面を笑わせた」', max: '「見る方まで、踊りだした」' } });
+STAGES.push({ id: 'yado', name: 'ヤドカリの留守番', sub: '低い声で1拍あとに隠れ、高い声で1拍あとに出る', bpm: 124, bpb: 4, end: 182, scene: 'yado', loop: 16, color: '#d8894a', ink: '#2b1d2f',
+  ev: SF('yado', 'a a b a b b a ' + 'c a c b f f e f ' + 'd c a d f f c e f ' + 'f f d c e f b d c ' + 'e f d f f c d b a c'),
+  prac: [{ ev: S2('yado', 0, 'a a b b') }, { ev: S2('yado', 0, 'c d c a') }, { ev: S2('yado', 0, 'e f f f f f') }],
+  say: { bad: '「しっぽが、出てたよ」', ok: '「るすです、と声がした」', good: '「貝だと、思われていた」', max: '「海鳥が、郵便を置いていった」' } });
+STAGES.push({ id: 'raku', name: 'ラクダの隊商', sub: '5拍子。高い鈴が鳴ったら、5拍目まで足ぶみ', bpm: 152, bpb: 5, end: 216, scene: 'raku', loop: 20, color: '#e0a040', ink: '#2b1d2f',
+  ev: S2('raku', 10, 'a a a a b b a b ' + 'a b a b c c b a ' + 'b c a b d a c b ' + 'd b c a d c b a ' + 'c d a c b d c d'),
+  prac: [{ ev: S2('raku', 0, 'a a a a') }, { ev: S2('raku', 0, 'b b a b') }, { ev: S2('raku', 0, 'c d c d') }],
+  say: { bad: '「砂丘を、ひとまわりして戻った」', ok: '「水は、半分のこってる」', good: '「砂に、きれいな足あと」', max: '「オアシスが、むかえに来た」' } });
+two_('kitsu', { sub: '夜の普請。3連の3回と、ズラシがまざる', bpm: 142, tint: '#9a8fe0', color: '#4a5a9f', ink: '#ffffff',
+  ev: zz(SF('kitsu', 'a b a b c b c a ' + 'c b c b a c b c ' + 'b c c b c a b c ' + 'b c b a c b c b ' + 'c b c c b a c b'), [[48, 64, .5], [96, 112, .5], [144, 160, .5]]),
+  prac: [{ ev: S2('kitsu', 0, 'c c b c') }, { ev: zz(S2('kitsu', 0, 'b a b b'), [[8, 16, .5]]) }],
+  say: { bad: '「月に、くぎを打ったのは誰だ」', ok: '「朝までには、家になる」', good: '「となりの棟梁が、のぞいてる」', max: '「一晩で、お城が建った」' } });
+const KG = '3 3 3 2 2 3 1 1 2 3 ' + '2 3 1 4 2 1 3 4 1 2 ' + '4 t t 2 u 3 1 u 4 t 2 ' + 'u u 1 4 3 t t 2 u 1 4 ' + 't u 3 2 t 4 u t t 1 u 4 3 2 u t';
+STAGES.push({ id: 'kang', name: 'カンガルーの階段', sub: '高い音ほど、段が多い。地面で着地', bpm: 172, bpb: 4, end: 0, scene: 'kang', loop: 16, color: '#c8743f', ink: '#ffffff',
+  ev: S2('kang', 16, KG),
+  prac: [{ ev: S2('kang', 0, '3 3 2 4') }, { ev: S2('kang', 0, '1 1 4 3 2') }, { ev: S2('kang', 0, 'u u 1 t u 2') }],
+  say: { bad: '「階段が、すべり台になった」', ok: '「あと一段、あると思った」', good: '「ポケットの子も、起きてない」', max: '「階段のほうが、数えてた」' } });
+{ const s = base('kang'), e = s.ev[s.ev.length - 1]; s.fin = e.b + LENof('kg', e.k.slice(2)); s.end = s.fin + 7; }
+mk(11, 'リミックス11', 'ワールド11の4つが、続けて来る', 138, [].concat(S2('flam', 4, 'a a b a b c a b d c e b a b c r'), S2('swan', 36, 'a a b a c e a d a'), S2('yaki', 72, 'a b b e d c'), S2('kame', 104, 'n n t t q q q q w n'),
+  S2('swan', 136, 'e a c b a b a'), S2('flam', 160, 'c b d e c b a r'), S2('kame', 176, 't t q q q'), S2('yaki', 188, 'b d c').filter(e => e.b < 200), F_(11, 205)).filter(Boolean), { end: 216, color: '#d86f9a', ink: '#ffffff', say: { bad: '「目が回って、三歩あるけない」', ok: '「いち、に、さん。たぶん、さん」', good: '「どの足も、輪をえがいてた」', max: '「地球まで、三拍子で回った」' } });
+mk(12, 'リミックス12', 'ワールド12の4つが、続けて来る', 124, [].concat(S2('tsuri', 4, 'a a b g g c h a x a a c'), S2('fune', 36, 'a b b c a b b c b b a').filter(e => e.b < 68), S2('awao', 68, 'a c b d e c a d'), S2('tanuki', 100, 'a b f g f g'),
+  S2('fune', 132, 'c b b a c'), S2('tsuri', 148, 'g g x a h a g'), S2('awao', 164, 'd c d a'), S2('tanuki', 180, 'g f a'), F_(12)), { color: '#c84a5f', ink: '#ffffff', say: { bad: '「はねすぎて、川に落ちた」', ok: '「手ぬぐいが、いい味だした」', good: '「祭りが、一日のびた」', max: '「山も川も、はねていた」' } });
+mk(13, 'リミックス13', 'ワールド13の4つが、続けて来る', 144, [].concat(S2('yado', 4, 'a b c f f d a e f'), S2('raku', 36, 'a b a c b d a b'), t2(TI('kitsu2'), S2('kitsu', 76, 'a b c b c a b c')), S2('kang', 108, '3 2 1 4 t 3 u 1 2'),
+  S2('raku', 136, 'b c d a'), S2('yado', 156, 'c f f d a'), S2('kang', 172, 't 3 u 2 3'), t2(TI('kitsu2'), zz(S2('kitsu', 188, 'b c b'), [[192, 200, .5]])), F_(13, 205)), { end: 216, color: '#7a5ab0', ink: '#ffffff', say: { bad: '「何拍子だったのか、だれも知らない」', ok: '「数えるのは、あきらめた」', good: '「足が、かってに知ってた」', max: '「拍子のほうが、合わせてきた」' } });
+{ const O = STAGES.map(s => s.id).slice(0, 50).concat('flam swan yaki kame mix11 tsuri fune awao tanuki mix12 yado raku kitsu2 kang mix13'.split(' ')); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }

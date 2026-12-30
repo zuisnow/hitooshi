@@ -119,6 +119,30 @@ const HOW = {
   fugu: [['あわ1つ：2拍目で押し、3拍目の頭で離す', '1拍ふくらませます。'],
     ['あわ2つ：3拍目の裏で離す', '1拍半ふくらませます。'],
     ['あわ3つ：4拍目の裏で離す', '2拍半ふくらませます。高い「ピョコッ」は、次の拍で軽く1回。']],
+  flam: [['投げる音 → 2拍あとに首へ', 'いつでも2拍あと。待つあいだに、次の輪も飛んできます。'],
+    ['続けて投げたら、同じ間かくで受ける', '音の形を、2拍おくれで追いかけます。']],
+  swan: [['「ズン」→ 2拍目と3拍目', '3拍子です。「ズン・チャ」と2つ鳴ったら、3拍目だけ。'],
+    ['「シャララン」→ 次の小節の頭で押し、1小節まわる', '3拍ぶん押したまま。次の頭で離します。'],
+    ['ハープ3つ → 次の小節の頭から、2拍おきに3回', '「チリッ」が入ったら、2拍目・裏・3拍目。']],
+  tsuri: [['「ドボン」→ 次の拍で上げる', '「ツン」は、小魚のいたずら。押しません。'],
+    ['ドボンが裏でも、1拍あと', '「ツン」がいくつ来ても、待つのはドボンだけ。']],
+  fune: [['ドン、ドン → 3拍目で押し、4拍目で離す', '1拍ぶん、ぐいっとこぎます。'],
+    ['「カカカ」→ 次の拍を、3つに割って3回', '1拍を3つに割る拍子です。'],
+    ['ゆったり3つ → 2拍を3つに割って返す', '鳴った間かくのまま、続けて返します。']],
+  awao: [['鉦と同じ形で返す', '「チャンカ・チャン」なら、「タッタ・タッ」。'],
+    ['笛 → 2拍目の裏・3拍目の裏・4拍目の頭', '「裏・裏・表」。笛は、いつもこの形。'],
+    ['太鼓2つ → 4拍目の頭で1回だけ', '鉦が4つなら、返すのも4つ。']],
+  yado: [['低い声 → 1拍あとに押す。高い声 → 1拍あとに離す', '声から、どちらも1拍あと。'],
+    ['裏で鳴いたら、裏で離す', '離すのは、高い声のきっかり1拍あと。'],
+    ['長い居座りと、すぐ帰る鳥', '高い声が鳴るまで、押したまま。']],
+  raku: [['5拍子。鈴3つ → 4・5拍目', '3つ目の鈴は、高い音です。'],
+    ['鈴2つ → 3・4・5拍目', '高い鈴が鳴ったら、次の拍から5拍目まで。'],
+    ['鈴4つなら5拍目だけ。鈴1つなら、残り4回', '合わせて、いつも5つ。']],
+  kitsu2: [['3つ鳴ったら、次の拍を3つに割って3回', '1つ・2つのときは、前と同じ。'],
+    ['ズラシ：合図も手も、半拍うしろへ', '回数は、いつでも3回。']],
+  kang: [['音は1段ずつ下がる。下りきった次の拍で着地', '最初の音が高いほど、段が多くなります。'],
+    ['1段から4段まで', '小節の長さが、毎回変わります。'],
+    ['速い階段は、同じ速さのまま着地', '半拍ずつ下りたら、着地も半拍あと。']],
   hamu: [['「ガタン」→ 3拍目の頭', '「ガタンガ」と3つなら、3拍目の頭と裏で2回。'],
     ['「キィ」→ 次の拍の頭', 'ブレーキが鳴ったら、もう目の前。'],
     ['鉄橋：3拍目の頭・裏・4拍目の頭', '「カーン、カーン」のあと、半拍ずつ3回。']],
@@ -128,7 +152,7 @@ STAGES.forEach(s => { if (s.prac && HOW[s.id]) s.prac.forEach((p, i) => { [p.k, 
 function diagram(st, p) {
   const x = expand(p.ev.map(e => ({ ...e }))), trip = [...x.cues, ...x.notes].some(q => Math.abs(q.b * 3 - Math.round(q.b * 3)) < .01 && Math.abs(q.b * 4 - Math.round(q.b * 4)) > .01), row = st.id === 'whale' ? 6 : st.bpb, rows = 2, H = 104, z0 = p.ev.find(e => e.s === 'zura'), from = z0 ? z0.b - z0.d - row : 0, X = b => 34 + b / row * 596, z = p.ev.filter(e => e.s === 'zura');
   let g = ''; for (let r = 0; r < rows; r++) { const y = r * H, a = from + r * row, pos = b => X(b - a); g += `<rect x="28" y="${y + 28}" width="606" height="72" rx="8" fill="${z0 && r ? '#ffe6da' : '#fffaf0'}" stroke="#2b1d2f" stroke-width="2.5"/>`;
-    for (let i = 0; i < row; i++) { const n = trip ? 3 : 4; for (let k = 0; k < n; k++) { const xx = X(i + k / n), h = !trip && k === 2; if (k || i) g += `<line x1="${xx}" x2="${xx}" y1="${y + 28}" y2="${y + 100}" stroke="${k ? h ? '#c9a67a' : '#e6d5b8' : '#2b1d2f'}" stroke-width="${k ? h ? 2 : 1.4 : 2.5}"${k && !h ? ' stroke-dasharray="3 5"' : ''}/>`; if (!k) g += `<text x="${xx + 1}" y="${y + 23}" class="n">${(st.id === 'whale' ? (a + i) % 3 : st.bpb === 7 ? i : (a + i) % 4) + 1}</text>`; else if (h && row < 6) g += `<text x="${xx}" y="${y + 22}" class="u">裏</text>`; } }
+    for (let i = 0; i < row; i++) { const n = trip ? 3 : 4; for (let k = 0; k < n; k++) { const xx = X(i + k / n), h = !trip && k === 2; if (k || i) g += `<line x1="${xx}" x2="${xx}" y1="${y + 28}" y2="${y + 100}" stroke="${k ? h ? '#c9a67a' : '#e6d5b8' : '#2b1d2f'}" stroke-width="${k ? h ? 2 : 1.4 : 2.5}"${k && !h ? ' stroke-dasharray="3 5"' : ''}/>`; if (!k) g += `<text x="${xx + 1}" y="${y + 23}" class="n">${(st.id === 'whale' ? (a + i) % 3 : st.bpb !== 4 ? i : (a + i) % 4) + 1}</text>`; else if (h && row < 6) g += `<text x="${xx}" y="${y + 22}" class="u">裏</text>`; } }
     for (const q of x.cues) if (q.b >= a - .01 && q.b < a + row - .01 && !/^(zura|modo|yo)$/.test(q.s)) { if (q.len) g += `<rect x="${pos(q.b)}" y="${y + 42}" width="${Math.min(q.len, a + row - q.b) / row * 596}" height="9" rx="4.5" fill="#e8a13a"/>`; g += `<circle cx="${pos(q.b)}" cy="${y + 46}" r="8.5" fill="#e8a13a" stroke="#2b1d2f" stroke-width="2"/>`; }
     for (const n of x.notes) { const e = n.b2 ?? n.b; if (n.b2 != null && e > a && n.b < a + row) { const f = Math.max(n.b, a), t = Math.min(e, a + row); g += `<rect x="${pos(f)}" y="${y + 70}" width="${(t - f) / row * 596}" height="15" fill="#7cc3ea" stroke="#2b1d2f" stroke-width="2"/>`; if (e < a + row - .01) g += `<rect x="${pos(e) - 5}" y="${y + 65}" width="10" height="26" rx="3" fill="#fff" stroke="#2b1d2f" stroke-width="2.5"/>`; } if (z0 && r && n.b >= a && n.b < a + row) g += `<circle cx="${pos(n.b - z0.d)}" cy="${y + 78}" r="11" fill="none" stroke="#d8372a" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M${pos(n.b - z0.d) + 12} ${y + 78}H${pos(n.b) - 14}" stroke="#d8372a" stroke-width="3.5"/>`; if (n.b >= a - .01 && n.b < a + row - .01) g += `<circle cx="${pos(n.b)}" cy="${y + 78}" r="12.5" fill="#2f86c9" stroke="#2b1d2f" stroke-width="2.5"/>`; }
      }

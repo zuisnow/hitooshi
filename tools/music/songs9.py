@@ -1,5 +1,5 @@
 # ワールド6〜10の新曲。作りは songs8 と同じで、曲ごとに調・節・楽器を変える
-import sys; import songs8; from songs8 import *
+import sys,re; import songs8; from songs8 import *
 def ST_(*f): return dict(E=176,brk=0,fin=144),[(0,16,'I',f[0]),(16,48,'A',f[0]),(48,80,'C',f[1]),(80,112,'B',f[2]),(112,144,'A',f[3]),(144,176,'C',f[4])]
 def add(n,form=None,**k):
     if form is None: o,form=ST_(*k.pop('feel')); k={**o,**k}
@@ -78,6 +78,33 @@ PT=[('A',0),('C',0),('A',0),('B',0),('C',2),('A',2),('C',2),('B',2),('C',4),('C'
 add('mix10',[(4+i*8,12+i*8,PT[i//4][0],f,PT[i//4][1]) for i,f in enumerate(FE)],bpm=138,E=288,fin=228,A='D A Bm F#m G D Em A',B='Bm F#m G D Em F#m G A',C='G A F#m Bm Em A D D7',end='F#',
  mA='0,74 .5,78 1,81 1.5,78 2,74 3,78|0,76 2,73 3,69|0,74 .5,78 1,83 2,81 3,78|0,81 2,78',mB='0,83 3,81|0,81 2,78|0,79 1,83 2,86|0,86 2,81',
  mC='0,83 .5,83 1,86 1.5,83 2,79 3,83|0,81 1,85 2,88|0,85 .5,81 1,78 2,81 3,85|0,83 1.5,78 2,74|0,79 .5,81 1,83 2,88 3,86|0,85 1.5,81 2,76|0,78 .5,81 1,86 2,86 3,81|0,84 1,81 2,78',lead=('tp','vib'),comp='gst',key='piano',riff='mar',col='tamb')
+# ---- ワールド11〜13 ----
+add('flam',feel=('st','st','half','st','st'),bpm=126,A='Ab Fm Bbm Eb Ab Cm Db Eb',B='Fm Cm Db Ab Bbm Cm Db Eb',C='Db Eb Cm Fm Bbm Eb Ab Ab7',end='Bb',K=dict(st='X..X..X...X.X...'),
+ mA='0,72 .75,75 1.5,80 3,79|0,77 .75,75 1.5,72 3,68|0,70 .75,73 1.5,77 3,75|0,79 1.5,77 2,75',mB='0,80 2,84|0,82 2,79|0,77 1.5,80 3,84|0,80 2,75',
+ mC='0,77 .75,80 1.5,84 2.5,82 3,80|0,79 .75,82 1.5,87 3,82|0,84 .75,82 1.5,79 2.5,75 3,79|0,80 1.5,84|0,82 .75,80 1.5,77 2.5,82 3,85|0,84 .75,82 1.5,79 3,82|0,80 .75,84 1.5,87 2.5,84 3,80|0,82 1,80 2,78',lead=('sax','mar'),comp='gst',key='rhodes',riff='mar',col='conga')
+add('tsuri',feel=('tri','tri','tri','tri','tri'),bpm=132,A='Gm C7 F Bb Gm Eb Am D7',B='Bb F Gm Dm Eb Bb Cm D7',C='Eb F Dm Gm Cm F Bb D7',end='Am',
+ mA='0,74 1,70 1.67,67 3,70|0,72 1,76 2,74 3,72|0,72 .67,69 1,72 2,77|0,74 2,70',mB='0,82 2,77|0,81 1,77 2,72|0,74 1,79 2,82|0,81 2,77',
+ mC='0,79 .67,79 1,82 2,79 3,75|0,77 1,81 1.67,84 3,81|0,81 .67,77 1,74 2,77 3,81|0,82 1,79 2,74|0,75 .67,79 1,84 2,82 3,79|0,81 1,77 2,84|0,82 .67,81 1,77 2,74 3,77|0,78 1,81 2,84',lead=('sax','vib'),comp='gst',key='piano',riff='mar',col='slb')
+SONG['fune']=dict(bpm=98,E=140,brk=0,fin=108,A='Dm C Bb C Dm F Gm A',B='F C Dm Bb F C Gm A',C='Bb C Am Dm Gm C F A7',end='Em',K=dict(tri='X..x..X..x.x'),N=dict(tri='...X.....X..'),
+ mA='0,74 .67,76 1,77 1.67,76 2,74 3,69|0,72 .67,74 1,76 2,79 3,76|0,77 .67,76 1,74 2,70 3,74|0,76 1,79 2,72',mB='0,81 1,77 1.67,79 2,81|0,79 1,76 2,84|0,81 .67,79 1,77 2,74|0,77 1,82 2,86',
+ mC='0,82 .67,81 1,82 1.67,84 2,86 3,82|0,84 .67,82 1,79 2,76 3,79|0,81 .67,79 1,76 2,81 3,84|0,81 1,77 2,74|0,79 .67,77 1,79 1.67,82 2,86 3,82|0,84 1,79 2,76 3,79|0,81 .67,82 1,84 2,89|0,85 1,81 2,79',lead=('fl','sham'),comp='gst',key='harp',riff='koto',col='taiko')
+FORM['fune']=[(0,16,'I','tri'),(16,48,'A','tri'),(48,80,'C','tri'),(80,108,'B','tri'),(108,140,'C','tri')]
+add('awao',feel=('tri','tri','tri','tri','tri'),bpm=122,A='Em D Em D C D Em B7',B='G D Em Bm C G Am B7',C='C D Bm Em Am D G B7',end='F#m',K=dict(tri='X..x.xX..x.x'),N=dict(tri='..xX.x..xX.x'),
+ mA='0,76 .67,79 1,76 1.67,74 2,71 3,74|0,74 1,78 1.67,76 2,74|0,76 .67,79 1,83 1.67,81 2,79 3,76|0,78 1,74 2,69',mB='0,83 1,79 2,86|0,81 1,78 2,74|0,79 1,83 2,88|0,86 2,83',
+ mC='0,84 .67,83 1,84 1.67,83 2,79 3,76|0,81 .67,79 1,81 1.67,78 2,74|0,83 .67,81 1,83 1.67,81 2,78 3,74|0,79 1,83 2,76|0,81 .67,79 1,81 1.67,84 2,88 3,84|0,86 .67,83 1,81 2,78|0,79 .67,83 1,86 1.67,83 2,79|0,78 1,81 2,87',lead=('shaku','sham'),comp='vlcsp',key='koto',riff='sham',col='taiko')
+add('yado',feel=('st','half','st','st','st'),bpm=124,A='C Am F G C Em F G',B='Am Em F C Dm Em F G',C='F G Em Am Dm G C C7',end='D',
+ mA='0,79 1.5,76 2,72|0,76 1,72 2,69 3,72|0,72 .5,74 1,77 2,81|0,79 1,74 2,71',mB='0,84 2,81|0,83 2,79|0,81 1,77 2,84|0,79 2,76',
+ mC='0,81 1,84 2,81 3,77|0,83 1,79 2,86|0,83 .5,81 1,79 2,76 3,79|0,81 2,76|0,77 .5,79 1,81 2,86 3,84|0,83 1,79 2,74|0,76 .5,79 1,84 2,88|0,86 1,84 2,82',lead=('vib','fl'),comp='gst',key='rhodes',riff='kal',col='slb')
+def _tr(n,m,t,**o): # 元の曲を、高さと速さを変えて続編にする
+    N_='C C# D Eb E F F# G Ab A Bb B'.split(); g=dict(SONG[n])
+    def cc(x):
+        q=re.match(r'([A-G][#b]?)(.*)',x); r={'Db':'C#','D#':'Eb','Gb':'F#','G#':'Ab','A#':'Bb'}.get(q[1],q[1]); return N_[(N_.index(r)+t)%12]+q[2]
+    for k in 'ABC': g[k]=' '.join(cc(x) for x in g[k].split()); g['m'+k]='|'.join(' '.join('%s,%d'%(a.split(',')[0],int(a.split(',')[1])+t) for a in b.split()) for b in g['m'+k].split('|'))
+    g['end']=cc(g['end']); g.update(o); SONG[m]=g; FORM[m]=FORM[n]
+_tr('kitsu','kitsu2',2,bpm=142,K=dict(st='X...X..xX...X.xx'),N=dict(st='..x.X..x..x.X.xx'),lead=('shaku','tp'),col='conga')
+add('mix12',MX('tri','tri','tri','st',('tri','tri','tri','st')),bpm=124,A='Dm Bb C A7 Dm F Gm A7',B='Bb C Dm Dm Gm Dm Eb A7',C='Bb C Am Dm Gm C F A7',end='Em',
+ mA='0,74 .67,77 1,81 2,79 3,77|0,77 1,74 2,70|0,76 .67,79 1,84 2,82 3,79|0,81 1,76 2,73',mB='0,82 2,86|0,84 2,79|0,81 1,77 2,74|0,77 2,81',
+ mC='0,82 .67,81 1,82 2,86 3,82|0,84 .67,82 1,79 2,76|0,81 .67,79 1,81 2,84 3,81|0,77 1,81 2,74|0,79 .67,81 1,82 2,86 3,89|0,88 1,84 2,79|0,81 .67,84 1,89 2,84 3,81|0,85 1,81 2,79',lead=('sham','fl'),comp='vlcsp',key='piano',riff='sham',col='taiko')
 def p_loop(n): # 練習用: 旋律なしの4小節
     g=SONG[n]; f=FORM[n][0][3]
     def fn(s,b): band(s,n,g,[(b+i*4,'I',f,i,0,b,b+16) for i in range(4)],None,None,None,I(g['comp']),I(g['key']),{},0,999,lite=True)
