@@ -90,7 +90,7 @@ function step() {
   const fr_ = performance.now(), jam = fr_ - (S.lf || fr_) > 45 && (S.jn = (S.jn || 0) + 1) < 4; if (!jam) S.jn = 0; S.lf = fr_; // 画面が固まった直後は、たまっていた指の操作が届くまで失敗を決めない
   if (!jam) for (const n of S.notes) { if (n.st === undefined && tn > at(n.b) + Math.max(S.far, n.b2 ? LONG + .02 : 0)) miss(n); if (S.hold === n && tn > at(n.b2) + .22) release(null, true); if (S.hold === n && S.lost === n && tn >= at(n.b2)) release(performance.now()); }
   if (S.prac) { $('pcount').style.setProperty('--n', S.hitN / S.prac.need); return; }
-  if (S.scenes && FINALE.test(S.scene)) { let g = 0, m = 0; for (const n of S.notes) if (n.st !== undefined) { m += n.b2 != null ? 2 : 1; g += (n.st === 2 ? 1 : n.st ? .5 : 0) + (n.b2 != null ? n.st2 === 2 ? 1 : n.st2 ? .5 : 0 : 0); } S.smile = (g - S.stray * .5) / Math.max(1, m) >= .845; }
+  if (S.scenes && FINALE.test(S.scene)) { let g = 0, m = 0; for (const n of S.notes) if (n.st !== undefined) { m += n.b2 != null ? 2 : 1; g += (n.st === 2 ? 1 : n.st ? .5 : 0) + (n.b2 != null ? n.st2 === 2 ? 1 : n.st2 ? .5 : 0 : 0); } S.smile = (g - S.stray * .5) / Math.max(1, m) >= .845 || !!S.one; }
   if (!S.over && b > S.end) { S.over = true; finish(); }
 }
 function miss(n) { S.cold++; cut(n); n.st = 0; n.done = S.b; if (n.b2) { n.st2 = 0; S.errs.push(null); } S.errs.push(null); bad(n); }
@@ -109,7 +109,7 @@ function press(ts, id) {
 }
 function hit(best) {
   if (S.prac && best) S.air = 0; if (!best && S.prac && (S.air = (S.air || 0) + 1) >= 6) return refit(S.stage, S.prac.i);
-  if (!best) { S.stray++; const s = S.scene; if (s === 'yagi') { const e = S.evs.find(e => e.k === 'Ym' && S.b > e.b && S.b < e.b + 1.6); if (e && !e.ate) { e.ate = S.b; late('musha'); if (S.prac) S.hitN = 0; return; } } if (early()) S.slip = S.b; else A.sfx({ kai: 'kara', mochi: 'poka', whale: 'dive', hyaku: 'poka', joya: 'kara' }[s] || 'poka', 0, { g: .8 }); if (S.prac) S.hitN = Math.max(0, S.hitN - 1); return; }
+  if (!best) { S.stray++; const s = S.scene; if (S.one && !S.over && S.b > S.notes[0].b - 2 && S.notes.some(n => n.st === undefined)) { S.over = true; hush(); A.sfx('poka', 0, { g: .8 }); A.stop(.25); setTimeout(() => S && finish(true), 900); return; } /* 一発勝負では、余計な手も外しと同じ。連打では突破できない */ if (s === 'yagi') { const e = S.evs.find(e => e.k === 'Ym' && S.b > e.b && S.b < e.b + 1.6); if (e && !e.ate) { e.ate = S.b; late('musha'); if (S.prac) S.hitN = 0; return; } } if (early()) S.slip = S.b; else A.sfx({ kai: 'kara', mochi: 'poka', whale: 'dive', hyaku: 'poka', joya: 'kara' }[s] || 'poka', 0, { g: .8 }); if (S.prac) S.hitN = Math.max(0, S.hitN - 1); return; }
   const { n, d } = best; if (S.prac) autoFit(d); const st = judge(d, n.b2); n.st = st; n.done = S.b; S.errs.push(d * 1000); S.marks.push({ d, st, b: S.b });
   const c0 = Math.abs(d) < .02, pre = n.q || early();
   if (n.b2) { if (st) { S.hold = n; S.holdId = S.pid; if (!pre) holdOn(n, 0); } else { n.h && n.h.stop(); n.st2 = 0; S.errs.push(null); bad(n); } return; }
@@ -143,16 +143,16 @@ async function enter(stage, prac) { cur = stage; const me = {}; loadTok = me; aw
 /* ---------- 結果 ---------- */
 function finish(dead) {
   const s = S.stage, just = S.notes.reduce((a, n) => a + (n.st === 2) + (n.st2 === 2), 0), ok = S.notes.reduce((a, n) => a + (n.st === 1) + (n.st2 === 1), 0), tot = S.total, es = S.errs.filter(e => e !== null), so = [...es].sort((a, b) => a - b), mean = es.length ? so[so.length >> 1] : 0;
-  const pt = Math.max(0, Math.round((just + ok * .5 - S.stray * .5) / tot * 100)), rk = dead ? 0 : just === tot && !S.stray ? 3 : pt >= 85 ? 2 : pt >= 70 ? 1 : 0, old = D.best[s.id] || { pt: -1, rk: -1 }, nw = pt > old.pt;
+  const pt = Math.max(0, Math.round((just + ok * .5 - S.stray * .5) / tot * 100)), rk = dead ? 0 : S.one ? 3 /* PERFECTは、一発勝負を最後まで外さずに突破した印 */ : pt >= 85 ? 2 : pt >= 70 ? 1 : 0, old = D.best[s.id] || { pt: -1, rk: -1 }, nw = pt > old.pt;
   const first = !dead && rk >= 1 && !passed(s), ix = STAGES.indexOf(s), nxt = STAGES[ix + 1]; if (!dead) D.best[s.id] = { pt: Math.max(pt, old.pt), rk: Math.max(rk, old.rk) }; if (S.one && !dead) D.best[s.id].one = 1; else if (old.one) D.best[s.id].one = 1; store.save();
   const one = S.one, strayN = S.stray; hush(); S = null; mode = 'result'; A.stop(.3); $('stop').hidden = true; show('result'); const root = $('result'); root.style.setProperty('--sc', s.color); root.style.setProperty('--si', s.ink); root.dataset.rk = rk; epi = { id: s.id, base: s.base, rk, t: performance.now() };
-  $('rname').textContent = s.name + (one ? '　一発勝負' : ''); $('rsay').textContent = dead ? '一回でも外したら、そこまで。' : s.say[RKEY[rk]]; $('rpt').textContent = pt; $('rnew').hidden = !nw || dead || old.pt < 0; $('stamp').textContent = RANK[rk];
+  $('rname').textContent = s.name + (one ? '　一発勝負' : ''); $('rsay').textContent = dead ? '一回でも外すか、余計に押したら、そこまで。' : s.say[RKEY[rk]]; $('rpt').textContent = pt; $('rnew').hidden = !nw || dead || old.pt < 0; $('stamp').textContent = RANK[rk];
   $('rn').innerHTML = [['ぴったり', just], ['少しずれ', ok], ['外した', tot - just - ok], ['余計な手', strayN]].map(([a, n]) => `<div><dt>${a}</dt><dd>${n}</dd></div>`).join('');
   const bins = Array(19).fill(0); es.forEach(e => { const i = Math.round(e / 10) + 9; if (i >= 0 && i < 19) bins[i]++; }); const mx = Math.max(1, ...bins); $('hist').innerHTML = bins.map((n, i) => `<i class="${Math.abs(i - 9) <= 4 ? 'j' : ''}" style="height:${n / mx * 100}%"></i>`).join('');
   $('rtip').textContent = es.length < 5 ? '' : Math.abs(mean) < 8 ? 'かたよりなし。あとは一打ずつの正確さです。' : `だいたい${Math.abs(mean).toFixed(0)}ミリ秒${mean < 0 ? '早い' : '遅い'}。${mean < 0 ? '少し待つと合います。' : '少し早く出ると合います。'}`;
   const fx = es.length >= 8 && Math.abs(mean) >= 12; $('fix').hidden = !fx; $('fix').textContent = `${Math.abs(mean).toFixed(0)}ミリ秒のずれを直してもう一回`; $('fix').onclick = () => { setOff(Math.round(D.off + mean)); begin(cur); };
   pick = first && nxt && unlocked(nxt) ? ix + 1 : ix; const go = nxt && unlocked(nxt) && !(rk < 1 && !dead); $('next').hidden = !go; $('again').classList.toggle('big', !go); $('next').onclick = () => { pick = ix + 1; playPick(); };
-  $('rgo').textContent = first ? !nxt ? '全ワールド、合格です。' : isMix(s) ? `ワールド${Math.floor(ix / 5) + 2}が、${ix >= 24 ? '現れ' : '開き'}ました。` : `次の「${nxt.name}」が開きました。` : nxt && !unlocked(nxt) ? '70点以上で、次のステージが開きます。' : '';
+  $('rgo').textContent = first ? !nxt ? '全ワールド、合格です。' : isMix(s) ? `ワールド${Math.floor(ix / 5) + 2}が、${ix >= 24 ? '現れ' : '開き'}ました。` : `次の「${nxt.name}」が開きました。` : nxt && !unlocked(nxt) ? '70点以上で、次のステージが開きます。' : rk === 2 && D.best[s.id].rk < 3 ? '「一発勝負」を突破すると、PERFECTになります。' : '';
   $('again').textContent = rk ? 'もう一回' : 'やり直す'; root.classList.remove('in'); void root.offsetWidth; root.classList.add('in'); setTimeout(() => mode === 'result' && A.sfx(['j_bad', 'j_ok', 'j_great', 'j_great'][rk]), 250); drawMenu();
 }
 /* ---------- 一覧 ---------- */
@@ -161,7 +161,7 @@ const passed = s => (D.best[s.id] || {}).rk >= 1 || (D.best[{ kappa: 'clock', ha
 const isMix = s => s.id.startsWith('mix'), TB = { hanko: 18.05, kitsu: 18.1, mogu: 18.7, kai: 18.4, mochi: 17.5, whale: 13.4, hyaku: 18.6, mix: 201, tako: 17.2, ashika: 22.7, kappa: 18.95, clock: 32.3, jizo: 20, mix2: 201, sento: 18.6, tokoro: 18.7, yuki: 18.2, bijutsu: 17.2, mix3: 201, kaba: 17.2, maki: 17.85, yagi: 18.8, panda: 18.9, mix4: 201, dango: 16.6, kingyo: 18.12, hiyoko: 20.6, tapza: 18.1, mix5: 201, mix6: 201, mix7: 201, mix8: 201, mix9: 201, mix10: 329, ahiru: 18.1, rakko: 22.1, hebi: 19.1, shishi: 18.1, fugu: 17.8, hamu: 18.2, roket: 18.7, kani: 18.1, ninja: 16.8, daruma: 18.3, yaki: 21.6, kame: 19.05, bou: 19, tanuki: 21.1 };
 // 一覧は縦の列が1ワールド。下から1つめ、2つめと上がっていき、一番上がそのワールドのリミックス
 let pick = -1;
-function drawMenu() { for (const b of Object.values(D.best)) if (b.rk === 1 && b.pt >= 85) b.rk = 2; // GREATは85点から。前の記録も引き上げる
+function drawMenu() { for (const b of Object.values(D.best)) { if (b.rk === 1 && b.pt >= 85) b.rk = 2; if (b.one) b.rk = 3; } // GREATは85点から。前の記録も引き上げる
   if (pick < 0 || !unlocked(STAGES[pick])) { pick = STAGES.findIndex(s => unlocked(s) && !((D.best[s.id] || {}).rk >= 1)); if (pick < 0) pick = STAGES.length - 1; }
   let h = ''; for (let g = 0; g < STAGES.length && shown(g); g += 5) h += `<li${STAGES.length - g < 5 ? ' class="part"' : ''}>` + STAGES.slice(g, g + 5).map((s, k) => { const i = g + k, b = D.best[s.id], u = unlocked(s); return `<button id="st-${s.id}" data-i="${i}" class="${isMix(s) ? 'mix' : ''}${u ? '' : ' lock'}${b && b.rk === 3 ? ' rainbow' : b && b.rk === 2 ? ' gold' : ''}" style="--sc:${s.color}" aria-label="${no(i)} ${s.name}${u ? b && b.rk >= 0 ? '、' + RANK[b.rk] : '' : '、まだ開いていません'}"><canvas width="240" height="240" data-c="${i}" aria-hidden="true"></canvas></button>`; }).reverse().join('') + '</li>';
   $('list').innerHTML = h; $('menu').style.setProperty('--n', Math.min(6, $('list').children.length)); document.querySelectorAll('#list canvas').forEach(k => thumb(k, +k.dataset.c)); choose(pick);
@@ -169,7 +169,7 @@ function drawMenu() { for (const b of Object.values(D.best)) if (b.rk === 1 && b
 function choose(i) {
   const li = $('st-' + STAGES[i].id); if (li) { const l = $('list'), q = li.parentElement; if (l.scrollWidth > l.clientWidth + 4) l.scrollTo({ left: q.offsetLeft - l.clientWidth / 2 + q.offsetWidth / 2, behavior: mode === 'menu' ? 'smooth' : 'auto' }); }
   pick = i; const s = STAGES[i], b = D.best[s.id], u = unlocked(s); document.querySelectorAll('#list button').forEach(e => { const on = +e.dataset.i === i; e.classList.toggle('on', on); e.tabIndex = on ? 0 : -1; });
-  const p = $('info'); p.style.setProperty('--sc', s.color); p.style.setProperty('--si', s.ink); $('inm').textContent = s.name; $('ino').textContent = no(i); $('isb').textContent = u ? s.sub : i === front() + 1 ? `「${STAGES[i - 1].name}」に合格すると開きます` : 'ワールド1から順に開きます'; $('ibp').textContent = b && b.rk >= 0 ? `${b.rk >= 2 ? RANK[b.rk] + '　' : ''}${b.pt}点${b.rk < 1 ? '　次が開くまであと' + Math.max(1, 70 - b.pt) + '点' : ''}${b.one ? '　一発勝負 突破' : ''}` : u ? 'まだ遊んでいません' : ''; $('go').hidden = !u; $('gp').hidden = !(u && s.prac && D.seen[s.id]); $('g1').hidden = !(b && b.rk >= 2); thumb($('ipic'), i);
+  const p = $('info'); p.style.setProperty('--sc', s.color); p.style.setProperty('--si', s.ink); $('inm').textContent = s.name; $('ino').textContent = no(i); $('isb').textContent = u ? s.sub : i === front() + 1 ? `「${STAGES[i - 1].name}」に合格すると開きます` : 'ワールド1から順に開きます'; $('ibp').textContent = b && b.rk >= 0 ? `${b.rk >= 2 ? RANK[b.rk] + '　' : ''}${b.pt}点${b.rk < 1 ? '　次が開くまであと' + Math.max(1, 70 - b.pt) + '点' : ''}${b.rk === 2 ? '　一発勝負を突破するとPERFECT' : ''}` : u ? 'まだ遊んでいません' : ''; $('go').hidden = !u; $('gp').hidden = !(u && s.prac && D.seen[s.id]); $('g1').hidden = !(b && b.rk >= 2); thumb($('ipic'), i);
 }
 function thumb(k, i) { // 小さい絵は主役に寄せる
   const main = c, s = STAGES[i], x = expand(s.ev.map(e => ({ ...e }))), W = k.width, HH = k.height, tile = W === HH, b = TB[s.id] ?? TB[s.base] ?? 18, [fx, fy, z] = tile ? FOC[s.id] || FOC[s.base] || [0, 60, .42] : isMix(s) ? [0, 0, .54] : [0, 65, .62]; c = k.getContext('2d'); c.lineJoin = c.lineCap = 'round';
