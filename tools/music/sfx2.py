@@ -81,5 +81,11 @@ S['hyoY']=norm(add((_d2('clv',.99,-3,.12,.06),.95),(_d2('ss2',.98,-1,.07,.03),.5
 S['hacS']=norm(add((bp(_bz(440,470,.12),300,5200),.7),(_c2('mar',76,.95,.14,.07),.6)),.54); S['hacL']=norm(add((bp(_bz(440,700,.42),300,5600),.85),(_c2('mar',83,.95,.3,.15),.6)),.6); S['hanaY']=norm(add((_c2('cel',88,.9,.14,.07),.45),(_d2('conh',.95,4,.1,.05),.65),(_d2('clv',.85,6,.05,.03),.35)),.6)
 def _gero(f,d): # 池のカエル。低い息のふるえ
     t=T(d); w=np.sin(2*np.pi*f*t+2.2*np.sin(2*np.pi*f*.5*t))*(.45+.55*np.abs(np.sin(2*np.pi*19*t))); return bp(w,180,3600)*np.interp(t,[0,.012,d*.6,d],[0,1,.75,0])
-S['geroA']=norm(add((_gero(230,.2),.9),(_c2('mar',67,.9,.14,.07),.45),(_d2('clv',.8,-4,.05,.03),.25)),.6); S['geroY']=norm(add((_gero(390,.13),.7),(_c2('mar',79,.95,.14,.07),.5),(_d2('conh',.9,4,.09,.05),.45)),.6)
+def _pan(x,l,r): x=st(x).copy(); x[:,0]*=l; x[:,1]*=r; return x
+def _ushi(d): # 先生＝大きなウシガエル。低く長い「グワッ」。スマホでも聞こえるよう、300〜1500Hzの倍音を厚くする
+    t=T(d); f=np.interp(t,[0,.05,d],[150,128,92]); ph=2*np.pi*np.cumsum(f)/SR; w=sum(np.sin(k*ph)/k**.45 for k in range(1,16)); w=np.tanh(w*.5)*(.5+.5*np.abs(np.sin(np.pi*31*t)))
+    k=np.interp(t,[0,.07,d],[0,1,.35]); return (bp(w,330,760)*(1.15-k*.35)+bp(w,800,1500)*k*1.7+bp(w,150,300)*.25)*np.interp(t,[0,.008,d*.65,d],[0,1,.8,0])
+def _ama(): # 自分＝小さなアマガエル。高く短い「ケロッ」。2つの音が続けて上がる
+    d=.15; t=T(d); f=np.where(t<.06,1180+4200*t,1650+5200*(t-.06)); a=np.interp(t,[0,.004,.045,.06,.066,.11,.15],[0,1,.7,.05,1,.6,0]); ph=2*np.pi*np.cumsum(f)/SR; return (np.sin(ph)+.35*np.sin(2*ph))*a*(.6+.4*np.abs(np.sin(np.pi*95*t)))
+S['geroA']=norm(_pan(add((norm(_ushi(.25),1),1.),(_d2("conl",.9,-1,.08,.04),.25)),1.,.62),.66); S['geroY']=norm(_pan(add((norm(_ama(),1),.8),(_d2('conh',.9,5,.07,.04),.5),(_d2('clv',.7,5,.04,.02),.25)),.62,1.),.6)
 S['tn_zou']=_t2('tpst','mar',.55,.5); S['tn_yomaw']=_t2('koto','vib'); S['tn_hachi']=_t2('mar','flst',.7,.35); S['tn_rinsho']=_t2('kal','mar',.65,.5)
