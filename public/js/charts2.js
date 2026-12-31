@@ -3,7 +3,7 @@
 const LN = {}; const def = (pre, o) => { for (const [k, [cue, hit, len, hold]] of Object.entries(o)) { T[pre + k] = { cue, hit: hit || [], hold }; LN[pre + k] = len; } };
 const at3 = (n, ...bs) => bs.map((b, i) => [b, Array.isArray(n) ? n[Math.min(i, n.length - 1)] : n]);
 const CN = ['cnA', 'cnB', 'cnC'];
-def('R', { a: [at3(CN, 0, 1, 2), [3], 4], b: [at3(CN, 0, .75, 1.5), [2.25], 4], c: [at3(CN, 0, .5, 1), [1.5], 2], d: [at3(['cdA', 'cdB', 'cdC'], 0, 1, 2), [3, 3.5], 4], e: [at3(CN, 0, .25, .5), [.75], 2] }); // ロケット：3つ数えて、同じ間で発射
+def('R', { a: [at3(CN, 0, 1, 2), [3], 4], b: [at3(CN, 0, .75, 1.5), [2.25], 4], c: [at3(CN, 0, .5, 1), [1.5], 2], e: [at3(CN, 0, .25, .5), [.75], 2] }); // ロケット：3つ数えて、同じ間で発射
 def('V', { a: [at3(['cho', 'kiC'], 0, J), [2, 2 + J], 4], b: [at3('kiC', 0, 1 / 3, J), [1], 2], c: [[[0, 'choL']], [1 + 1 / 3], 2], d: [at3(['cho', 'kiC', 'cho', 'kiC'], 0, J, 1, 1 + J), [2, 2 + J, 3, 3 + J], 4] }); // 床屋：1拍を3つに割る
 def('F', { r: [[[0, 'shuR']], [1], 2], l: [[[0, 'shuL']], [1.5], 2], d: [[[0, 'shuR'], [.25, 'shuR']], [1, 1.25], 2], s: [[[0, 'kemu']], [2.75], 4], x: [[[0, 'shuX'], [1, 'shuL']], [1.75, 2.5], 4] }); // 忍者
 def('D', { a: [[[-1, 'hiA'], [0, 'nawa'], [2, 'nawa']], [0, 2], 4], b: [[[-1, 'hiB'], [-.5, 'hiB'], [0, 'nawa'], [1, 'nawa'], [2, 'nawa'], [3, 'nawa']], [0, 1, 2, 3], 4], c: [[[-1, 'hiC'], [-.75, 'hiC'], [-.5, 'hiC'], [0, 'nawa'], [1.5, 'nawa'], [3, 'nawa']], [0, 1.5, 3], 4], r: [[[-1, 'hiR']], [], 4] }); // 大縄：回る速さが変わる
@@ -40,9 +40,11 @@ two_('kaba', { sub: '夜のプール。途中から、返す拍が半拍ずれ�
   ev: zz(SF('kaba', 'u k k u k k f u k k k k ' + 'd k k u k k f d u k k ' + 'k k k k d u f k k d k k ' + 'd u k k d f k k k k u ' + 'k k d k k d f k k d d'), [[48, 64, .5], [96, 112, .5], [128, 144, .5]]),
   prac: [{ ev: S2('kaba', 0, 'u k k d u') }, { ev: zz(S2('kaba', 0, 'u u u k k'), [[8, 16, .5]]) }],
   say: { bad: '「夜のほうが、水、こわい」', ok: '「半分は、浮いてたよ」', good: '「おとなの返し方だねえ」', max: '「月まで、とんとん、いった」' } });
-STAGES.push({ id: 'roket', name: 'ねこのロケット基地', sub: '3つ数えた間かくのまま、発射する', bpm: 126, bpb: 4, end: 182, scene: 'roket', loop: 16, color: '#3b4fa8', ink: '#ffffff',
-  ev: SF('roket', 'a a a a a b a b ' + 'c c a b c c b d a c c ' + 'b c c d b c c c c a b d ' + 'c c b d c c b b c c d a ' + 'b c c d b c c c c b d d'),
-  prac: [{ ev: S2('roket', 0, 'a a a a') }, { ev: S2('roket', 0, 'b b a b') }, { ev: S2('roket', 0, 'c c b c c d') }],
+// 停電：この間は画面がまっ暗。数える音だけで発射する
+const teiden = (ev, ...rs) => { rs.forEach(([a, z]) => ev.forEach(e => { if (e.b >= a && e.b < z) e.dark = 1; })); return ev; };
+STAGES.push({ id: 'roket', name: 'ねこのロケット基地', sub: '3つ数えた間かくのまま、発射する。途中で停電', bpm: 126, bpb: 4, end: 182, scene: 'roket', loop: 16, color: '#3b4fa8', ink: '#ffffff',
+  ev: teiden(S2('roket', 16, 'a a a a a b a b ' + 'c c a b c c b b a c c b ' + 'c c a b c c c c a b c c ' + 'b a c c b b c c a b ' + 'b c c b a c c b'), [56, 72], [84, 104], [116, 140], [148, 176]),
+  prac: [{ ev: S2('roket', 0, 'a a a a') }, { ev: S2('roket', 0, 'b b a b') }, { ev: S2('roket', 0, 'c c b c c a') }, { ev: teiden(S2('roket', 0, 'b c c a b'), [0, 16]) }],
   say: { bad: '「また、池に落ちたにゃ」', ok: '「大気けんは、ぬけたにゃ」', good: '「軌道、ぴったり」', max: '「月の裏がわにも、肉球のあと」' } });
 STAGES.push({ id: 'ahiru', name: 'アヒルの交通整理', sub: '車を止める。小節の頭を、待たずに入る', bpm: 120, bpb: 4, end: 182, scene: 'ahiru', loop: 16, color: '#f0b92e', ink: '#2b1d2f',
   ev: SF('ahiru', 'a a a b a a b b ' + 'c a c b c c b a ' + 'd a d b c d b b ' + 'c d b c d d c b'),
@@ -137,8 +139,8 @@ STAGES.push({ id: 'mogu', name: 'モグラの新聞配達', sub: '飛んでく�
 const mk = (n, name, sub, bpm, ev, o) => STAGES.push({ id: 'mix' + n, name, sub, bpm, bpb: 4, end: 208, scene: ev[0].s === 'zura' ? ev[1].s : ev[0].s, ev, prac: null, ...o });
 const F_ = (n, b = 197) => [{ s: 'fin' + n, k: 'fin' + n, b }], t2 = (tint, ev) => ev.map(e => ({ ...e, tint }));
 const TI = id => base(id).tint;
-mk(6, 'リミックス6', 'ワールド6の4つが、続けて来る', 138, [].concat(clock(4, 'L D L T D L D T', .5), t2(TI('kaba2'), S2('kaba', 36, 'u k k d f k k u d')), S2('roket', 68, 'a b c c d b c c a'), S2('ahiru', 100, 'a b c d b c d'),
-  clock(132, 'D T L D', .5), S2('ahiru', 148, 'a c d a'), S2('roket', 164, 'c c b d c c'), t2(TI('kaba2'), zz(S2('kaba', 180, 'k k d u d'), [[184, 192, .5]])), F_(6)), { color: '#4a4fb0', ink: '#ffffff', say: { bad: '「夜は、まだこれから」', ok: '「提灯が、半分ついた」', good: '「宵の口にしては、上出来」', max: '「一番星が、アンコールした」' } });
+mk(6, 'リミックス6', 'ワールド6の4つが、続けて来る', 138, [].concat(clock(4, 'L D L T D L D T', .5), t2(TI('kaba2'), S2('kaba', 36, 'u k k d f k k u d')), S2('roket', 68, 'a b c c a b c c a'), S2('ahiru', 100, 'a b c d b c d'),
+  clock(132, 'D T L D', .5), S2('ahiru', 148, 'a c d a'), teiden(S2('roket', 164, 'c c b a c c'), [168, 180]), t2(TI('kaba2'), zz(S2('kaba', 180, 'k k d u d'), [[184, 192, .5]])), F_(6)), { color: '#4a4fb0', ink: '#ffffff', say: { bad: '「夜は、まだこれから」', ok: '「提灯が、半分ついた」', good: '「宵の口にしては、上出来」', max: '「一番星が、アンコールした」' } });
 mk(7, 'リミックス7', 'ワールド7の4つが、続けて来る', 130, [].concat(S2('rakko', 4, 'a a b c e d a a b c'), S2('kani', 36, 'a b b c c d b c a c b'), t2(TI('ashika2'), ashika(68, 16, [[1, .5, .5, 1.5, 1.5, 1, 2, 2], [1.5, .5, 1, 1, 1.5, 1.5, 1, 1.5]])), S2('ninja', 100, 'r l d r s x l d r l s r').filter(e => e.b < 130),
   S2('rakko', 132, 'd c a a e'), S2('ninja', 148, 'd l x d r s'), S2('kani', 164, 'd c c b b a'), t2(TI('ashika2'), ashika(180, 16, [[1, .5, .5, 1, 1.5, 1.5, 1, 1]])), F_(7)), { color: '#c8643f', ink: '#ffffff', say: { bad: '「みんな、流されてった」', ok: '「川下で、だいたい会えた」', good: '「石まで、はねていたね」', max: '「川が、逆立ちした」' } });
 mk(8, 'リミックス8', 'ワールド8の4つが、続けて来る', 134, [].concat(S2('hebi', 4, 'a b c d b c d'), S2('daruma', 36, 'b c c a b c b c'), t2(TI('dango2'), S2('dango', 68, 'w a w w a n w a w')).filter(e => e.b < 98), S2('hanko', 100, 'a b d a c c b b e d b d a'),
