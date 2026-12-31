@@ -10,7 +10,6 @@ const VEIL = {
   kitsu: ['mau', ['#d8a868', 'ha', ['#f0cf98', '#b9803f', '#e2b878']], 2, 8],
   shishi: ['maku', '#2f7a4a', 2, 6],
   mogu: ['yami', '', 2, 8],
-  tsuri: ['kumo', '#dfeaf0', 3, 7],
   tanuki: ['yami', '', 3, 7],
   zou: ['maku', '#7a3a9a', 3, 8],
 };
