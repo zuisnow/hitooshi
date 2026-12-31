@@ -9,7 +9,7 @@ def('F', { r: [[[0, 'shuR']], [1], 2], l: [[[0, 'shuL']], [1.5], 2], d: [[[0, 's
 def('D', { a: [[[-1, 'hiA'], [0, 'nawa'], [2, 'nawa']], [0, 2], 4], b: [[[-1, 'hiB'], [-.5, 'hiB'], [0, 'nawa'], [1, 'nawa'], [2, 'nawa'], [3, 'nawa']], [0, 1, 2, 3], 4], c: [[[-1, 'hiC'], [-.75, 'hiC'], [-.5, 'hiC'], [0, 'nawa'], [1.5, 'nawa'], [3, 'nawa']], [0, 1.5, 3], 4], r: [[[-1, 'hiR']], [], 4] }); // 大縄：回る速さが変わる
 const ec = (n, bs, g = 4) => [at3(n, ...bs), bs.map(b => b + g), g * 2]; // お手本のあと、同じ形で返す
 def('A', { a: ec('juu', [0, 1.5, 3]), b: ec('juu', [0, .75], 2), c: ec('juu', [0, .75, 1.5, 2.25, 3]), d: ec('juu', [0, .5, 1.25], 2), e: ec('juu', [0, 1], 2) }); // たこ焼き：8分3つ・16分3つのかたまり
-def('I', { n: [[[0, 'bun'], [1.5, 'bun']], [3], 4], t: [[[0, 'bunS'], [1, 'bunS']], [2], 3], q: [[[0, 'bunQ']], [.75], 2], d: [[[0, 'bunQ'], [.75, 'bunQ']], [1.5, 2.25], 3], w: [[[0, 'bun'], [1.5, 'bun'], [3, 'bun']], [4.5], 6], r: [[], [], 1] }); // カメレオン：3拍で1回りする虫
+def('I', { n: [[[0, 'bun'], [1.5, 'bun']], [3], 4], t: [[[0, 'bunS'], [1, 'bunS']], [2], 3], q: [[[0, 'bunQ']], [.75], 2], d: [[[0, 'bunD'], [.75, 'bunD']], [1.5, 2.25], 3], w: [[[0, 'bunW'], [1.5, 'bunW'], [3, 'bunW']], [4.5], 6], r: [[], [], 1] }); // カメレオン：3拍で1回りする虫
 def('J', { a: [[[0, 'hasA'], [1, 'hasA'], [2.5, 'shin'], [3, 'shin'], [3.5, 'shin']], [], 6, [2, 4]], b: [[[0, 'hasB'], [1, 'hasB'], [2.5, 'shin'], [3, 'shin']], [], 4, [2, 3.5]], c: [[[0, 'hasA'], [.5, 'hasA'], [1, 'hasA']], [1.5], 2] }); // 棒高跳び：棒をついて押し、てっぺんで離す
 def('X', { a: ec('ponT', [0, 1, 1.5, 2]), b: ec('ponT', [0, .75, 1.5, 2.5, 3]), c: ec('ponT', [.5, 1.5, 2, 3]), d: ec('ponT', [0, .25, .75, 1.5, 2.25, 3]), e: ec('ponT', [.5, 1.25, 2, 2.75, 3.5]), f: ec('ponT', [0, .75], 2), g: ec('ponT', [.5, .75, 1.5], 2) }); // 腹つづみ
 def('P', { a: [[[0, 'puu']], [2], 4], b: [at3('pu', 0, .5, 1), [3.5], 4], c: [at3('pu', 0, .5), [1.5, 2], 4], d: [[[0, 'puu'], [1, 'pu']], [2.5, 3.5], 4] }); // 交通整理：小節の頭を食う
@@ -90,7 +90,7 @@ STAGES.push({ id: 'shishi', name: '獅子舞の歯がため', sub: '2拍を、2�
   say: { bad: '「頭をかむ前に、舌をかんだ」', ok: '「福は、半分こぼれたよ」', good: '「歯の音で、年が明けたね」', max: '「中の人も、泣いていた」' } });
 STAGES.push({ id: 'kame', name: 'カメレオンの昼ごはん', sub: '3拍で回る虫を、舌でつかまえる', bpm: 138, bpb: 4, end: 182, scene: 'kame', loop: 12, color: '#4a9f4a', ink: '#ffffff',
   ev: SF('kame', 'n n n n t t t t n q q n q q ' + 't t t t w w n q q ' + 'w w t t t t q q n ' + 't d t t w w q q d q q t d t ' + 'd w t d w q q w d t d q q'),
-  prac: [{ ev: S2('kame', 0, 'n n n') }, { ev: S2('kame', 0, 't t t t') }, { ev: S2('kame', 0, 'q q q q n') }],
+  prac: [{ ev: S2('kame', 0, 'n n n') }, { ev: S2('kame', 0, 't t t t') }, { ev: S2('kame', 0, 'q q q q n') }, { ev: S2('kame', 0, 'w d d') }],
   say: { bad: '「きょうは、空気がごはん」', ok: '「腹、五分目。色も、五分目」', good: '「舌が、巻き尺みたいだった」', max: '「虫のほうが、入ってきた」' } });
 STAGES.push({ id: 'fugu', name: 'フグの風船', sub: 'あわの数だけふくらんで、裏でしぼむ', bpm: 126, bpb: 4, end: 182, scene: 'fugu', loop: 16, color: '#2f7fc0', ink: '#ffffff',
   ev: SF('fugu', 'a a b a b b d d a ' + 'c b c d d a c b ' + 'c c d d b a c d d ' + 'b c d d c a b c'),
@@ -168,14 +168,14 @@ fitPitch('mix10');
 /* ================ ワールド11〜13：3拍子・はねる拍・変わる拍子 ================ */
 const J3 = 1 / 3;
 def('fl', { a: [at3('wana', 0), [2], 2], b: [at3('wana', 0, 1), [2, 3], 2], c: [at3('wana', 0, .5), [2, 2.5], 2], d: [at3('wana', .5), [2.5], 2], e: [at3('wana', 0, .5, 1), [2, 2.5, 3], 2], r: [[], [], 2] }); // 輪投げ：いつも2拍あと
-def('sw', { a: [at3('zun', 0), [1, 2], 3], b: [at3(['zun', 'cha'], 0, 1), [2], 3], c: [at3('kuru3', 0), [], 6, [3, 6]], e: [at3(['zun', 'chir'], 0, .5), [1, 1.5, 2], 3], d: [at3(['hpA', 'hpB', 'hpC'], 0, 1, 2), [3, 5, 7], 9] }); // ワルツ
+def('sw', { a: [at3('zun', 0), [1, 2], 3], b: [at3('chin', 0), [2], 3], c: [at3(['zun', 'kuru3'], 0, 0), [1, 2], 6, [3, 6]], e: [at3(['zun', 'chir'], 0, .5), [1, 1.5, 2], 3], d: [at3(['hpA', 'hpB', 'hpC'], 0, 1, 2), [3, 5, 7], 9] }); // ワルツ：「ズン」が鳴ったら必ず2・3拍目。小節の頭の音だけで、押すところが決まる
 def('ts', { a: [at3('dobo', 0), [1], 2], b: [at3(['tsun', 'dobo'], 0, 1), [2], 4], c: [at3(['tsun', 'tsun', 'dobo'], 0, 1, 2), [3], 4], g: [at3(['tsun', 'dobo'], 0, J), [1 + J], 2], h: [at3(['tsun', 'tsun', 'tsun', 'dobo'], 0, J, 1, 1 + J), [2 + J], 4], f: [at3('tsun', 0, 1), [], 2], x: [at3(['tsun', 'tsun', 'tsun'], 0, J, 1), [], 2] }); // 釣り：ドボンの1拍あとだけ
 def('fu', { a: [at3('kaiD', 0, 1), [], 4, [2, 3]], b: [at3('kaiK', 0, J3, J), [1, 1 + J3, 1 + J], 2], c: [at3('kaiT', 0, J, 2 * J), [2, 2 + J, 2 + 2 * J], 4] }); // 船こぎ：8分の6拍子
 def('aw', { a: [at3('kaneA', 0, J, 1), [2, 2 + J, 3], 4], b: [at3('kaneA', 0, 1), [2, 3], 4], c: [at3('fueA', 0), [1 + J, 2 + J, 3], 4], d: [at3('kaneA', 0, J, 1, 1 + J), [2, 2 + J, 3, 3 + J], 4], e: [at3('oodo', 0, 1), [3], 4] }); // 阿波おどり
 def('yd', { a: [at3(['taka', 'haya'], 0, 2), [], 4, [1, 3]], b: [at3(['taka', 'haya'], 0, 1), [], 4, [1, 2]], c: [at3(['taka', 'haya'], 0, 1.5), [], 4, [1, 2.5]], d: [at3(['taka', 'haya'], 0, 2.5), [], 4, [1, 3.5]], e: [at3(['taka', 'haya'], 0, 4), [], 6, [1, 5]], f: [at3(['taka', 'haya'], 0, .5), [], 2, [1, 1.5]] }); // ヤドカリ：1拍あとに押し、1拍あとに離す
 def('rk', { a: [at3(['suz', 'suz', 'suzE'], 0, 1, 2), [3, 4], 5], b: [at3(['suz', 'suzE'], 0, 1), [2, 3, 4], 5], c: [at3(['suz', 'suz', 'suz', 'suzE'], 0, 1, 2, 3), [4], 5], d: [at3('suzE', 0), [1, 2, 3, 4], 5] }); // ラクダ：5拍の残りを打つ
 def('kt', { c: [at3('kaki', 0, .25, .5), [1, 1 + J3, 1 + J], 4] });
-def('kg', { 1: [at3('st1', 0), [1], 2], 2: [at3(['st2', 'st1'], 0, 1), [2], 3], 3: [at3(['st3', 'st2', 'st1'], 0, 1, 2), [3], 4], 4: [at3(['st4', 'st3', 'st2', 'st1'], 0, 1, 2, 3), [4], 5], t: [at3(['st2', 'st1'], 0, .5), [1], 2], u: [at3(['st4', 'st3', 'st2', 'st1'], 0, .5, 1, 1.5), [2], 3] }); // カンガルー：段の数だけ下りて、地面で着地
+def('kg', { 1: [at3('st1', 0), [1], 2], 2: [at3(['st2', 'st1'], 0, 1), [2], 3], 3: [at3(['st3', 'st2', 'st1'], 0, 1, 2), [3], 4], 4: [at3(['st4', 'st3', 'st2', 'st1'], 0, 1, 2, 3), [4], 5], t: [at3(['sq2', 'sq1'], 0, .5), [1], 2], u: [at3(['sq4', 'sq3', 'sq2', 'sq1'], 0, .5, 1, 1.5), [2], 3] }); // カンガルー：段の数だけ下りて、地面で着地
 Object.assign(PF, { flam: 'fl', swan: 'sw', tsuri: 'ts', fune: 'fu', awao: 'aw', yado: 'yd', raku: 'rk', kang: 'kg' });
 for (const n of [11, 12, 13]) T['fin' + n] = { cue: at3('don', 0, 1, 2), hit: [3] };
 STAGES.push(...LATER.splice(0));
@@ -183,7 +183,7 @@ STAGES.push({ id: 'flam', name: 'フラミンゴの輪投げ', sub: '投げた�
   ev: SF('flam', 'a a a a b a b r ' + 'a b b a c a c r ' + 'b d a d c b d r ' + 'c c b d e a c r ' + 'e b d c c e d b', 174),
   prac: [{ ev: S2('flam', 0, 'a a a a b b b r') }, { ev: S2('flam', 0, 'c d a c d c b r') }],
   say: { bad: '「輪が、くつに入った」', ok: '「首が長くて、よかったね」', good: '「輪のほうが、寄ってくる」', max: '「首から、足まで、満員」' } });
-STAGES.push({ id: 'swan', name: '白鳥のワルツ', sub: '3拍子。「ズン」のあとの、2拍をふむ', bpm: 166, bpb: 3, end: 210, scene: 'swan', loop: 12, color: '#7fa8e8', ink: '#2b1d2f',
+STAGES.push({ id: 'swan', name: '白鳥のワルツ', sub: '3拍子。低い「ズン」が鳴ったら、2・3拍目をふむ', bpm: 166, bpb: 3, end: 210, scene: 'swan', loop: 12, color: '#7fa8e8', ink: '#2b1d2f',
   ev: S2('swan', 12, 'a a a a b b a a a b a b c a a c ' + 'a e a e b a c d a e c b a ' + 'c c a e d b a d c a e ' + 'e a d b c e e a'),
   prac: [{ ev: S2('swan', 0, 'a a b a') }, { ev: S2('swan', 0, 'c a a') }, { ev: S2('swan', 0, 'd e') }],
   say: { bad: '「みずうみに、しりもち」', ok: '「足は水の中。ばれてない」', good: '「羽のさきまで、三拍子」', max: '「月が、もう一曲とねだった」' } });
