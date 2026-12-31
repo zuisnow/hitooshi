@@ -167,6 +167,7 @@ fitPitch('mix10');
 
 /* ================ ワールド11〜13：3拍子・はねる拍・変わる拍子 ================ */
 const J3 = 1 / 3;
+const MIXBARS = {}, MIX15_ORD = 'tokoro hanko oumu shishi bijutsu yado kitsu tanuki ahiru swan dango roket yaki kingyo fugu awao kappa raku rakko whale daruma hiyoko yagi flam jizo rinsho yuki fune ninja zou panda kame kani hyaku mogu tapza ashika mochi hamu yomaw kaba clock sento tsuri maki shiso tako kang hebi bossa kai hachi bou hata'.split(' '); // 拍子の並びは、曲作りにも渡す
 def('fl', { a: [at3('wana', 0), [2], 2], b: [at3('wana', 0, 1), [2, 3], 2], c: [at3('wana', 0, .5), [2, 2.5], 2], d: [at3('wana', .5), [2.5], 2], e: [at3('wana', 0, .5, 1), [2, 2.5, 3], 2], r: [[], [], 2] }); // 輪投げ：いつも2拍あと
 def('sw', { a: [at3('zun', 0), [1, 2], 3], b: [at3('chin', 0), [2], 3], c: [at3(['zun', 'kuru3'], 0, 0), [1, 2], 6, [3, 6]], e: [[[-1, 'mae'], [0, 'zun'], [.5, 'chir']], [1, 1.5, 2], 3], d: [at3(['hpA', 'hpB', 'hpC'], 0, 1, 2), [3, 5, 7], 9] }); // ワルツ：「ズン」が鳴ったら必ず2・3拍目。小節の頭の音だけで、押すところが決まる
 def('ts', { a: [at3('dobo', 0), [1], 2], b: [at3(['tsun', 'dobo'], 0, 1), [2], 4], c: [at3(['tsun', 'tsun', 'dobo'], 0, 1, 2), [3], 4], g: [at3(['tsun', 'dobo'], 0, J), [1 + J], 2], h: [at3(['tsun', 'tsun', 'tsun', 'dobo'], 0, J, 1, 1 + J), [2 + J], 4], f: [at3('tsun', 0, 1), [], 2], x: [at3(['tsun', 'tsun', 'tsun'], 0, J, 1), [], 2] }); // 釣り：ドボンの1拍あとだけ
@@ -254,6 +255,37 @@ STAGES.push({ id: 'hata', name: 'アライグマの旗あげ', sub: 'いまの�
   ev: S2('hata', 16, hataR('rrrnrwrnrrwrwrn' + 'nswwwnwrwnrwwnwn' + 'nsrwRRnwrRRnwwrn' + 'RWrnnswrWWnrwWRn' + 'wwnnsrwRWnRRwrnn' + 'swrWRnWWrwnnsRRWWn' + 'rwRRnnsWWRRnwrWWn' + 'nsRWRRnwrnnsWWRWnwwRWn' + 'wwnnsRRRRnWRrnrwRRn' + 'nsWWWWnRWwnwsRWRRnrrn')),
   prac: [{ ev: S2('hata', 0, hataR('rrwrrwwrrwrrwwrn')) }, { ev: S2('hata', 0, hataR('rwrnswwrwnsrwn')) }, { ev: S2('hata', 0, hataR('RRnRWnWRnRRnrwRWnrwn')) }],
   say: { bad: '「両方あげて、おこられた」', ok: '「しっぽが、つられて上がった」', good: '「審判が、旗をまちがえた」', max: '「旗のほうが、先に知ってた」' } });
-mk(14, 'リミックス14', 'ワールド14の4つが、続けて来る', 130, [].concat(S2('shiso', 4, 'a a b C c a b C c c c a C c b a a'), kakusu(S2('bossa', 36, bosa([2, 2, 1, 1, 1, 1], 1)), [52, 64]), S2('oumu', 68, 'a d x k k y c x k y'), S2('hata', 100, hataR('rwrnRRnwnswwrnWWnrwWWnnsrwRWnrn')),
-  S2('bossa', 132, bosa([1, 1, 1, 1], 1)), S2('shiso', 148, 'C c a b C c a C c a'), S2('oumu', 164, 'x k y d a'), S2('hata', 180, hataR('rRRnrsnwWWnrwn')), F_(14)), { color: '#3f7a5a', ink: '#ffffff', say: { bad: '「自分が誰だか、わからなくなった」', ok: '「家に帰ったら、となりの家だった」', good: '「入れ替わっても、息はそのまま」', max: '「右も左も、大かっさい」' } });
+mk(14, 'リミックス14', 'ワールド14の4つが、続けて来る', 130, [].concat(S2('shiso', 4, 'a a b C c a b C c c c a C c b a a'), kakusu(S2('bossa', 36, bosa([2, 2, 1, 1, 1, 1], 1).replace('b', 'B')), [52, 64]), S2('oumu', 68, 'a d x k k y c x k y'), S2('hata', 100, hataR('rwrnRRnwnswwrnWWnrwWWnnsrwRWnrn')),
+  S2('bossa', 132, bosa([1, 1, 1, 1], 1).replace('b', 'B')), S2('shiso', 148, 'C c a b C c a C c a'), S2('oumu', 164, 'x k y d a'), S2('hata', 180, hataR('rRRnrsnwWWnrwn')), F_(14)), { color: '#3f7a5a', ink: '#ffffff', say: { bad: '「自分が誰だか、わからなくなった」', ok: '「家に帰ったら、となりの家だった」', good: '「入れ替わっても、息はそのまま」', max: '「右も左も、大かっさい」' } });
 { const O = STAGES.map(s => s.id).slice(0, 65).concat('shiso bossa oumu hata mix14'.split(' ')); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }
+
+/* ================ ワールド15：指より頭 ================ */
+def('el', { i: [at3('stick', 0, 1, 2, 3), [], 4], a: [[], [1, 3], 4], n: [at3('rappa', 0), [3], 4], m: [at3('rappa', 2), [1], 4], d: [at3('dodon', 0), [1, 1.5, 3], 4], e: [at3('dodon', 2), [1, 3, 3.5], 4], x: [at3('rappa', 0, 2), [], 4], y: [at3(['rappa', 'dodon'], 0, 2), [3, 3.5], 4], z: [at3(['dodon', 'rappa'], 0, 2), [1, 1.5], 4] }); // 手びょうし：いつも2・4拍目。ラッパは次を休み、太鼓は次を2回
+{ // 夜まわり：鐘の数だけ間を空けて、押し続ける。鐘の4拍あとから新しい間かくになり、それまでは前の間かくのまま。低い鐘で終わる
+  const kn = (n, len) => [at3('kanN', ...[...Array(n)].map((_, i) => i * .5)), [...Array(Math.ceil(len / n))].map((_, i) => 4 + i * n), len], o = { q: [at3('kanE', 0), [], 4] };
+  for (const n of [1, 2, 3, 4]) for (const l of [4, 8, 10, 12, 16]) o[`${n}:${l}`] = kn(n, l); def('nw', o); }
+{ const nn = (...q) => [q.map((o, i) => [o, ((q[i + 1] ?? 9) - o) === 3 ? 'hacL' : 'hacS']), q.map(o => o + 9), 18]; def('be', { a: nn(0, 2, 4, 6), b: nn(0, 3, 5, 7), c: nn(0, 2, 5, 7), d: nn(0, 2, 4, 7) }); } // ミツバチ：8分の9拍子。2・2・2・3 の、長い3の場所が動く
+{ const rn = (...q) => [q.map(o => [o, 'geroA']), q.map(o => o + 4), 4]; def('rn', { h: rn(0, 2), a: rn(0, 1, 2), b: rn(0, 2, 3), e: rn(0, 1, 3), c: rn(0, 1, 1.5, 2), g: rn(0, .5, 1, 2), f: rn(0, 1.5, 3), k: rn(0, 1, 2, 2.5, 3), n: [[], [], 4] }); } // 輪唱：1小節おくれで追いかける
+Object.assign(PF, { zou: 'el', yomaw: 'nw', hachi: 'be', rinsho: 'rn' }); T.fin15 = { cue: at3('don', 0, 1, 2), hit: [3] };
+STAGES.push({ id: 'zou', name: 'ゾウの手びょうし', sub: 'ずっと2・4拍目。ラッパの次は休み、太鼓の次は2回', bpm: 118, bpb: 4, end: 182, scene: 'zou', loop: 16, color: '#7a6fd0', ink: '#ffffff',
+  ev: S2('zou', 12, 'i a a a a n a a m a ' + 'd a n a e a m d a n ' + 'a y a z a n e a x a ' + 'd m y a z n a x e y a'),
+  prac: [{ ev: S2('zou', 0, 'i a a a') }, { ev: S2('zou', 0, 'a n a m') }, { ev: S2('zou', 0, 'a d a e') }],
+  say: { bad: '「拍手が、前の席にめりこんだ」', ok: '「アンコールは、半分もらえた」', good: '「会場が、ひとつの手になった」', max: '「歌手のほうが、拍手した」' } });
+STAGES.push({ id: 'yomaw', name: 'フクロウの夜まわり', sub: '鐘が3つなら、3拍ごと。数えながら打ち続ける', bpm: 132, bpb: 4, end: 182, scene: 'yomaw', loop: 16, color: '#33508a', ink: '#ffffff',
+  ev: S2('yomaw', 16, '2:12 1:4 2:8 3:12 q ' + '2:8 3:12 1:4 4:12 2:8 q ' + '3:8 2:4 4:8 1:4 3:12 2:8 4:8 3:8 1:4 q'),
+  prac: [{ ev: S2('yomaw', 0, '2:12 q') }, { ev: S2('yomaw', 0, '3:12 q') }, { ev: S2('yomaw', 0, '1:4 4:8 q') }],
+  say: { bad: '「火の用心より、足もと用心」', ok: '「三丁目まで、異常なし」', good: '「町じゅう、ぐっすり」', max: '「月が、提灯を持ってくれた」' } });
+STAGES.push({ id: 'hachi', name: 'ミツバチの花畑', sub: '9拍子。長い1歩が、どこに来たかをまねる', bpm: 276, bpb: 9, end: 370, scene: 'hachi', loop: 36, color: '#f0b030', ink: '#2b1d2f',
+  ev: S2('hachi', 18, 'a a a b b a b ' + 'd d a d b c ' + 'c b d c a c'),
+  prac: [{ ev: S2('hachi', 0, 'a a') }, { ev: S2('hachi', 0, 'b a') }, { ev: S2('hachi', 0, 'c d') }],
+  say: { bad: '「となりの畑の、カボチャに着いた」', ok: '「はちみつ、小さじ一ぱい」', good: '「花が、まちきれず咲いた」', max: '「女王ばちから、招待状」' } });
+STAGES.push({ id: 'rinsho', name: 'カエルの輪唱', sub: '1小節おくれで追いかける。打ちながら、次を聴く', bpm: 112, bpb: 4, end: 182, scene: 'rinsho', loop: 16, color: '#3a9a5f', ink: '#ffffff',
+  ev: S2('rinsho', 16, 'h h h h a a b b n ' + 'a b a e b n ' + 'c a c b f f n ' + 'a f e c b g n ' + 'f a k e c f g b k a n'),
+  prac: [{ ev: S2('rinsho', 0, 'h h a n') }, { ev: S2('rinsho', 0, 'a b e n') }, { ev: S2('rinsho', 0, 'c f g n') }],
+  say: { bad: '「ひとりだけ、来年の歌を歌っていた」', ok: '「だいたい、同じ池にいた」', good: '「輪が、きれいに閉じた」', max: '「池の水まで、一小節おくれた」' } });
+{ // リミックス15：これまでの全作品（○○2は抜く）。ワールド1〜10は、リミックス10で出た形から4拍だけ。11〜15は8〜12拍
+  const M = STAGES.find(s => s.id === 'mix10').ev, old = (w, a = 0, z = 8) => { const L = M.filter(e => e.s === w), o = 4 + Math.floor((L[0].b - 4) / 8) * 8; return at => JSON.parse(JSON.stringify(L.filter(e => e.b - o >= a && e.b - o < z))).map(e => ({ ...e, b: at + e.b - o - a })); };
+  const C = {}; 'kai yuki hamu kingyo ninja yagi ahiru kitsu jizo hebi kappa roket'.split(' ').forEach(w => C[w] = [4, old(w, 0, 4)]); 'fugu hanko sento panda shishi maki mochi bijutsu rakko dango daruma kaba bou tako tapza kani'.split(' ').forEach(w => C[w] = [4, old(w, 4, 8)]); 'ashika whale hyaku hiyoko clock tokoro'.split(' ').forEach(w => C[w] = [8, old(w)]); C.mogu = [4, b => S2('mogu', b, 'a a')];
+  const nw = (w, len, row, bars) => C[w] = [len, b => S2(w, b, row), bars]; nw('flam', 8, 'b c a r'); nw('swan', 12, 'c a e', [3, 3, 3, 3]); nw('yaki', 8, 'b e'); nw('kame', 8, 'q w'); nw('tsuri', 8, 'g h g'); nw('fune', 8, 'a b b'); nw('awao', 8, 'c d'); nw('tanuki', 8, 'g f'); nw('yado', 8, 'd f f'); nw('raku', 10, 'b c', [5, 5]); nw('kang', 8, 't 3 1'); nw('shiso', 8, 'b C c c c'); nw('bossa', 12, 'B b F'); nw('oumu', 10, 'a x k', [4, 2, 4]); nw('hata', 8, 'z r w R R w r n'); nw('zou', 8, 'i e'); nw('yomaw', 12, '3:8 q'); nw('rinsho', 12, 'a f n'); C.hachi = [9, b => [{ ...S2('hachi', b, 'b')[0], u: .5 }], [4.5, 4.5]];
+  const ord = MIX15_ORD, ev = []; let b = 4; const BR = MIXBARS.mix15 = []; for (const w of ord) { const [len, f, bars] = C[w]; ev.push(...f(b)); (bars || Array(len / 4).fill(4)).forEach(l => { BR.push([b, l, w]); b += l; }); } MIXBARS.cells = C;
+  mk(15, 'リミックス15', 'これまでの全作品が、かけ足で来る', 140, ev.concat(F_(15, b + 1)), { end: b + 12, color: '#2f3f8a', ink: '#ffffff', say: { bad: '「頭から、湯気が出た」', ok: '「半分は、勘で合っていた」', good: '「考えるより先に、手が知っていた」', max: '「譜面のほうが、覚えられてしまった」' } }); fitPitch('mix15'); }

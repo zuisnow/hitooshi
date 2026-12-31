@@ -45,6 +45,30 @@ def bandL(s,n,g,en,L,mel,L0,L1,cm,ky,H,z0,fin,gr=None,lite=False):
             s.note('syn',LEAD,T_,m,d,.8,g=.5,rel=.08); mt=m if m<=84 else m-12; s.note('lead',I('tp' if d>.4 else 'tpst'),T_,mt,d,.95); s.note('lead',I('vln' if d>.4 else 'vlnsp'),T_,m if m<=88 else m-12,d,.9); s.note('lead',I('tb' if d>.4 else 'tbst'),T_,mt-24 if mt-24>=40 else mt-12,d,.9); s.note('lead',L1,T_,m,d,.7)
             if big: s.note('lead',I('vln'),T_,max(max((x for x in range(m-9,m-2) if x%12 in pc),default=m-12),56),d,.7)
 SECT={}
+def band9(s,n,g,en,u,mel,L0,L1,cm,ky,H,z0,fin,lite=False): # 8分の9拍子（2・2・2・3）。u: 8分音符の長さ
+    b,p,f,i,tr,a,e=en; C=[crd(x) for x in g['A' if p=='I' else p].split()]; r,pc,v=C[i%8]; pc=[(x+tr)%12 for x in pc]; v=[x+tr for x in v]; r=(r+tr)%12+(36 if (r+tr)%12<7 else 24); r=r if r>=31 else r+12; H[b]=(pc,v); reg(b,v)
+    full=p=='C' and not lite; fifth=r+7 if (r+7)%12 in pc else r+12; at=lambda k:b+k*u
+    for k,m,d in((0,r,1.8),(4,fifth,1.8),(6,r+12,1.2),(8,fifth,.8)): s.note('bass',I('bass'),at(k),m,d*u*.95,.95 if k==0 else .8)
+    for k in(0,4): s.hit('kick',O('k1'),at(k),.97 if k==0 else .8,hum=.5)
+    if full: s.hit('kick',O('k1'),at(7),.6,hum=.5); s.hit('low',O('taiko'),b,.9,hum=.5); s.note('sub',FAT,b,r,8.6*u,.75,g=.5,rel=.1)
+    for k,vl in((2,.7),(6,.95),(8,.55)): s.hit('snare',O('s1'),at(k),vl,hum=1)
+    if full: s.hit('clap',CLAP,at(6),.8,hum=0)
+    for k in range(9): s.hit('hat',O('hc1'),at(k),.55 if k in(0,2,4,6) else .3,hum=1); s.hit('perc',O('tamb'),at(k),.5 if k in(1,3,5,7,8) else .2,hum=1)
+    for k in(1,3,5,7,8):
+        for q,m in enumerate(v[-3:]): s.note('comp',cm,at(k),m,.16,.8,ms=q*2)
+    if b==a: crash(s,b,.6 if full else .42,'cr1')
+    for m in v[-4:]: s.note('key',ky,b,m,3.8*u,.65); s.note('key',ky,at(4),m,1.8*u,.5); s.note('key',ky,at(6),m,2.8*u,.55)
+    for m in v[-3:]: s.note('str',I('vln'),b,m+12 if m<62 else m,8.9*u,.55 if not full else .75,atk=.05)
+    if p=='I' or lite: return
+    for t,d,x in [q for q in mel[p] if (i%(len(mel[p+'n'])))*9<=q[0]<(i%len(mel[p+'n']))*9+9]:
+        T_=at(t-(i%len(mel[p+'n']))*9); m=x+tr; d*=u
+        if p=='A': s.note('lead',L0,T_,m,d,.9,atk=.01); s.note('lead',L1,T_,m,d,.75)
+        elif p=='B': s.note('lead',I('vln'),T_,m,d,.9,atk=.03); s.note('lead',I('hn'),T_,m-12,d,.85); s.note('lead',L1,T_,m,d,.7)
+        else: s.note('syn',LEAD,T_,m,d,.8,g=.5,rel=.08); mt=m if m<=84 else m-12; s.note('lead',I('tp'),T_,mt,d,.95); s.note('lead',I('vln'),T_,m if m<=88 else m-12,d,.9); s.note('lead',I('tb'),T_,mt-12 if mt-24<40 else mt-24,d,.85); s.note('lead',L1,T_,m,d,.7)
+def m9(g):
+    o={}
+    for k in 'ABC': q=ml(g['w9'][k],9); o[k]=[(t,min(d,3),x) for t,d,x in q[0]]; o[k+'n']=g['w9'][k].split('|')
+    return o
 def bars(a,z,L): return [(q,L) for q in range(a,z,L)]
 def song(n):
     # SECT: (部分, ノリ, 上げる半音, 小節の並び)
@@ -56,6 +80,7 @@ def song(n):
         a=bs[0][0]; e=bs[-1][0]+bs[-1][1]; F.append((a,e,p,f,tr))
         for i,(b,L) in enumerate(bs):
             en=(b,p,f,i,tr,a,e); songs8.BAR.append(en); LL[b]=L
+            if L in(9,4.5) and 'w9' in g: band9(s,n,g,en,L/9,m9(g),L0,L1,cm,ky,H,z0,fin); continue
             if L==4 and M4: songs8.band(s,n,g,[en],M4,L0,L1,cm,ky,H,z0,fin)
             else: bandL(s,n,g,en,L,{k:ml(g['w%d'%L][k],L) for k in 'ABC'} if 'w%d'%L in g else None,L0,L1,cm,ky,H,z0,fin,g.get('gr'))
     if 'arp' in s.t: s.t['str']=s.tr('str')+s.t.pop('arp')*.8
@@ -63,6 +88,7 @@ def song(n):
 def p_loop(n):
     g=SONG[n]; L=g['L']; nb=12//3 if L==3 else 4
     def fn(s,b):
+        if L==9: [band9(s,n,g,(b+i*9,'A','st',i,0,b,b+36),1,None,None,None,I(g['comp']),I(g['key']),{},0,9999,lite=True) for i in range(4)]; return
         for i in range(4): bandL(s,n,g,(b+i*L,'A','st',i,0,b,b+4*L),L,None,None,None,I(g['comp']),I(g['key']),{},0,999,g.get('gr') if L!=4 else (1,1,1,1),lite=True)
         if 'arp' in s.t: s.t['key']=s.tr('key')+s.t.pop('arp')*.6
     return fn
@@ -100,5 +126,26 @@ SONG['mix13']=dict(bpm=144,L=4,E=208,fin=156,brk=4,A='Am F G E7 Am C Dm E7',B='F
  mA='0,69 .5,72 1,76 2,74 3,72|0,72 1.5,69 2,77|0,74 .5,71 1,74 2,79|0,76 1,71 2,68',mB='0,81 2,84|0,83 2,79|0,76 1,81 2,84|0,81 2,76',mC='0,81 .5,79 1,81 2,84 3,81|0,83 1,79 2,86|0,83 .5,81 1,79 2,76 3,79|0,76 1,81 2,84|0,81 .5,82 1,84 2,86 3,81|0,83 1,79 2,74|0,76 .5,79 1,84 2,88 3,84|0,83 1,80 2,76',
  w5=dict(A='0,76 1,74 2,72 3,76 4,81|0,77 1,76 2,72 3,69|0,74 2,79 3,83|0,80 1,76 3,83|0,81 2,76 3,72|0,79 1,76 2,72 3,79|0,77 2,81 3,86|0,83 1,80 3,76',B='0,81 3,84|0,83 3,79|0,81 3,76|0,76 3,72|0,77 3,81|0,76 3,81|0,82 3,86|0,83 3,80',C='0,81 1,79 2,81 3,84 4,81|0,83 2,79 3,86|0,83 1,79 2,76 3,79|0,81 2,84 3,88|0,86 1,84 2,81 3,77|0,79 2,83 3,86|0,84 1,79 2,76 3,84|0,83 2,80 3,76'))
 SECT['mix13']=[pq('A','st',0,4,36,4),pq('C','st',0,36,76,5),pq('B','st',0,76,108,4),('A','st',0,fold(kbars(108,136))),pq('C','st',0,136,156,5),pq('C','st',2,156,172,4),('C','st',2,fold(kbars(172,188))),pq('C','st',2,188,208,4)]
+# 9拍子。花畑を飛びまわる
+def b45(a,z): return [(a+4.5*i,4.5) for i in range(int((z-a)/4.5))]
+_w9=dict(A='0,79 2,76 4,79 6,83|0,81 2,79 4,76 6,74|0,72 2,76 4,79 6,84|0,83 2,81 4,78 6,74',B='0,83 4,88 6,86|0,86 4,83 6,79|0,84 4,79 6,76|0,81 4,78 6,86',
+ C='0,84 2,83 4,84 6,88|0,86 2,84 4,81 6,78|0,83 2,81 4,83 6,86|0,88 2,86 4,83 6,79|0,84 2,83 4,84 6,91|0,90 2,88 4,86 6,81|0,83 2,86 4,91 6,86|0,89 2,86 4,83 6,79')
+SONG['hachi']=dict(bpm=276,L=9,E=360,fin=288,brk=0,A='Em D C D Em G C D',B='Em G C D Em Bm C D',C='C D Bm Em C D G G7',end='F#m',lead=('fl','mar'),comp='gst',key='koto',riff='mar',col='tamb',w9=_w9)
+SECT['hachi']=[pq('I','st',0,0,18,9),pq('A','st',0,18,90,9),pq('C','st',0,90,162,9),pq('B','st',0,162,216,9),pq('A','st',0,216,288,9),pq('C','st',2,288,360,9)]
+_b15=KB['mix15']; _e15=int(_b15[-1][0]+_b15[-1][1])
+SONG['mix15']=dict(bpm=140,L=4,E=_e15+4,fin=0,brk=4,waltz=1,A='Em C D Bm Em G Am B7',B='Am Bm C G Am Em C B7',C='C D Bm Em Am D G B7',end='F#m',lead=('tp','fl'),comp='gst',key='piano',riff='tpst',col='conga',w9=_w9,
+ mA='0,76 .75,79 1.5,83 3,81|0,79 1.5,76 3,72|0,78 .75,81 1.5,86 3,83|0,83 1.5,78 3,74',mB='0,84 2,81|0,83 2,78|0,79 1,84 2,88|0,86 2,83',
+ mC='0,84 .75,83 1.5,84 3,88|0,86 .75,83 1.5,81 3,78|0,83 .75,81 1.5,78 3,83|0,79 1,83 2,88|0,84 .75,83 1.5,81 3,84|0,86 1.5,81 3,78|0,79 .75,83 1.5,86 3,83|0,83 1,81 2,75')
+def _split15(): # 作品の切れ目で、曲の部分をかえる。最後は半音2つ上げて締める
+    W=[]; 
+    for b,L,w in _b15:
+        if W and W[-1][0]==w: W[-1][1].append((b,L))
+        else: W.append((w,[(b,L)]))
+    P=[('A',0),('C',0),('B',0),('A',0),('C',0),('B',0),('C',2),('C',2)]; tot=_e15-4; o=[]; k=0; cur=[]
+    for w,bs in W:
+        cur+=bs
+        if bs[-1][0]+bs[-1][1]-4>=tot*(k+1)/len(P)-2 and k<len(P)-1: o.append((P[k][0],'st',P[k][1],cur)); cur=[]; k+=1
+    cur.append((_e15,4)); o.append((P[k][0],'st',P[k][1],cur)); return o
+SECT['mix15']=_split15(); SONG['mix15']['fin']=SECT['mix15'][-2][3][0][0]
 if __name__=='__main__':
     for n in sys.argv[1:]: print(n,[(q[0],q[3][0][0],[x[1] for x in q[3]][:14]) for q in SECT[n]]); song(n)

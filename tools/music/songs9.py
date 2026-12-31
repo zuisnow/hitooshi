@@ -121,6 +121,16 @@ add('hata',feel=('st','half','st','st','st'),bpm=118,A='D A Bm G D F#m G A',B='B
 add('mix14',MX('half','st','st','half',('st','st','st','st')),bpm=130,A='F Dm Gm C7 Am Dm Bb C7',B='Bb C Am Dm Gm Dm Eb C7',C='Bb C Am Dm Gm C F F7',end='G',
  mA='0,77 .75,81 1.5,84 3,81|0,81 1,77 2,74 3,77|0,79 .75,82 1.5,86 3,82|0,84 1,82 2,79',mB='0,86 1,82 2,77|0,84 1,79 2,76|0,81 1,84 2,88|0,86 2,81',
  mC='0,86 .75,84 1.5,82 2.5,86 3,89|0,88 1,84 2,79|0,84 .75,81 1.5,84 3,88|0,86 1,81 2,77|0,82 .75,81 1.5,82 3,86|0,84 .75,82 1.5,79 3,84|0,81 .75,84 1.5,89 3,86|0,87 1,84 2,81',lead=('tp','fl'),comp='gst',key='piano',riff='mar',col='conga')
+# ---- ワールド15 ----
+add('zou',feel=('st','st','half','st','st'),bpm=118,A='E A B E C#m A F#m B',B='C#m G#m A E F#m C#m A B',C='A B G#m C#m F#m B E E7',end='F#',K=dict(st='X.....X.X.X.....'),N=dict(st='....X.......X...'),
+ mA='0,76 1,80 1.5,83 3,80|0,81 1,76 2,73|0,78 1,75 1.5,78 3,83|0,80 2,76',mB='0,85 1.5,83 2,80|0,83 1.5,80 2,75|0,81 1,85 2,88|0,87 2,83',
+ mC='0,85 .5,83 1,85 2,88 3,85|0,87 1,83 2,78|0,83 .5,80 1,83 2,87 3,83|0,85 1,80 2,76|0,81 .5,80 1,81 2,85 3,90|0,87 1,83 2,81|0,80 .5,83 1,88 2,92|0,92 1,88 2,86',lead=('tp','sax'),comp='gst',key='piano',riff='tpst',col='tamb')
+add('yomaw',feel=('half','st','half','st','st'),bpm=132,A='Am F Dm E7 Am C F E7',B='F G Am Am Dm Am F E7',C='F G Em Am Dm G C E7',end='Bm',
+ mA='0,81 1.5,76 3,72|0,77 1.5,72 3,69|0,74 1.5,77 3,81|0,80 2,76',mB='0,84 2,81|0,83 2,79|0,81 1,84 2,88|0,84 2,81',
+ mC='0,84 1,81 1.5,84 3,89|0,86 1,83 2,79|0,83 1,79 1.5,83 3,88|0,84 1,81 2,76|0,81 1,77 1.5,81 3,86|0,83 1,86 2,79|0,84 1,79 1.5,84 3,88|0,83 1,80 2,76',lead=('shaku','vib'),comp='vlcsp',key='koto',riff='mar',col='taiko')
+add('rinsho',feel=('st','half','st','half','st'),bpm=112,A='F Dm Bb C F Am Gm C',B='Dm Am Bb F Gm Dm Bb C',C='Bb C Am Dm Gm C F F7',end='G',
+ mA='0,77 2,81|0,81 2,77|0,74 2,77|0,79 2,76',mB='0,81 2,86|0,84 2,81|0,82 2,77|0,81 2,84',
+ mC='0,82 2,86|0,84 2,79|0,81 2,84|0,81 2,77|0,79 2,82|0,84 2,88|0,84 2,81|0,81 2,87',lead=('fl','cel'),comp='gst',key='rhodes',riff='mar',col='slb')
 def p_loop(n): # 練習用: 旋律なしの4小節
     g=SONG[n]; f=FORM[n][0][3]
     def fn(s,b): band(s,n,g,[(b+i*4,'I',f,i,0,b,b+16) for i in range(4)],None,None,None,I(g['comp']),I(g['key']),{},0,999,lite=True)
