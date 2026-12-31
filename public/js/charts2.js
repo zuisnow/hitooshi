@@ -317,8 +317,27 @@ STAGES.push({ id: 'fan', name: '月夜の口説き', sub: '焦らされても、
   say: { bad: '「バラだけ、先に帰った」', ok: '「名前くらいは、覚えてもらえた」', good: '「扇子の向こうで、笑った」', max: '「窓のあかりが、朝まで消えなかった」' } });
 mk(16, 'リミックス16', 'ワールド16の4つが、続けて来る', 116, [].concat(S2('yubi', 4, 'a b e e a f f e b b'), S2('tango', 36, 'a b c c a b c a'), S2('kiss', 68, 'a b c a d d b c a'), S2('fan', 100, 'e g E ex k G kx K'),
   S2('yubi', 132, 'f f e b a'), S2('tango', 148, 'c b c a'), S2('kiss', 164, 'c d d b a'), S2('fan', 180, 'e K gx G'), F_(16)), { color: '#5a1a3a', ink: '#ffffff', say: { bad: '「終電は、とっくに出た」', ok: '「夜は、まだ浅い」', good: '「香りだけ、残していった」', max: '「朝が、来るのをためらった」' } });
-// ワールド17の1つ目にする予定で、取ってある
-LATER.push({ id: 'bar', name: 'ペンギンのカクテル', sub: '氷の音のとおりに振って、3拍目でかならず注ぐ', bpm: 88, bpb: 4, end: 182, scene: 'bar', loop: 16, color: '#1f3f5f', ink: '#ffffff',
-  ev: S2('bar', 12, '1 1 1 2 1 3 3 2 0 ' + '4 3 4 2 w w 3 0 ' + '4 w 2 w 3 4 v 0 ' + '3 v 4 4 w 2 v 0 ' + '4 w v 3 v 4 2 0'),
+
+/* ================ ワールド17 ================ */
+{ const wh = (...o) => [o.map(x => [x, 'fueS']), o.map(x => x + 1.5), 4]; def('qs', { a: wh(0), b: wh(0, 1), c: wh(0, 1, 2), d: wh(0, 2), e: wh(1), g: wh(0, .5), h: wh(0, .5, 2), i: wh(0, .75, 1.5), k: wh(2, 3), m: wh(.5, 2.5) }); } // サンバ：笛の、1拍半あと
+def('qd', { a: [[[0, 'hoL']], [2, 2.5, 3, 3.5], 4], b: [[[0, 'hoH']], [2, 2.75, 3.5], 4], c: [[[0, 'saiR']], [2, 3, 3.25, 3.5], 4], d: [[[0, 'gyaku']], [], 4, [2, 3.5]] }); // スマホDJ：低いラッパ・高い鐘・警報・逆回し
+{ const gu = (...h) => [[0, 1, 2, 3, 4, 5, 6].map(i => [i, h.includes(i) ? 'taA' : 'taT']), h.map(i => i + 7), 14], canon = (...h) => [...gu(...h).slice(0, 2), 7]; def('qn', { a: gu(0, 3, 5), b: gu(0, 2, 4), c: gu(0, 2, 5), A: canon(0, 3, 5), B: canon(0, 2, 4), C: canon(0, 2, 5), t: [[[0, 'taS'], [0, 'taA'], [2, 'taA'], [4, 'taA']], [5, 7, 9, 10, 12, 14], 14] }); } // インドの太鼓：7つの分けかたを、次の7つで返す。弦が鳴ったら、同じ形をあと2回つづけて、次の頭に着地
+Object.assign(PF, { samba: 'qs', dj: 'qd', tala: 'qn' }); T.fin17 = { cue: at3('don', 0, 1, 2), hit: [3] };
+STAGES.push({ id: 'samba', name: 'サンバの笛', sub: '笛の1拍半あとに鳴らす。何回鳴っても、ずれて鳴っても同じ', bpm: 126, bpb: 4, end: 182, scene: 'samba', loop: 16, color: '#f0a020', ink: '#2b1d2f',
+  ev: S2('samba', 16, 'a b d c g h c d ' + 'i a i c m b h k ' + 'c i g m d k i h ' + 'k m i c h k g i ' + 'm k h i k c i d'),
+  prac: [{ ev: S2('samba', 0, 'a a a a') }, { ev: S2('samba', 0, 'c d g h') }, { ev: S2('samba', 0, 'i a m d') }],
+  say: { bad: '「行列が、逆に進みだした」', ok: '「羽根が3枚、飛んでいった」', good: '「通りの窓が、全部ひらいた」', max: '「笛が、おじぎをした」' } });
+STAGES.push({ id: 'bar', name: 'ペンギンのカクテル', sub: '氷の音のとおりに振って、3拍目でかならず注ぐ', bpm: 96, bpb: 4, end: 182, scene: 'bar', loop: 16, color: '#1f3f5f', ink: '#ffffff',
+  ev: S2('bar', 12, '1 2 3 2 4 3 w 2 0 ' + '4 w 3 v 4 1 w 0 ' + 'v 4 w 3 v 2 4 0 ' + 'w v 4 w 1 v 4 0 ' + '4 v w 4 v w 4 0'),
   prac: [{ ev: S2('bar', 0, '1 1 2 0') }, { ev: S2('bar', 0, '3 4 2 0') }, { ev: S2('bar', 0, 'w v w 0') }],
   say: { bad: '「床のほうが、先に酔った」', ok: '「お代は、半分でけっこう」', good: '「グラスに、夜景が映った」', max: '「氷が、溶けるのを忘れた」' } });
+STAGES.push({ id: 'dj', name: 'スマホDJ', sub: '合図の音で、こすりかたが決まる。画面を本当にこすってもいい', bpm: 102, bpb: 4, end: 182, scene: 'dj', loop: 16, color: '#22304f', ink: '#ffffff',
+  ev: S2('dj', 16, 'a b a c b d a c ' + 'b c d b c a d b ' + 'c b d c b c d a ' + 'd c b d c a c b ' + 'c d b c d b c d'),
+  prac: [{ ev: S2('dj', 0, 'a a a a') }, { ev: S2('dj', 0, 'b b a b') }, { ev: S2('dj', 0, 'c c a c') }, { ev: S2('dj', 0, 'd a d b') }],
+  say: { bad: '「画面が、先に割れた」', ok: '「通知が来て、少し飛んだ」', good: '「電池が、踊って減った」', max: '「電波が、拍に乗った」' } });
+STAGES.push({ id: 'tala', name: 'インドの太鼓', sub: '7つの分けかたを聴いて、次の7つで返す', bpm: 196, bpb: 7, end: 320, scene: 'tala', loop: 28, color: '#c0522a', ink: '#ffffff',
+  ev: S2('tala', 14, 'a b c t ' + 'b a t c ' + 'A B C B A C a ' + 't b c t ' + 'A C B A C A b ' + 't'), // 大文字は、返しているあいだに次の形が鳴る
+  prac: [{ ev: S2('tala', 0, 'a a') }, { ev: S2('tala', 0, 'b c') }, { ev: S2('tala', 0, 't a') }, { ev: S2('tala', 0, 'A C b') }],
+  say: { bad: '「先生が、お茶を飲みに行った」', ok: '「しっぽだけは、合っていた」', good: '「太鼓が、もう1つ出てきた」', max: '「先生が、弟子になった」' } });
+{ const ta = (from, row) => S2('tala', 0, row).map(e => ({ ...e, b: from + e.b / 2, u: .5 }));
+mk(17, 'リミックス17', 'ワールド17の4つが、続けて来る', 126, [].concat(S2('samba', 4, 'b d c g h i k d'), S2('bar', 36, '2 3 w 4 v 3 4 0'), S2('dj', 68, 'a b d b a d b a'), ta(100, 'a t B C a'), S2('samba', 128, 'i h k a'), S2('bar', 144, 'v w 4 0'), S2('dj', 160, 'b d b a'), ta(176, 'B A c'), F_(17, 191)), { end: 202, color: '#8a3a1a', ink: '#ffffff', say: { bad: '「荷物だけ、別の国に着いた」', ok: '「地図の端は、踏んだ」', good: '「世界が、少し近くなった」', max: '「地球が、裏拍で回った」' } }); }
