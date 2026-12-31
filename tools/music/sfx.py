@@ -161,6 +161,7 @@ J={}
 J['j_bad']=jing(jf,132,1.6); J['j_ok']=jing(jo,120,1.8,dict(b=1.2,k=1.1)); J['j_great']=jing(jg,126,2,dict(b=1.2,k=1.2,tb=.8,st=.7,h=.6))
 for k,v in J.items(): S[k]=norm(v*.8,min(.8,np.abs(v).max()*.8),.3)
 exec(open('/home/claude/mus/sfx3.py').read())
+exec(open('/home/claude/mus/sfx4.py').read())
 # スプライト
 pos={}; cur=int(.5*SR); buf=[np.zeros((cur,2),np.float32)]; buf[0][int(.1*SR)]=.95
 for k,x in S.items():

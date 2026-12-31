@@ -318,7 +318,7 @@ function expand(evs) {
     else if (e.k === 'P' || e.k === 'S') { [0, 1].forEach(q => cues.push({ b: e.b + q, s: 'ton' })); const o = e.k === 'P' ? 3 : 2; [0, 1, 2].forEach(q => cues.push({ b: e.b + o + q / 3, s: 'ten' })); add({ b: e.b + 2, b2: e.b + o + 1, i: 0 }); }
     else if (e.k === 'Ga' || e.k === 'Gb') { cues.push({ b: e.b, s: 'see' }, { b: e.b + 1, s: 'noo' }); add({ b: e.b + 2, b2: e.b + 4, i: 0 }); }
     else if (e.k === 'Ml') { [0, 1].forEach(q => cues.push({ b: e.b + q, s: 'gogo' })); add({ b: e.b + 2, b2: e.b + 3.5, i: 0 }); }
-    else { const t = T[e.k], u = e.u || 1; t.cue.forEach(([o, s]) => { if (o >= 0 || e.b > 0) cues.push({ b: e.b + o * u, s }); }); t.hit.forEach((o, i) => add({ b: e.b + o * u, i })); if (t.hold) add({ b: e.b + t.hold[0], b2: e.b + t.hold[1], i: 0 }); }
+    else { const t = T[e.k], u = e.u || 1; t.cue.forEach(([o, s, l]) => { if (o >= 0 || e.b > 0) cues.push(l ? { b: e.b + o * u, s, len: l * u } : { b: e.b + o * u, s }); }); t.hit.forEach((o, i) => add({ b: e.b + o * u, i })); if (t.hold) add({ b: e.b + t.hold[0], b2: e.b + t.hold[1], i: 0 }); }
   });
   cues.sort((a, b) => a.b - b.b); notes.sort((a, b) => a.b - b.b);
   return { evs, cues, notes };

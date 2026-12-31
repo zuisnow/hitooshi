@@ -291,3 +291,34 @@ STAGES.push({ id: 'rinsho', name: 'カエルの輪唱', sub: '1小節おくれ�
   const nw = (w, len, row, bars) => C[w] = [len, b => S2(w, b, row), bars]; nw('flam', 8, 'b c a r'); nw('swan', 12, 'c a e', [3, 3, 3, 3]); nw('yaki', 8, 'b e'); nw('kame', 8, 'q w'); nw('tsuri', 8, 'g h g'); nw('fune', 8, 'a b b'); nw('awao', 8, 'c d'); nw('tanuki', 8, 'g f'); nw('yado', 8, 'd f f'); nw('raku', 10, 'b c', [5, 5]); nw('kang', 8, 't 3 1'); nw('shiso', 8, 'b C c c c'); nw('bossa', 12, 'B b F'); nw('oumu', 10, 'a x k', [4, 2, 4]); nw('hata', 8, 'z r w R R w r n'); nw('zou', 8, 'i e'); nw('yomaw', 12, '3:8 q'); nw('rinsho', 12, 'a f n'); C.hachi = [9, b => [{ ...S2('hachi', b, 'b')[0], u: .5 }], [4.5, 4.5]];
   const ord = MIX15_ORD, ev = []; let b = 4; const BR = MIXBARS.mix15 = []; for (const w of ord) { const [len, f, bars] = C[w]; ev.push(...f(b)); (bars || Array(len / 4).fill(4)).forEach(l => { BR.push([b, l, w]); b += l; }); } MIXBARS.cells = C;
   mk(15, 'リミックス15', 'これまでの全作品が、かけ足で来る', 140, ev.concat(F_(15, b + 1)), { end: b + 12, color: '#2f3f8a', ink: '#ffffff', say: { bad: '「頭から、湯気が出た」', ok: '「半分は、勘で合っていた」', good: '「考えるより先に、手が知っていた」', max: '「譜面のほうが、覚えられてしまった」' } }); fitPitch('mix15'); }
+
+/* ================ ワールド16：大人の夜 ================ */
+{ const sx = (o, l) => [[o, 'sxA', l], [o + l, 'sxE']], yb = (l, len) => [sx(0, l), [l + 1], len]; def('qy', { a: yb(1, 4), b: yb(2, 4), e: yb(1, 2), f: yb(2, 3), c: [[...sx(0, 3), ...sx(5, 1)], [4, 7], 8] }); } // 指パッチン：サックスがやんだ、次の拍
+def('qt', { a: [[[0, 'hiru'], [1, 'hiru']], [], 4, [2, 3]], b: [[[0, 'hiru'], [.5, 'hiru'], [1, 'hiru'], [2.75, 'kaT']], [], 4, [2, 3.5]], c: [[[0, 'zuri'], [2, 'kaT']], [], 4, [1, 3]] }); // タンゴ：足音で、のけぞる長さが決まる
+{ const br = (...q) => [q.map(o => [2 + o, 'kori']), [...q.map(o => 4 + o), 6], 4]; def('qb', { 0: [[], [], 4], 1: br(0), 2: br(0, J), 3: br(0, J, 2 * J), 4: br(0, J, 2 * J, 1), w: br(0, 2 * J), v: br(0, 2 * J, 1) }); } // カクテル：氷の音のとおりに振って、3拍目で注ぐ
+{ const G_ = { e: [0, 1, 2], g: [0, .5, 1.5], k: [0, 1.5, 2.5] }, o = {}; for (const [k, q] of Object.entries(G_)) for (const lo of [0, 1]) { const K = lo ? k.toUpperCase() : k, s = lo ? 'senL' : 'senH'; o[K] = [q.map(b => [b, s]), [lo ? 3.5 : 3], 4]; o[K + 'x'] = [q.map((b, i) => [b, i < 2 ? s : 'toiki']), [], 4]; } def('qw', o); } // 口説き：どう焦らされても4拍目。低い音なら、その裏。ため息なら、出さない
+def('qk', { a: [[[0, 'amaA'], [.75, 'amaB']], [2, 3], 4], b: [at3('haya', 0, .25, .5), [2.5, 3, 3.5], 4], c: [[[0, 'toro']], [], 4, [2, 3.5]], d: [[[0, 'pyuu']], [1], 2] }); // 投げキッス：甘い音は2回、早口は裏・表・裏、とろける音は長いキス、口笛はすぐ1回
+Object.assign(PF, { yubi: 'qy', tango: 'qt', kiss: 'qk', bar: 'qb', fan: 'qw' }); T.fin16 = { cue: at3('don', 0, 1, 2), hit: [3] };
+STAGES.push({ id: 'yubi', name: 'ジャズバーの指パッチン', sub: 'サックスがやんだ、次の拍で鳴らす。それだけ', bpm: 104, bpb: 4, end: 182, scene: 'yubi', loop: 16, color: '#7a2340', ink: '#ffffff',
+  ev: S2('yubi', 16, 'a a a a b b a b ' + 'e e b e e a e e f f e b ' + 'c a b f f e e e e e ' + 'f f e b a e e f f e b ' + 'e e e e f f e c f f e'),
+  prac: [{ ev: S2('yubi', 0, 'a a a a') }, { ev: S2('yubi', 0, 'b b a b') }, { ev: S2('yubi', 0, 'e e f f e a') }],
+  say: { bad: '「夜が、足をすべらせた」', ok: '「マスターが、片目で聴いていた」', good: '「月まで、拍に乗ってきた」', max: '「サックスが、帽子をとった」' } });
+STAGES.push({ id: 'tango', name: '真夜中のタンゴ', sub: '足音で、のけぞる長さが決まる。押して支え、離して起こす', bpm: 120, bpb: 4, end: 182, scene: 'tango', loop: 16, color: '#b3203a', ink: '#ffffff',
+  ev: S2('tango', 16, 'a a a a b a b a ' + 'c c a b c c b a ' + 'c b c b a c b c ' + 'a b c c b b a c ' + 'c c b c a b c b'),
+  prac: [{ ev: S2('tango', 0, 'a a a a') }, { ev: S2('tango', 0, 'b b a b') }, { ev: S2('tango', 0, 'c c a b') }],
+  say: { bad: '「床に、恋をした」', ok: '「視線だけは、合っていた」', good: '「バラが、口からこぼれた」', max: '「曲のほうが、ふたりを追いかけた」' } });
+STAGES.push({ id: 'kiss', name: '投げキッス・サマー', sub: '呼びかけの音で、返しかたが決まる。甘い掛け合い', bpm: 100, bpb: 4, end: 182, scene: 'kiss', loop: 16, color: '#d83a78', ink: '#ffffff',
+  ev: S2('kiss', 16, 'a a a a b a b a ' + 'c a c b d d a c b ' + 'd d b c d d a b c a ' + 'b c d d a c b d d c ' + 'd b d c d a d b c a'),
+  prac: [{ ev: S2('kiss', 0, 'a a a a') }, { ev: S2('kiss', 0, 'b b a b') }, { ev: S2('kiss', 0, 'c c a c') }, { ev: S2('kiss', 0, 'd d a d d c') }],
+  say: { bad: '「キスが、プールに落ちた」', ok: '「ほっぺに、かすった」', good: '「夏が、延長になった」', max: '「月が、両手で目をかくした」' } });
+STAGES.push({ id: 'fan', name: '月夜の口説き', sub: '焦らされても、バラは4拍目。低い音なら、その裏', bpm: 100, bpb: 4, end: 182, scene: 'fan', loop: 16, color: '#4a2a6a', ink: '#ffffff',
+  ev: S2('fan', 16, 'e e E e g e g E ' + 'e ex g G k e kx K ' + 'k E gx g K ex G k ' + 'kx e K g Ex k G gx ' + 'K kx g E k Gx e K'),
+  prac: [{ ev: S2('fan', 0, 'e g k e') }, { ev: S2('fan', 0, 'e E g E') }, { ev: S2('fan', 0, 'e ex g kx') }],
+  say: { bad: '「バラだけ、先に帰った」', ok: '「名前くらいは、覚えてもらえた」', good: '「扇子の向こうで、笑った」', max: '「窓のあかりが、朝まで消えなかった」' } });
+mk(16, 'リミックス16', 'ワールド16の4つが、続けて来る', 116, [].concat(S2('yubi', 4, 'a b e e a f f e b b'), S2('tango', 36, 'a b c c a b c a'), S2('kiss', 68, 'a b c a d d b c a'), S2('fan', 100, 'e g E ex k G kx K'),
+  S2('yubi', 132, 'f f e b a'), S2('tango', 148, 'c b c a'), S2('kiss', 164, 'c d d b a'), S2('fan', 180, 'e K gx G'), F_(16)), { color: '#5a1a3a', ink: '#ffffff', say: { bad: '「終電は、とっくに出た」', ok: '「夜は、まだ浅い」', good: '「香りだけ、残していった」', max: '「朝が、来るのをためらった」' } });
+// ワールド17の1つ目にする予定で、取ってある
+LATER.push({ id: 'bar', name: 'ペンギンのカクテル', sub: '氷の音のとおりに振って、3拍目でかならず注ぐ', bpm: 88, bpb: 4, end: 182, scene: 'bar', loop: 16, color: '#1f3f5f', ink: '#ffffff',
+  ev: S2('bar', 12, '1 1 1 2 1 3 3 2 0 ' + '4 3 4 2 w w 3 0 ' + '4 w 2 w 3 4 v 0 ' + '3 v 4 4 w 2 v 0 ' + '4 w v 3 v 4 2 0'),
+  prac: [{ ev: S2('bar', 0, '1 1 2 0') }, { ev: S2('bar', 0, '3 4 2 0') }, { ev: S2('bar', 0, 'w v w 0') }],
+  say: { bad: '「床のほうが、先に酔った」', ok: '「お代は、半分でけっこう」', good: '「グラスに、夜景が映った」', max: '「氷が、溶けるのを忘れた」' } });
