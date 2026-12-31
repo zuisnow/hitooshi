@@ -3,9 +3,9 @@
 const LN = {}; const def = (pre, o) => { for (const [k, [cue, hit, len, hold]] of Object.entries(o)) { T[pre + k] = { cue, hit: hit || [], hold }; LN[pre + k] = len; } };
 const at3 = (n, ...bs) => bs.map((b, i) => [b, Array.isArray(n) ? n[Math.min(i, n.length - 1)] : n]);
 const CN = ['cnA', 'cnB', 'cnC'];
-def('R', { a: [at3(CN, 0, 1, 2), [3], 4], b: [at3(CN, 0, .75, 1.5), [2.25], 4], c: [at3(CN, 0, .5, 1), [1.5], 2], d: [at3(CN, 0, 1, 2), [3, 3.5], 4], e: [at3(CN, 0, .25, .5), [.75], 2] }); // ロケット：3つ数えて、同じ間で発射
+def('R', { a: [at3(CN, 0, 1, 2), [3], 4], b: [at3(CN, 0, .75, 1.5), [2.25], 4], c: [at3(CN, 0, .5, 1), [1.5], 2], d: [at3(['cdA', 'cdB', 'cdC'], 0, 1, 2), [3, 3.5], 4], e: [at3(CN, 0, .25, .5), [.75], 2] }); // ロケット：3つ数えて、同じ間で発射
 def('V', { a: [at3(['cho', 'kiC'], 0, J), [2, 2 + J], 4], b: [at3('kiC', 0, 1 / 3, J), [1], 2], c: [[[0, 'choL']], [1 + 1 / 3], 2], d: [at3(['cho', 'kiC', 'cho', 'kiC'], 0, J, 1, 1 + J), [2, 2 + J, 3, 3 + J], 4] }); // 床屋：1拍を3つに割る
-def('F', { r: [[[0, 'shuR']], [1], 2], l: [[[0, 'shuL']], [1.5], 2], d: [[[0, 'shuR'], [.25, 'shuR']], [1, 1.25], 2], s: [[[0, 'kemu']], [2.75], 4], x: [[[0, 'shuR'], [1, 'shuL']], [1.75, 2.5], 4] }); // 忍者
+def('F', { r: [[[0, 'shuR']], [1], 2], l: [[[0, 'shuL']], [1.5], 2], d: [[[0, 'shuR'], [.25, 'shuR']], [1, 1.25], 2], s: [[[0, 'kemu']], [2.75], 4], x: [[[0, 'shuX'], [1, 'shuL']], [1.75, 2.5], 4] }); // 忍者
 def('D', { a: [[[-1, 'hiA'], [0, 'nawa'], [2, 'nawa']], [0, 2], 4], b: [[[-1, 'hiB'], [-.5, 'hiB'], [0, 'nawa'], [1, 'nawa'], [2, 'nawa'], [3, 'nawa']], [0, 1, 2, 3], 4], c: [[[-1, 'hiC'], [-.75, 'hiC'], [-.5, 'hiC'], [0, 'nawa'], [1.5, 'nawa'], [3, 'nawa']], [0, 1.5, 3], 4], r: [[[-1, 'hiR']], [], 4] }); // 大縄：回る速さが変わる
 const ec = (n, bs, g = 4) => [at3(n, ...bs), bs.map(b => b + g), g * 2]; // お手本のあと、同じ形で返す
 def('A', { a: ec('juu', [0, 1.5, 3]), b: ec('juu', [0, .75], 2), c: ec('juu', [0, .75, 1.5, 2.25, 3]), d: ec('juu', [0, .5, 1.25], 2), e: ec('juu', [0, 1], 2) }); // たこ焼き：8分3つ・16分3つのかたまり
@@ -13,7 +13,7 @@ def('I', { n: [[[0, 'bun'], [1.5, 'bun']], [3], 4], t: [[[0, 'bunS'], [1, 'bunS'
 def('J', { a: [[[0, 'hasA'], [1, 'hasA'], [2.5, 'shin'], [3, 'shin'], [3.5, 'shin']], [], 6, [2, 4]], b: [[[0, 'hasB'], [1, 'hasB'], [2.5, 'shin'], [3, 'shin']], [], 4, [2, 3.5]], c: [[[0, 'hasA'], [.5, 'hasA'], [1, 'hasA']], [1.5], 2] }); // 棒高跳び：棒をついて押し、てっぺんで離す
 def('X', { a: ec('ponT', [0, 1, 1.5, 2]), b: ec('ponT', [0, .75, 1.5, 2.5, 3]), c: ec('ponT', [.5, 1.5, 2, 3]), d: ec('ponT', [0, .25, .75, 1.5, 2.25, 3]), e: ec('ponT', [.5, 1.25, 2, 2.75, 3.5]), f: ec('ponT', [0, .75], 2), g: ec('ponT', [.5, .75, 1.5], 2) }); // 腹つづみ
 def('P', { a: [[[0, 'puu']], [2], 4], b: [at3('pu', 0, .5, 1), [3.5], 4], c: [at3('pu', 0, .5), [1.5, 2], 4], d: [[[0, 'puu'], [1, 'pu']], [2.5, 3.5], 4] }); // 交通整理：小節の頭を食う
-def('Q', { a: [at3('konR', 0), [1], 2], b: [at3('konR', 0, .5), [2, 2.5], 4], c: [at3('konR', 0, .25, .5), [2, 2.25, 2.5], 4], d: [at3('konR', 0, .25, .5, .75), [2, 2.25, 2.5, 2.75], 4], e: [at3('konR', 0, .75), [2, 2.75], 4] }); // 貝わり：16分
+def('Q', { a: [at3('konS', 0), [1], 2], b: [at3('konR', 0, .5), [2, 2.5], 4], c: [at3('konR', 0, .25, .5), [2, 2.25, 2.5], 4], d: [at3('konR', 0, .25, .5, .75), [2, 2.25, 2.5, 2.75], 4], e: [at3('konR', 0, .75), [2, 2.75], 4] }); // 貝わり：16分
 def('W', { a: [at3('piiH', 0, 1), [2, 3], 4], b: [at3('puuL', 0, 1), [2.5, 3.5], 4], c: [at3('piiH', 0, .5, 1), [2, 2.5, 3], 4], d: [at3('puuL', 0, .5, 1), [2.5, 3, 3.5], 4] }); // へび：高い音は表、低い音は裏
 def('Z', { a: [at3('donS', 0, 1), [2, 3], 4], b: [at3('donS', 0, J, 2 * J), [2, 2 + J, 2 + 2 * J], 4], c: [at3('donS', 0, .5, 1, 1.5), [2, 2.5, 3, 3.5], 4] }); // 獅子舞：2拍を2・3・4つに割る
 def('S', { a: [at3('poko', 0), [], 4, [1, 2]], b: [at3('poko', 0, .5), [], 4, [1, 2.5]], c: [at3('poko', 0, .25, .5), [], 4, [1, 3.5]], d: [at3('pokoH', 0), [1], 2] }); // フグ：あわの数で、ふくらむ長さ
@@ -226,22 +226,25 @@ mk(13, 'リミックス13', 'ワールド13の4つが、続けて来る', 144, [
 { const O = STAGES.map(s => s.id).slice(0, 50).concat('flam swan yaki kame mix11 tsuri fune awao tanuki mix12 yado raku kitsu2 kang mix13'.split(' ')); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }
 
 /* ================ ワールド14：入れ替わる ================ */
-def('si', { a: [at3('siA', 0), [1], 2], b: [at3('siB', 0), [2], 4], c: [at3('siC', 0), [.5], 1] }); // シーソー：笛の長さだけ飛ぶ
-def('bs', { f: [at3(['yuzu', 'aiB'], 0, 1.5), [1], 2], b: [at3(['yuzu', 'aiA'], 0, 1), [1.5], 2], F: [at3(['yuzu', 'yuzu', 'aiB'], 0, .5, 1.5, 2.5, 3.5), [1, 2, 3], 4], B: [at3(['yuzu', 'yuzu', 'aiA'], 0, .5, 1, 2, 3), [1.5, 2.5, 3.5], 4], s: [at3('kuruB', 0), [1], 2] }); // ボッサ：手前は表、奥は裏
-def('ov', { a: [at3('ouA', 0, .75, 1.5), [2, 2.75, 3.5], 4], c: [at3('ouA', 0, 1), [2, 3], 4], d: [at3('ouA', 0, .5, 1, 1.5), [2, 2.5, 3, 3.5], 4], k: [at3('ouA', 2, 2.75, 3.5), [0, .75, 1.5], 4], x: [at3(['kouA', 'kouB'], 0, 1), [], 2], y: [at3(['kouA', 'kouB'], 0, 1), [], 2] }); // オウム：笛で先攻と後攻が替わる
-def('ht', { r: [at3('akaF', 0), [1], 1], q: [at3('akaF', 0), [], 1], w: [at3('shiF', 0), [], 1], v: [at3('shiF', 0), [1], 1], R: [at3('akaF', 0), [1], .5], Q: [at3('akaF', 0), [], .5], W: [at3('shiF', 0), [], .5], V: [at3('shiF', 0), [1], .5], n: [[], [], 1], s: [at3(['kouA', 'kouB'], 0, 1), [], 2], z: [at3(['kouA', 'kouB'], 0, 1), [], 2] }); // 旗：いまの色だけ、1拍あとに上げる
+def('si', { a: [at3('siA', 0), [1], 2], b: [at3('siB', 0), [2], 4], c: [at3('siC', 0), [.5], 1], C: [[[-1, 'mae'], [0, 'siC']], [.5], 1] }); // シーソー：笛の長さだけ飛ぶ。C は「コッ」の始まりで、1拍前に予告が鳴る
+{ // ボッサ：手前（ゆず）は 1拍目・2拍目の裏・4拍目、奥（ヤシの実）は 2拍目・3拍目の裏。球は1拍前に投げられる。相手の分は相手が受ける
+  const A_ = [0, 1.5, 3], B_ = [1, 2.5], C_ = (m, sw) => [...(sw ? [[-1, m ? 'kuruB' : 'kuruF']] : []), ...A_.map(o => [o - 1, 'yuzu']), ...B_.map(o => [o - 1, 'koko']), ...(m ? A_ : B_).map(o => [o, m ? 'aiA' : 'aiB'])];
+  def('bs', { f: [C_(0), A_, 4], b: [C_(1), B_, 4], F: [C_(0, 1), A_, 4], B: [C_(1, 1), B_, 4], n: [[], [], 4] }); }
+def('ov', { a: [at3('ouA', 0, .75, 1.5), [2, 2.75, 3.5], 4], c: [at3('ouA', 0, 1), [2, 3], 4], d: [at3('ouA', 0, .5, 1, 1.5), [2, 2.5, 3, 3.5], 4], k: [at3('ouA', 2, 2.75, 3.5), [0, .75, 1.5], 4], x: [at3(['kouA', 'kouH'], 0, 1), [], 2], y: [at3(['kouA', 'kouL'], 0, 1), [], 2] }); // オウム：笛で先攻と後攻が替わる
+def('ht', { r: [at3('akaF', 0), [1], 1], q: [at3('akaF', 0), [], 1], w: [at3('shiF', 0), [], 1], v: [at3('shiF', 0), [1], 1], R: [at3('akaF', 0), [1], .5], Q: [at3('akaF', 0), [], .5], W: [at3('shiF', 0), [], .5], V: [at3('shiF', 0), [1], .5], n: [[], [], 1], s: [at3(['kouA', 'kouL'], 0, 1), [], 2], z: [at3(['kouA', 'kouH'], 0, 1), [], 2] }); // 旗：いまの色だけ、1拍あとに上げる
 Object.assign(PF, { shiso: 'si', bossa: 'bs', oumu: 'ov', hata: 'ht' }); T.fin14 = { cue: at3('don', 0, 1, 2), hit: [3] };
-// 1=1往復 3=長いラリー s=入れ替わり。いまの場所に合わせて、譜面を選ぶ
-const bosa = (row, at = 0) => row.trim().split(/\s+/).map(k => k === 's' ? (at ^= 1, 's') : (k === '1' ? 'fb' : 'FB')[at]).join(' ');
+// 数字は、同じ場所にいる小節の数。1つ進むごとに、手前と奥がひとりでに入れ替わる。hz: ウミガメが横切る小節
+const bosa = (runs, at = 0) => runs.flatMap((n, i) => [...Array(n)].map((_, k) => (k || !i ? 'fb' : 'FB')[(at + i) % 2])).join(' ');
+const kakusu = (ev, ...rs) => { rs.forEach(([a, z]) => ev.forEach(e => { if (e.b >= a && e.b < z) e.hz = [a, z]; })); return ev; };
 // r/w=1拍ずつ R/W=半拍ずつ。s のたびに、上げる色が替わる
 const hataR = (row, at = 0) => row.replace(/\s+/g, '').split('').map(k => k === 's' ? (at ^= 1) ? 's' : 'z' : k === 'n' ? 'n' : at ? { r: 'q', w: 'v', R: 'Q', W: 'V' }[k] : k).join(' ');
 STAGES.push({ id: 'shiso', name: 'カバとひよこのシーソー', sub: '笛の長さだけ飛んで、着地で返す', bpm: 122, bpb: 4, end: 182, scene: 'shiso', loop: 16, color: '#5fb87a', ink: '#ffffff',
-  ev: S2('shiso', 16, 'a a a a b a a b b a a a a b ' + 'c c a c c a b a a b c c c c a ' + 'b c c a a c c b c c c c b a a ' + 'c c a c c a b c c c c a b b a a c c ' + 'c c c c b c c a c c a b c c c c a c c a b a a'),
-  prac: [{ ev: S2('shiso', 0, 'a a b a a b') }, { ev: S2('shiso', 0, 'c c c c a b c c a a') }],
+  ev: S2('shiso', 16, 'a a a a b a a b b a a a a b ' + 'C c a C c a b a a b C c c c a ' + 'b C c a a C c b C c c c b a a ' + 'C c a C c a b C c c c a b b a a C c ' + 'c c c c b C c a C c a b C c c c a C c a b a a'),
+  prac: [{ ev: S2('shiso', 0, 'a a b a a b') }, { ev: S2('shiso', 0, 'C c c c a b C c a a') }],
   say: { bad: '「公園の砂は、やわらかかった」', ok: '「カバも、ちょっと浮いた」', good: '「雲に、足あとがついた」', max: '「ひよこ、宇宙へ一泊」' } });
-STAGES.push({ id: 'bossa', name: 'カワウソのボッサ', sub: '手前は表、奥は裏。くるっと入れ替わる', bpm: 134, bpb: 4, end: 182, scene: 'bossa', loop: 16, color: '#ff9a5a', ink: '#2b1d2f',
-  ev: S2('bossa', 16, bosa('1 1 1 1 3 1 s 1 1 1 1 3 1 s 1 ' + '3 s 1 1 3 s 1 1 3 3 s 1 3 1 ' + 's 1 s 1 3 s 1 3 s 3 1 s 1 s 1 3 ' + 's 1 s 1 s 3 3 s 1 1 s 3 s 1 ' + 's s 3 s 1 1')),
-  prac: [{ ev: S2('bossa', 0, bosa('1 1 1 1 3 3')) }, { ev: S2('bossa', 0, bosa('1 1 s 1 1 s 1 1')) }, { ev: S2('bossa', 0, bosa('3 s 3 s 1 1')) }],
+STAGES.push({ id: 'bossa', name: 'カワウソのボッサ', sub: '手前は3つ、奥は2つ。場所は、ひとりでに入れ替わる', bpm: 134, bpb: 4, end: 182, scene: 'bossa', loop: 16, color: '#ff9a5a', ink: '#2b1d2f',
+  ev: kakusu(S2('bossa', 16, bosa([4, 4, 2, 2, 2, 1, 1, 2, 1, 1, 1, 1, 3, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1])), [80, 96], [116, 128], [152, 168]),
+  prac: [{ ev: S2('bossa', 0, 'n f f f') }, { ev: S2('bossa', 0, 'b b b b') }, { ev: S2('bossa', 0, 'n f B F') }],
   say: { bad: '「ゆずは、海へ帰っていった」', ok: '「どっちが手前か、忘れてた」', good: '「夕日も、くるっと回った」', max: '「波まで、裏で打ちよせた」' } });
 STAGES.push({ id: 'oumu', name: 'オウムの先攻後攻', sub: '笛が鳴ったら、まねる側とまねされる側が入れ替わる', bpm: 126, bpb: 4, end: 182, scene: 'oumu', loop: 16, color: '#3fae6a', ink: '#ffffff',
   ev: S2('oumu', 16, 'a a c d x k k y a ' + 'd a x k k k y c d ' + 'x k y a x k k y d a ' + 'x k y c x k y d x k k y a ' + 'x k y d x k y a'),
@@ -251,6 +254,6 @@ STAGES.push({ id: 'hata', name: 'アライグマの旗あげ', sub: 'いまの�
   ev: S2('hata', 16, hataR('rrrnrwrnrrwrwrn' + 'nswwwnwrwnrwwnwn' + 'nsrwRRnwrRRnwwrn' + 'RWrnnswrWWnrwWRn' + 'wwnnsrwRWnRRwrnn' + 'swrWRnWWrwnnsRRWWn' + 'rwRRnnsWWRRnwrWWn' + 'nsRWRRnwrnnsWWRWnwwRWn' + 'wwnnsRRRRnWRrnrwRRn' + 'nsWWWWnRWwnwsRWRRnrrn')),
   prac: [{ ev: S2('hata', 0, hataR('rrwrrwwrrwrrwwrn')) }, { ev: S2('hata', 0, hataR('rwrnswwrwnsrwn')) }, { ev: S2('hata', 0, hataR('RRnRWnWRnRRnrwRWnrwn')) }],
   say: { bad: '「両方あげて、おこられた」', ok: '「しっぽが、つられて上がった」', good: '「審判が、旗をまちがえた」', max: '「旗のほうが、先に知ってた」' } });
-mk(14, 'リミックス14', 'ワールド14の4つが、続けて来る', 130, [].concat(S2('shiso', 4, 'a a b c c a b c c c c a c c b a a'), S2('bossa', 36, bosa('1 1 3 s 1 3 s 3 1 s 1 3')), S2('oumu', 68, 'a d x k k y c x k y'), S2('hata', 100, hataR('rwrnRRnwnswwrnWWnrwWWnnsrwRWnrn')),
-  S2('bossa', 132, bosa('3 s 1 s 1 s 1', 0)), S2('shiso', 148, 'c c a b c c a c c a'), S2('oumu', 164, 'x k y d a'), S2('hata', 180, hataR('rRRnrsnwWWnrwn')), F_(14)), { color: '#3f7a5a', ink: '#ffffff', say: { bad: '「自分が誰だか、わからなくなった」', ok: '「家に帰ったら、となりの家だった」', good: '「入れ替わっても、息はそのまま」', max: '「右も左も、大かっさい」' } });
+mk(14, 'リミックス14', 'ワールド14の4つが、続けて来る', 130, [].concat(S2('shiso', 4, 'a a b C c a b C c c c a C c b a a'), kakusu(S2('bossa', 36, bosa([2, 2, 1, 1, 1, 1], 1)), [52, 64]), S2('oumu', 68, 'a d x k k y c x k y'), S2('hata', 100, hataR('rwrnRRnwnswwrnWWnrwWWnnsrwRWnrn')),
+  S2('bossa', 132, bosa([1, 1, 1, 1], 1)), S2('shiso', 148, 'C c a b C c a C c a'), S2('oumu', 164, 'x k y d a'), S2('hata', 180, hataR('rRRnrsnwWWnrwn')), F_(14)), { color: '#3f7a5a', ink: '#ffffff', say: { bad: '「自分が誰だか、わからなくなった」', ok: '「家に帰ったら、となりの家だった」', good: '「入れ替わっても、息はそのまま」', max: '「右も左も、大かっさい」' } });
 { const O = STAGES.map(s => s.id).slice(0, 65).concat('shiso bossa oumu hata mix14'.split(' ')); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }

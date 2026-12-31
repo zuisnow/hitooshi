@@ -34,7 +34,7 @@ Object.assign(T, {
   C: { cue: [[0, 'okeH'], [1, 'okeH']], hit: [2.5, 3.5, 4.5, 5.5, 6.5] }, W: { cue: [[0, 'pocha']], hit: [] },
   tt: { cue: [[0, 'ten'], [1 / 3, 'ten'], [2 / 3, 'ten']], hit: [1, 4 / 3, 5 / 3] },
   yg: { cue: [[0, 'rinY'], [1, 'rinY']], hit: [2] }, yd: { cue: [[0, 'kon'], [.5, 'kon']], hit: [2, 2.5] },
-  ys: { cue: [[0, 'mok'], [.5, 'mok'], [1, 'mok']], hit: [2, 3] }, yh: { cue: [[0, 'hyu']], hit: [1] }, yz: { cue: [[0, 'rinY'], [1, 'rinY'], [2, 'rinY'], [3, 'rinY']], hit: [4] },
+  ys: { cue: [[0, 'mok'], [.5, 'mok'], [1, 'mok']], hit: [2, 3] }, yh: { cue: [[0, 'hyu']], hit: [1] }, yz: { cue: [[0, 'rinZ'], [1, 'rinZ'], [2, 'rinZ'], [3, 'rinZ']], hit: [4] },
   ba: { cue: [[0, 'kin']], hit: [2] }, bb: { cue: [[0, 'kin'], [.5, 'kin']], hit: [6] }, bc: { cue: [[0, 'kin'], [.25, 'kin'], [.5, 'kin']], hit: [2, 3] }, be: { cue: [[0, 'kin'], [.5, 'kin'], [1, 'kin'], [1.5, 'kin']], hit: [14] },
   yukifin: { cue: [[0, 'rinY'], [1, 'rinY'], [2, 'rinY']], hit: [3] },
 });

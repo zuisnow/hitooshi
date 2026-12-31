@@ -61,3 +61,14 @@ S['chin']=norm(add((_c2('cel',93,.98,.42,.25),.8),(_d2('tri',.95,2,.4,.25),.6),(
 S['bunW']=norm(add((bp(_bz(118,96,.3),120,2200),.95),(_d2('conl',.9,-4,.14,.07),.55)),.58); S['bunD']=norm(add((np.concatenate([bp(_bz(620,760,.075),400,6000),bp(_bz(800,900,.075),400,6000)]),.9),(_c2('mar',84,.85,.12,.06),.4)),.5)
 for _k in(1,2,3,4): S['sq%d'%_k]=norm(add((S['st%d'%_k],.75),(_d2('ss2',.98,6,.06,.03),.75),(_d2('clv',.98,8,.05,.02),.6)),.62)
 S['siA']=norm(add((_d2('taiko',.9,0,.22,.1),.7),(whistle(.22,lambda u:1900+500*u),.6)),.6); S['siB']=norm(add((_d2('taiko',1,-7,.5,.25),1.),(_d2('t2',.95,-5,.3,.15),.6),(whistle(.85,lambda u:620+2500*u**1.4),.5)),.72); S['siC']=norm(add((_d2('ss2',.98,2,.08,.04),.8),(_d2('clv',.98,3,.07,.03),.8)),.6)
+S['koko']=norm(add((_d2('conl',.95,-3,.16,.08),.9),(_d2('clv',.9,-9,.08,.04),.5),(glide(300,190,.09,16)*dec(.09,22),.4)),.54) # ヤシの実を投げる音
+# 目を閉じていても、音だけで型と状態が分かるようにする
+for _k,_m in(('cdA',72),('cdB',76),('cdC',79)): S[_k]=norm(add((S[_k.replace('d','n')],.8),(np.concatenate([np.zeros_like(S['cnA'][:int(.075*SR)]),_c2('tpst',_m+7,.9,.1,.05)]),.6)),.6)
+S['shuX']=norm(add((sweep_nz(.42,1200,5200)*np.linspace(.25,1,int(.42*SR)+4)[:len(sweep_nz(.42,1200,5200))],.7),(_c2('kal',72,.95,.2,.1),.7),(_d2('conm',.9,0,.1,.05),.4)),.56)
+S['rinZ']=norm(add((_d2('slb',.95,-4,.3,.15),.7),(_c2('vib',67,.95,.4,.2),.8),(_d2('agl',.85,0,.2,.1),.35)),.58)
+def _sw(a,b,ms): # シャッ：高さの向きで、行き先を示す
+    z=sweep_nz(.32,a,b); return norm(add((z*np.linspace(.35,1,len(z)),.5),*[(np.concatenate([np.zeros((int(i*.07*SR),)+S['cnA'].shape[1:]),_c2('harp',m,.95,.2,.1)]),.7) for i,m in enumerate(ms)]),.62)
+S['kuruB']=_sw(5200,900,(91,84,77)); S['kuruF']=_sw(900,5200,(77,84,91))
+S['kouH']=norm(whistle(.46,lambda u:2350+900*np.minimum(1,u*3)),.56); S['kouL']=norm(whistle(.46,lambda u:2350-1000*np.minimum(1,u*3)),.56)
+S['mae']=norm(np.concatenate([_d2('clv',.85,10,.06,.03),_d2('clv',.9,10,.06,.03)]),.4)
+S['konS']=norm(add((_d2('clv',.98,1,.1,.05),.8),(_c2('mar',72,.95,.16,.08),.6)),.58) # 貝を1回だけ割る合図
