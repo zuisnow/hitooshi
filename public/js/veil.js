@@ -10,7 +10,6 @@ const VEIL = {
   kitsu: ['mau', ['#d8a868', 'ha', ['#f0cf98', '#b9803f', '#e2b878']], 2, 8],
   shishi: ['maku', '#2f7a4a', 2, 6],
   mogu: ['yami', '', 2, 8],
-  tanuki: ['yami', '', 3, 7],
   zou: ['maku', '#7a3a9a', 3, 8],
 };
 for (const s of STAGES) { const V = VEIL[s.id]; if (!V) continue; const tp = tempo(s), at = [...new Set(s.ev.filter(e => e.s !== 'zura').map(e => e.b))], end = tp.t(s.end), n = V[2];

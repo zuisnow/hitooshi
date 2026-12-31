@@ -153,7 +153,7 @@ const F = {
 "icon/192.png": "9cb281d1db29bbb4",
 "icon/512.png": "f249c68f0ef612c2",
 "icon/mask.png": "c09e0a533a2640a5",
-"index.html": "35e680aa9deea277",
+"index.html": "43fb295688fb8c11",
 "js/app.js": "8927ae9cd7f700c7",
 "js/audio.js": "b961d3fbd21e16ba",
 "js/charts.js": "5d05832ad5643ca4",
@@ -177,7 +177,7 @@ const F = {
 "js/scenes8.js": "2ee06f29344a000a",
 "js/scenes9.js": "b666c8a4a0d85597",
 "js/tones.js": "e9c4e0a6934f1b61",
-"js/veil.js": "3c297ff1f7b07e1b",
+"js/veil.js": "030f006e10a5720f",
 "manifest.json": "7374376bf590fb22"
 };
 const C = 'hitooshi-files', root = new URL('./', location).href, key = p => root + p + '?h=' + F[p];
