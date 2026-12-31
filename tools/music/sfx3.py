@@ -34,3 +34,5 @@ def _fue(d,up=0.):
     for f,a in((2480,1.),(2790,.8),(3120,.45)): x=x+a*np.sin(2*np.pi*np.cumsum(f*r*(1+up*t/d-.05*np.exp(-t*70)))/SR)
     x=x*(.68+.32*np.sin(2*np.pi*34*t+1)); return (np.tanh(x*.9)+.22*bp(nz(d),2200,8000))*g
 S['see']=norm(_fue(.38),.5); S['noo']=norm(add((_fue(.13,.05),.9),(_d('clv',.85,6,.05,.03),.25)),.62)
+# 金魚ばやしの合図（もとは「ソイヤ」）。祭りの高い笛で「ピィッ、ピィッ」
+S['soya']=norm(add((whistle(.23,lambda u:2250+650*np.minimum(1,u*5)),.9),(_d('clv',.85,7,.05,.03),.2)),.6)

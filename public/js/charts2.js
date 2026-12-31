@@ -224,3 +224,33 @@ mk(12, 'リミックス12', 'ワールド12の4つが、続けて来る', 124, [
 mk(13, 'リミックス13', 'ワールド13の4つが、続けて来る', 144, [].concat(S2('yado', 4, 'a b c f f d a e f'), S2('raku', 36, 'a b a c b d a b'), t2(TI('kitsu2'), S2('kitsu', 76, 'a b c b c a b c')), S2('kang', 108, '3 2 1 4 t 3 u 1 2'),
   S2('raku', 136, 'b c d a'), S2('yado', 156, 'c f f d a'), S2('kang', 172, 't 3 u 2 3'), t2(TI('kitsu2'), zz(S2('kitsu', 188, 'b c b'), [[192, 200, .5]])), F_(13, 205)), { end: 216, color: '#7a5ab0', ink: '#ffffff', say: { bad: '「何拍子だったのか、だれも知らない」', ok: '「数えるのは、あきらめた」', good: '「足が、かってに知ってた」', max: '「拍子のほうが、合わせてきた」' } });
 { const O = STAGES.map(s => s.id).slice(0, 50).concat('flam swan yaki kame mix11 tsuri fune awao tanuki mix12 yado raku kitsu2 kang mix13'.split(' ')); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }
+
+/* ================ ワールド14：入れ替わる ================ */
+def('si', { a: [at3('siA', 0), [1], 2], b: [at3('siB', 0), [2], 4], c: [at3('siC', 0), [.5], 1] }); // シーソー：笛の長さだけ飛ぶ
+def('bs', { f: [at3(['yuzu', 'aiB'], 0, 1.5), [1], 2], b: [at3(['yuzu', 'aiA'], 0, 1), [1.5], 2], F: [at3(['yuzu', 'yuzu', 'aiB'], 0, .5, 1.5, 2.5, 3.5), [1, 2, 3], 4], B: [at3(['yuzu', 'yuzu', 'aiA'], 0, .5, 1, 2, 3), [1.5, 2.5, 3.5], 4], s: [at3('kuruB', 0), [1], 2] }); // ボッサ：手前は表、奥は裏
+def('ov', { a: [at3('ouA', 0, .75, 1.5), [2, 2.75, 3.5], 4], c: [at3('ouA', 0, 1), [2, 3], 4], d: [at3('ouA', 0, .5, 1, 1.5), [2, 2.5, 3, 3.5], 4], k: [at3('ouA', 2, 2.75, 3.5), [0, .75, 1.5], 4], x: [at3(['kouA', 'kouB'], 0, 1), [], 2], y: [at3(['kouA', 'kouB'], 0, 1), [], 2] }); // オウム：笛で先攻と後攻が替わる
+def('ht', { r: [at3('akaF', 0), [1], 1], q: [at3('akaF', 0), [], 1], w: [at3('shiF', 0), [], 1], v: [at3('shiF', 0), [1], 1], R: [at3('akaF', 0), [1], .5], Q: [at3('akaF', 0), [], .5], W: [at3('shiF', 0), [], .5], V: [at3('shiF', 0), [1], .5], n: [[], [], 1], s: [at3(['kouA', 'kouB'], 0, 1), [], 2], z: [at3(['kouA', 'kouB'], 0, 1), [], 2] }); // 旗：いまの色だけ、1拍あとに上げる
+Object.assign(PF, { shiso: 'si', bossa: 'bs', oumu: 'ov', hata: 'ht' }); T.fin14 = { cue: at3('don', 0, 1, 2), hit: [3] };
+// 1=1往復 3=長いラリー s=入れ替わり。いまの場所に合わせて、譜面を選ぶ
+const bosa = (row, at = 0) => row.trim().split(/\s+/).map(k => k === 's' ? (at ^= 1, 's') : (k === '1' ? 'fb' : 'FB')[at]).join(' ');
+// r/w=1拍ずつ R/W=半拍ずつ。s のたびに、上げる色が替わる
+const hataR = (row, at = 0) => row.replace(/\s+/g, '').split('').map(k => k === 's' ? (at ^= 1) ? 's' : 'z' : k === 'n' ? 'n' : at ? { r: 'q', w: 'v', R: 'Q', W: 'V' }[k] : k).join(' ');
+STAGES.push({ id: 'shiso', name: 'カバとひよこのシーソー', sub: '笛の長さだけ飛んで、着地で返す', bpm: 122, bpb: 4, end: 182, scene: 'shiso', loop: 16, color: '#5fb87a', ink: '#ffffff',
+  ev: S2('shiso', 16, 'a a a a b a a b b a a a a b ' + 'c c a c c a b a a b c c c c a ' + 'b c c a a c c b c c c c b a a ' + 'c c a c c a b c c c c a b b a a c c ' + 'c c c c b c c a c c a b c c c c a c c a b a a'),
+  prac: [{ ev: S2('shiso', 0, 'a a b a a b') }, { ev: S2('shiso', 0, 'c c c c a b c c a a') }],
+  say: { bad: '「公園の砂は、やわらかかった」', ok: '「カバも、ちょっと浮いた」', good: '「雲に、足あとがついた」', max: '「ひよこ、宇宙へ一泊」' } });
+STAGES.push({ id: 'bossa', name: 'カワウソのボッサ', sub: '手前は表、奥は裏。くるっと入れ替わる', bpm: 134, bpb: 4, end: 182, scene: 'bossa', loop: 16, color: '#ff9a5a', ink: '#2b1d2f',
+  ev: S2('bossa', 16, bosa('1 1 1 1 3 1 s 1 1 1 1 3 1 s 1 ' + '3 s 1 1 3 s 1 1 3 3 s 1 3 1 ' + 's 1 s 1 3 s 1 3 s 3 1 s 1 s 1 3 ' + 's 1 s 1 s 3 3 s 1 1 s 3 s 1 ' + 's s 3 s 1 1')),
+  prac: [{ ev: S2('bossa', 0, bosa('1 1 1 1 3 3')) }, { ev: S2('bossa', 0, bosa('1 1 s 1 1 s 1 1')) }, { ev: S2('bossa', 0, bosa('3 s 3 s 1 1')) }],
+  say: { bad: '「ゆずは、海へ帰っていった」', ok: '「どっちが手前か、忘れてた」', good: '「夕日も、くるっと回った」', max: '「波まで、裏で打ちよせた」' } });
+STAGES.push({ id: 'oumu', name: 'オウムの先攻後攻', sub: '笛が鳴ったら、まねる側とまねされる側が入れ替わる', bpm: 126, bpb: 4, end: 182, scene: 'oumu', loop: 16, color: '#3fae6a', ink: '#ffffff',
+  ev: S2('oumu', 16, 'a a c d x k k y a ' + 'd a x k k k y c d ' + 'x k y a x k k y d a ' + 'x k y c x k y d x k k y a ' + 'x k y d x k y a'),
+  prac: [{ ev: S2('oumu', 0, 'a c d a') }, { ev: S2('oumu', 0, 'x k k y a') }],
+  say: { bad: '「どっちも、まねしていた」', ok: '「先に言ったもの勝ち」', good: '「どっちが本物か、わからない」', max: '「森じゅうが、まねしはじめた」' } });
+STAGES.push({ id: 'hata', name: 'アライグマの旗あげ', sub: 'いまの色だけ、1拍あとに上げる。笛で色が入れ替わる', bpm: 118, bpb: 4, end: 182, scene: 'hata', loop: 16, color: '#d8463c', ink: '#ffffff',
+  ev: S2('hata', 16, hataR('rrrnrwrnrrwrwrn' + 'nswwwnwrwnrwwnwn' + 'nsrwRRnwrRRnwwrn' + 'RWrnnswrWWnrwWRn' + 'wwnnsrwRWnRRwrnn' + 'swrWRnWWrwnnsRRWWn' + 'rwRRnnsWWRRnwrWWn' + 'nsRWRRnwrnnsWWRWnwwRWn' + 'wwnnsRRRRnWRrnrwRRn' + 'nsWWWWnRWwnwsRWRRnrrn')),
+  prac: [{ ev: S2('hata', 0, hataR('rrwrrwwrrwrrwwrn')) }, { ev: S2('hata', 0, hataR('rwrnswwrwnsrwn')) }, { ev: S2('hata', 0, hataR('RRnRWnWRnRRnrwRWnrwn')) }],
+  say: { bad: '「両方あげて、おこられた」', ok: '「しっぽが、つられて上がった」', good: '「審判が、旗をまちがえた」', max: '「旗のほうが、先に知ってた」' } });
+mk(14, 'リミックス14', 'ワールド14の4つが、続けて来る', 130, [].concat(S2('shiso', 4, 'a a b c c a b c c c c a c c b a a'), S2('bossa', 36, bosa('1 1 3 s 1 3 s 3 1 s 1 3')), S2('oumu', 68, 'a d x k k y c x k y'), S2('hata', 100, hataR('rwrnRRnwnswwrnWWnrwWWnnsrwRWnrn')),
+  S2('bossa', 132, bosa('3 s 1 s 1 s 1', 0)), S2('shiso', 148, 'c c a b c c a c c a'), S2('oumu', 164, 'x k y d a'), S2('hata', 180, hataR('rRRnrsnwWWnrwn')), F_(14)), { color: '#3f7a5a', ink: '#ffffff', say: { bad: '「自分が誰だか、わからなくなった」', ok: '「家に帰ったら、となりの家だった」', good: '「入れ替わっても、息はそのまま」', max: '「右も左も、大かっさい」' } });
+{ const O = STAGES.map(s => s.id).slice(0, 65).concat('shiso bossa oumu hata mix14'.split(' ')); STAGES.sort((a, b) => O.indexOf(a.id) - O.indexOf(b.id)); }
