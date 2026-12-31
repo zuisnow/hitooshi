@@ -163,6 +163,7 @@ for k,v in J.items(): S[k]=norm(v*.8,min(.8,np.abs(v).max()*.8),.3)
 exec(open('/home/claude/mus/sfx3.py').read())
 exec(open('/home/claude/mus/sfx4.py').read())
 exec(open('/home/claude/mus/sfx5.py').read())
+exec(open('/home/claude/mus/sfx6.py').read())
 # スプライト
 pos={}; cur=int(.5*SR); buf=[np.zeros((cur,2),np.float32)]; buf[0][int(.1*SR)]=.95
 for k,x in S.items():

@@ -15,6 +15,6 @@ _YB=__import__('render3').YB_
 BP2={**{k+'2':(v[1],4) for k,v in sequels.SEQ.items() if k in sequels.USE},**{k:(songs9.SONG[k]['bpm'],4) for k in NEWS+['mix6','mix7','mix8','mix9','mix10','mix12','mix14']}};
 BP2.update({n:(songm.SONG[n]['bpm'],4) for n in('swan','raku','kang','mix11','mix13','hachi','mix15')})
 import songj
-W17=('samba','bar','dj','tala')
+W17=('samba','bar','dj','tala','disco','tako2','flame','kagami')
 for _n in('yubi','tango','kiss','fan')+W17: L['p_'+_n]=loop(songj.p_loop(_n),songj.SONG[_n]['bpm'],songj.SONG[_n].get('bl',4),4,'p_'+_n,lambda s:None,dict(kick=1.05,snare=.75,bass=1.3,bass2=.75,sub=.4,hat=.3,ride=.4,brush=.3,comp=.5,sp=.35,key=.6,gtr=.4,str=.35,perc=.3,fx=.2),dict(kick=.02,bass=0,bass2=0,sub=0,snare=.15,key=.2,str=.3))
-BP2.update({n:(songj.SONG[n]['bpm'],4) for n in('yubi','tango','kiss','fan','mix16')+W17+('mix17',)})
+BP2.update({n:(songj.SONG[n]['bpm'],4) for n in('yubi','tango','kiss','fan','mix16')+W17+('mix17','mix18')})

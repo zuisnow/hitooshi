@@ -341,3 +341,28 @@ STAGES.push({ id: 'tala', name: 'インドの太鼓', sub: '7つの分けかた�
   say: { bad: '「先生が、お茶を飲みに行った」', ok: '「しっぽだけは、合っていた」', good: '「太鼓が、もう1つ出てきた」', max: '「先生が、弟子になった」' } });
 { const ta = (from, row) => S2('tala', 0, row).map(e => ({ ...e, b: from + e.b / 2, u: .5 }));
 mk(17, 'リミックス17', 'ワールド17の4つが、続けて来る', 126, [].concat(S2('samba', 4, 'b d c g h i k d'), S2('bar', 36, '2 3 w 4 v 3 4 0'), S2('dj', 68, 'a b d b a d b a'), ta(100, 'a t B C a'), S2('samba', 128, 'i h k a'), S2('bar', 144, 'v w 4 0'), S2('dj', 160, 'b d b a'), ta(176, 'B A c'), F_(17, 191)), { end: 202, color: '#8a3a1a', ink: '#ffffff', say: { bad: '「荷物だけ、別の国に着いた」', ok: '「地図の端は、踏んだ」', good: '「世界が、少し近くなった」', max: '「地球が、裏拍で回った」' } }); }
+
+/* ================ ワールド18 ================ */
+{ const u = [.5, 1.5, 2.5, 3.5], o = [0, 1, 2, 3]; def('qo', { u: [[], u, 4], U: [[[-1, 'sagaru']], u, 4], o: [[], o, 4], O: [[[-1, 'agaru']], o, 4], P: [[[-1, 'janO']], [0], 4], T: [[[-1, 'dokoT']], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 4] }); } // ディスコ：小節の1拍前の合図で、次の小節の踊りかたが決まる
+{ const fu = (...h) => [[0, 1, 2, 3, 4, 5].map(i => [i, h.includes(i) ? 'funA' : 'funT']), [0, 1, 2, 3, 4, 5].filter(i => !h.includes(i)).map(i => i + 6), 12]; def('qf', { a: fu(0, 2, 4), b: fu(0, 1, 2), c: fu(0, 3), d: fu(0, 2, 3, 5), e: fu(0, 1, 3, 4), f: fu(0, 3, 5), g: fu(0, 1, 4), h: fu(0, 4), i: fu(0, 2, 3) }); } // フラメンコ：踏まなかった拍だけを、次の6拍でたたく
+{ const o = {}, K = { a: [0, 1, 1.5], b: [0, .5, 1.5], c: [0, 1.5, 2], d: [0, .5, 2], e: [0, 1, 1.5, 3], f: [0, .5, 1, 2.5], g: [0, 1.5, 2, 2.5], h: [0, .75, 1.5, 2.5], i: [0, 1, 2, 2.5], j: [0, .5, 1.5, 3] };
+  for (const [k, q] of Object.entries(K)) { const end = q[q.length - 1], cue = q.map((t, i) => [t, 'kag' + (i + 1)]); o[k] = [cue, q.map(t => 4 + end - t).reverse(), 8]; o[k.toUpperCase()] = [[[-1, 'kumoS'], ...cue], q.map(t => 4 + t), 8]; } def('qm', o); } // 鏡の間：逆の順番で返す。大文字は、鏡がくもっているので、そのまま返す
+Object.assign(PF, { disco: 'qo', flame: 'qf', kagami: 'qm' }); T.fin18 = { cue: at3('don', 0, 1, 2), hit: [3] };
+STAGES.push({ id: 'disco', name: 'ひつじのディスコ', sub: 'ふだんは裏拍。小節の前の合図で、次の踊りが決まる', bpm: 124, bpb: 4, end: 182, scene: 'disco', loop: 16, color: '#a02a9a', ink: '#ffffff',
+  ev: S2('disco', 16, 'u u u O o U u P ' + 'U u O T U u O P ' + 'O U T U O P T O ' + 'U O U P T U O U ' + 'T P O U T O U T'),
+  prac: [{ ev: S2('disco', 0, 'u u u u') }, { ev: S2('disco', 0, 'U O o U') }, { ev: S2('disco', 0, 'U P U P') }, { ev: S2('disco', 0, 'U T O T') }],
+  say: { bad: '「ミラーボールが、目をそらした」', ok: '「毛糸が、少しほつれた」', good: '「床が、いっしょに光った」', max: '「土曜の夜が、終わらなくなった」' } });
+two_('tako', { sub: '閉店まぎわの大混雑。グラスもコルクも、ずれて飛ぶ', bpm: 176, end: 182, loop: 16, tint: '#c86fe0', color: '#7a1f5a', ink: '#ffffff',
+  ev: zz(tako(16, 'w1|o1 o2|o o2|s1 q3|w2|o s1|q1 o2|o1 q3|q1 s3|s1 s3|s s1 s2|q o3|o1 s3|o o2 s3|s2 w3|s1 w3|s1 o3|o1 o2|o1 o3|s s2|s s1 s3|s s1 o3|o1 w3|q2 w3|q2 q3|s o1 o2 o3|o1 s2 o3|s s1 o2|q1 o2 o3|o w2|q1 q2 o3|q2 w3|s1 s2 s3|s o1 s3|s s1 o2 o3|w q3|w q3|o s1 o2|q w2|s o1 o2'), [[64, 80, 2 / 3], [104, 120, 2 / 3], [148, 164, 2 / 3]]),
+  prac: [{ ev: tako(0, 's q3|o o2|s|q q2') }, { ev: tako(0, 's o1|w|o o1 o2|s') }, { ev: zz(tako(0, 's s1|s s1|s s1|s'), [[8, 16, 2 / 3]]) }],
+  say: { bad: '「弁償ね。店ごとで」', ok: '「まあ、天井には残ってないね」', good: '「9本目の手、隠してるね？」', max: '「今日から、きみが店長だ」' } });
+STAGES.push({ id: 'flame', name: 'フラメンコの穴うめ', sub: '踏まなかった拍だけを、次の6拍でたたく', bpm: 205, bpb: 6, end: 324, scene: 'flame', loop: 24, color: '#b3202a', ink: '#ffffff',
+  ev: S2('flame', 12, 'a a b a c b ' + 'd a e b f c ' + 'g d h e a i ' + 'f g b h d i ' + 'g'),
+  prac: [{ ev: S2('flame', 0, 'a b') }, { ev: S2('flame', 0, 'c d') }, { ev: S2('flame', 0, 'e f') }],
+  say: { bad: '「バラが、くしゃみをした」', ok: '「かかとだけは、情熱的だった」', good: '「ギターの弦が、赤くなった」', max: '「夕日が、オーレと言って沈んだ」' } });
+STAGES.push({ id: 'kagami', name: '鏡の間', sub: '聞こえたリズムを、逆の順番で返す。くもった鏡なら、そのまま', bpm: 104, bpb: 4, end: 182, scene: 'kagami', loop: 16, color: '#3a4a7a', ink: '#ffffff',
+  ev: S2('kagami', 16, 'a b a c ' + 'd e A b ' + 'g f D c ' + 'j E i h ' + 'G e J f'),
+  prac: [{ ev: S2('kagami', 0, 'a b') }, { ev: S2('kagami', 0, 'c d') }, { ev: S2('kagami', 0, 'e f') }, { ev: S2('kagami', 0, 'a B') }],
+  say: { bad: '「鏡のほうが、先に帰った」', ok: '「右手が、どちらか分からない」', good: '「向こうの自分が、うなずいた」', max: '「どちらが鏡か、鏡も知らない」' } });
+{ const fl = (from, row) => S2('flame', 0, row).map(e => ({ ...e, b: from + e.b * 2 / 3, u: 2 / 3 }));
+mk(18, 'リミックス18', 'ワールド18の4つが、続けて来る', 128, [].concat(S2('disco', 4, 'u O U P U T O U'), t2(TI('tako2'), tako(36, 's o1|w|o o1 o2|s s1 q3|q1 o2|s1 w3|q3')), fl(68, 'a c d b'), S2('kagami', 100, 'b e A f'), S2('disco', 132, 'O T U P'), t2(TI('tako2'), tako(148, 'o s1 o2|w q3|s s1 o2')), fl(164, 'e g'), S2('kagami', 180, 'j D'), F_(18)), { color: '#4a1f6a', ink: '#ffffff', say: { bad: '「出口も、鏡だった」', ok: '「半分は、向こう側に残った」', good: '「夜と、握手した」', max: '「どの扉も、拍手で開いた」' } }); }
