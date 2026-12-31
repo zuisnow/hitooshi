@@ -123,9 +123,10 @@ const HOW = {
   zou: [['拍子木が4つ鳴ったら、ずっと2・4拍目', '合図がなくても、続けてたたきます。'],
     ['ラッパ → 次の1回は休む', 'そのあとは、また2・4拍目。'],
     ['太鼓「ドドン」→ 次の1回は、2回つづけて', '拍の頭と裏で「タタッ」。']],
-  yomaw: [['鐘2つ → 次の小節から、2拍ごと', '鳴った数だけ、間を空けて打ち続けます。低い鐘で終わり。'],
-    ['鐘3つ → 3拍ごと', '小節からはみ出しても、「1・2・3」と数え続けます。'],
-    ['次の鐘が鳴っても、その小節は前のまま', '新しい間かくは、次の小節の頭から。']],
+  yomaw: [['鐘2つ → 次の小節から「打・休」', '休みの拍は「コッ」と鳴ります。低い鐘が鳴ったら、**その小節の最後まで打って**、おしまい。'],
+    ['鐘3つ → 「打・休・休」', '**打**・コッ・コッ、**打**・コッ・コッ。4拍子は気にせず、3つずつ数えます。'],
+    ['次の鐘が鳴っても、その小節は前のまま', '毎拍打っている間に、鐘が2つ。切り替えは、次の小節の頭からです。'],
+    ['本番と同じ。「コッ」なし', '毎拍のあと、4拍ごと。心の中で「**打**・2・3・4」。']],
   hachi: [['9拍子。「短・短・短・長」を、次の小節でまねる', '長い羽音が、長い1歩です。'],
     ['長い1歩が、最初に来ることもある', '「長・短・短・短」。'],
     ['まんなかに来ることもある', '2歩目が長いか、3歩目が長いか。']],
@@ -173,10 +174,10 @@ const HOW = {
 STAGES.forEach(s => { if (s.prac && HOW[s.id]) s.prac.forEach((p, i) => { [p.k, p.t] = HOW[s.id][i]; }); });
 // 拍の図。上が合図、下が押す場所
 function diagram(st, p) {
-  const x = expand(p.ev.map(e => ({ ...e }))), trip = [...x.cues, ...x.notes].some(q => Math.abs(q.b * 3 - Math.round(q.b * 3)) < .01 && Math.abs(q.b * 4 - Math.round(q.b * 4)) > .01), row = st.id === 'whale' ? 6 : st.bpb, rows = 2, H = 104, z0 = p.ev.find(e => e.s === 'zura'), from = z0 ? z0.b - z0.d - row : 0, X = b => 34 + b / row * 596, z = p.ev.filter(e => e.s === 'zura');
+  const x = expand(p.ev.map(e => ({ ...e }))), trip = [...x.cues, ...x.notes].some(q => Math.abs(q.b * 3 - Math.round(q.b * 3)) < .01 && Math.abs(q.b * 4 - Math.round(q.b * 4)) > .01), row = st.id === 'whale' ? 6 : st.bpb, rows = 2, H = 104, z0 = p.ev.find(e => e.s === 'zura'), from = z0 ? z0.b - z0.d - row : st.id === 'yomaw' && p.ev[0].k.endsWith(':4') ? 4 : 0, X = b => 34 + b / row * 596, z = p.ev.filter(e => e.s === 'zura');
   let g = ''; for (let r = 0; r < rows; r++) { const y = r * H, a = from + r * row, pos = b => X(b - a); g += `<rect x="28" y="${y + 28}" width="606" height="72" rx="8" fill="${z0 && r ? '#ffe6da' : '#fffaf0'}" stroke="#2b1d2f" stroke-width="2.5"/>`;
     for (let i = 0; i < row; i++) { const n = trip ? 3 : 4; for (let k = 0; k < n; k++) { const xx = X(i + k / n), h = !trip && k === 2; if (k || i) g += `<line x1="${xx}" x2="${xx}" y1="${y + 28}" y2="${y + 100}" stroke="${k ? h ? '#c9a67a' : '#e6d5b8' : '#2b1d2f'}" stroke-width="${k ? h ? 2 : 1.4 : 2.5}"${k && !h ? ' stroke-dasharray="3 5"' : ''}/>`; if (!k) g += `<text x="${xx + 1}" y="${y + 23}" class="n">${(st.id === 'whale' ? (a + i) % 3 : st.bpb !== 4 ? i : (a + i) % 4) + 1}</text>`; else if (h && row < 6) g += `<text x="${xx}" y="${y + 22}" class="u">裏</text>`; } }
-    for (const q of x.cues) if (q.b >= a - .01 && q.b < a + row - .01 && !/^(zura|modo|yo)$/.test(q.s)) { if (q.len) g += `<rect x="${pos(q.b)}" y="${y + 42}" width="${Math.min(q.len, a + row - q.b) / row * 596}" height="9" rx="4.5" fill="#e8a13a"/>`; g += `<circle cx="${pos(q.b)}" cy="${y + 46}" r="8.5" fill="#e8a13a" stroke="#2b1d2f" stroke-width="2"/>`; }
+    for (const q of x.cues) if (q.b >= a - .01 && q.b < a + row - .01 && !/^(zura|modo|yo)$/.test(q.s)) { if (q.s === 'tock') { g += `<circle cx="${pos(q.b)}" cy="${y + 78}" r="11" fill="#fff" stroke="#8a7a66" stroke-width="2" stroke-dasharray="3 3"/><text x="${pos(q.b)}" y="${y + 83}" text-anchor="middle" font-size="13" fill="#6a5a48">休</text>`; continue; } if (q.len) g += `<rect x="${pos(q.b)}" y="${y + 42}" width="${Math.min(q.len, a + row - q.b) / row * 596}" height="9" rx="4.5" fill="#e8a13a"/>`; g += `<circle cx="${pos(q.b)}" cy="${y + 46}" r="8.5" fill="#e8a13a" stroke="#2b1d2f" stroke-width="2"/>`; }
     for (const n of x.notes) { const e = n.b2 ?? n.b; if (n.b2 != null && e > a && n.b < a + row) { const f = Math.max(n.b, a), t = Math.min(e, a + row); g += `<rect x="${pos(f)}" y="${y + 70}" width="${(t - f) / row * 596}" height="15" fill="#7cc3ea" stroke="#2b1d2f" stroke-width="2"/>`; if (e < a + row - .01) g += `<rect x="${pos(e) - 5}" y="${y + 65}" width="10" height="26" rx="3" fill="#fff" stroke="#2b1d2f" stroke-width="2.5"/>`; } if (z0 && r && n.b >= a && n.b < a + row) g += `<circle cx="${pos(n.b - z0.d)}" cy="${y + 78}" r="11" fill="none" stroke="#d8372a" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M${pos(n.b - z0.d) + 12} ${y + 78}H${pos(n.b) - 14}" stroke="#d8372a" stroke-width="3.5"/>`; if (n.b >= a - .01 && n.b < a + row - .01) g += `<circle cx="${pos(n.b)}" cy="${y + 78}" r="12.5" fill="#2f86c9" stroke="#2b1d2f" stroke-width="2.5"/>`; }
      }
   return `<svg viewBox="0 0 640 ${rows * H}" role="img" aria-label="拍の図。${p.k}">${g}${z0 ? `<text x="4" y="70" class="z" writing-mode="tb" text-anchor="middle">ふつう</text><text x="4" y="${H + 66}" class="z" writing-mode="tb" text-anchor="middle">ズラシ</text>` : ''}<line class="ph" data-row="${row}" data-from="${from}" x1="-9" x2="-9" y1="28" y2="100" stroke="#d8372a" stroke-width="4"/></svg>`;

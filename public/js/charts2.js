@@ -263,7 +263,7 @@ mk(14, 'リミックス14', 'ワールド14の4つが、続けて来る', 130, [
 def('el', { i: [at3('stick', 0, 1, 2, 3), [], 4], a: [[], [1, 3], 4], n: [at3('rappa', 0), [3], 4], m: [at3('rappa', 2), [1], 4], d: [at3('dodon', 0), [1, 1.5, 3], 4], e: [at3('dodon', 2), [1, 3, 3.5], 4], x: [at3('rappa', 0, 2), [], 4], y: [at3(['rappa', 'dodon'], 0, 2), [3, 3.5], 4], z: [at3(['dodon', 'rappa'], 0, 2), [1, 1.5], 4] }); // 手びょうし：いつも2・4拍目。ラッパは次を休み、太鼓は次を2回
 { // 夜まわり：鐘の数だけ間を空けて、押し続ける。鐘の4拍あとから新しい間かくになり、それまでは前の間かくのまま。低い鐘で終わる
   const kn = (n, len) => [at3('kanN', ...[...Array(n)].map((_, i) => i * .5)), [...Array(Math.ceil(len / n))].map((_, i) => 4 + i * n), len], o = { q: [at3('kanE', 0), [], 4] };
-  for (const n of [1, 2, 3, 4]) for (const l of [4, 8, 10, 12, 16]) o[`${n}:${l}`] = kn(n, l); def('nw', o); }
+  for (const n of [1, 2, 3, 4]) for (const l of [4, 8, 10, 12, 16]) { const a = o[`${n}:${l}`] = kn(n, l); o[`${n}s:${l}`] = [[...a[0], ...[...Array(l)].map((_, i) => i).filter(i => i % n).map(i => [4 + i, 'tock'])], a[1], l]; } def('nw', o); } // s は練習用。休みの拍に、小さく「コッ」と鳴る
 { const nn = (...q) => [q.map((o, i) => [o, ((q[i + 1] ?? 9) - o) === 3 ? 'hacL' : 'hacS']), q.map(o => o + 9), 18]; def('be', { a: nn(0, 2, 4, 6), b: nn(0, 3, 5, 7), c: nn(0, 2, 5, 7), d: nn(0, 2, 4, 7) }); } // ミツバチ：8分の9拍子。2・2・2・3 の、長い3の場所が動く
 { const rn = (...q) => [q.map(o => [o, 'geroA']), q.map(o => o + 4), 4]; def('rn', { h: rn(0, 2), a: rn(0, 1, 2), b: rn(0, 2, 3), e: rn(0, 1, 3), c: rn(0, 1, 1.5, 2), g: rn(0, .5, 1, 2), f: rn(0, 1.5, 3), k: rn(0, 1, 2, 2.5, 3), n: [[], [], 4] }); } // 輪唱：1小節おくれで追いかける
 Object.assign(PF, { zou: 'el', yomaw: 'nw', hachi: 'be', rinsho: 'rn' }); T.fin15 = { cue: at3('don', 0, 1, 2), hit: [3] };
@@ -273,7 +273,7 @@ STAGES.push({ id: 'zou', name: 'ゾウの手びょうし', sub: 'ずっと2・4�
   say: { bad: '「拍手が、前の席にめりこんだ」', ok: '「アンコールは、半分もらえた」', good: '「会場が、ひとつの手になった」', max: '「歌手のほうが、拍手した」' } });
 STAGES.push({ id: 'yomaw', name: 'フクロウの夜まわり', sub: '鐘が3つなら、3拍ごと。数えながら打ち続ける', bpm: 132, bpb: 4, end: 182, scene: 'yomaw', loop: 16, color: '#33508a', ink: '#ffffff',
   ev: S2('yomaw', 16, '2:12 1:4 2:8 3:12 q ' + '2:8 3:12 1:4 4:12 2:8 q ' + '3:8 2:4 4:8 1:4 3:12 2:8 4:8 3:8 1:4 q'),
-  prac: [{ ev: S2('yomaw', 0, '2:12 q') }, { ev: S2('yomaw', 0, '3:12 q') }, { ev: S2('yomaw', 0, '1:4 4:8 q') }],
+  prac: [{ ev: S2('yomaw', 0, '2s:12 q') }, { ev: S2('yomaw', 0, '3s:12 q') }, { ev: S2('yomaw', 0, '1s:4 2s:8 q') }, { ev: S2('yomaw', 0, '1:4 4:8 q') }],
   say: { bad: '「火の用心より、足もと用心」', ok: '「三丁目まで、異常なし」', good: '「町じゅう、ぐっすり」', max: '「月が、提灯を持ってくれた」' } });
 STAGES.push({ id: 'hachi', name: 'ミツバチの花畑', sub: '9拍子。長い1歩が、どこに来たかをまねる', bpm: 276, bpb: 9, end: 370, scene: 'hachi', loop: 36, color: '#f0b030', ink: '#2b1d2f',
   ev: S2('hachi', 18, 'a a a b b a b ' + 'd d a d b c ' + 'c b d c a c'),
