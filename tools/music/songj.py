@@ -48,6 +48,18 @@ SONG=dict(
  mix18=dict(bpm=128,f='disco',lead=('vln','vib'),key='piano',riff='vib',E=200,fin=999,A='Bm9 Em9 A9 Dmaj9 Gmaj9 Em9 F#7b9 Bm9',B='Gmaj9 A9 Bm9 Bm9 Gmaj9 A9 F#7b9 F#7b9',C='Bm9 E9 Amaj9 Dmaj9 Gmaj9 Em9 F#7b9 Bm9',T='Bm9 A9 Gmaj9 F#7b9 Bm9 A9 Gmaj9 F#7b9',end='Bm6',
   mA='0,78 .5,78 1.5,76 2,74 3,71|0,79 .5,78 1.5,76 2.5,71|0,76 .5,76 1.5,73 2,71 3,69|0,69 1.5,73 2.5,78',mB='0,83 1.5,81 2.5,79|0,81 1.5,79 2.5,76|0,78 1,74 2,78 3,83|0,86 2,83',
   mC='0,86 .5,86 1,85 1.5,83 2.5,81 3,78|0,80 1.5,83 2.5,86|0,85 .5,85 1,83 1.5,81 2.5,80 3,76|0,78 1.5,81 2.5,85|0,83 .5,83 1,81 1.5,79 2.5,78 3,74|0,76 1.5,79 2.5,83|0,82 1,85 2,88 3,90|0,86 2,83',mT='0,90 3,86 5,85|0,85 2,83 3,81 5,85|0,86 2,85 3,83 5,79|0,82 3,85 5,88'),
+ takkyu=dict(bpm=138,f='ska',lead=('tp','vib'),key='piano',riff='mar',A='Dmaj9 Bm9 Em9 A9 Dmaj9 Bm9 Em9 A9',B='Gmaj9 A9 F#m9 Bm9 Em9 E9 A9 A9',C='Gmaj9 A9 F#m9 Bm9 Em9 A9 Dmaj9 D9',end='Emaj9',
+  mA='0,78 .5,81 1,78 1.5,74 2.5,76 3.5,78|0,74 1.5,73 2.5,71|0,76 .5,79 1,76 1.5,71 2.5,74 3.5,76|0,73 1.5,76 2.5,81',mB='0,83 1.5,81 2.5,79|0,81 1.5,76 2.5,73|0,78 1,81 2,85 3,81|0,83 2,78',
+  mC='0,86 .5,86 1.5,83 2.5,86 3.5,88|0,85 1.5,81 2.5,76|0,85 .5,85 1.5,81 2.5,78 3.5,81|0,83 1.5,78 2.5,74|0,83 .5,83 1.5,79 2.5,83 3.5,86|0,85 1.5,83 2.5,81|0,86 .5,85 1.5,81 2.5,78 3.5,81|0,84 1.5,86 2.5,90'),
+ hanabi=dict(bpm=116,f='wa',lead=('shaku','koto'),key='koto',riff='koto',A='Dm9 Fmaj9 Gm9 Am9 Dm9 Bbmaj9 Am9 Dm6',B='Bbmaj9 C9 Am9 Dm9 Gm9 Am9 Bbmaj9 A9',C='Bbmaj9 C9 Dm9 Dm9 Gm9 C9 Fmaj9 A7b9',end='Em6',
+  mA='0,74 1,77 1.5,79 2.5,81|0,79 1.5,77 2.5,74|0,72 1,74 1.5,77 2.5,79|0,76 1.5,74 2.5,69',mB='0,82 1.5,81 2.5,77|0,79 2,84|0,81 1,79 2,76 3,72|0,74 2,77',
+  mC='0,86 1.5,84 2.5,82|0,84 1.5,79 2.5,76|0,81 .5,82 1,81 2,77 3,81|0,86 2,81|0,82 1.5,81 2.5,79|0,79 1.5,84 2.5,86|0,88 1,86 2,84 3,81|0,85 1.5,88 2.5,85'),
+ roka=dict(bpm=112,f='tango',lead=('cel','solo'),key='harp',riff='cel',A='C#m6 F#m6 C#m6 G#7b9 C#m6 Amaj9 G#7b9 C#m6',B='F#m9 B9 Emaj9 Amaj9 F#m6 D#7b9 G#7b9 G#7b9',C='C#m6 Amaj9 F#m6 G#7b9 C#m9 F#m9 G#7b9 C#m6',end='D#m6',
+  mA='0,73 .5,76 1,80 2,79 3,76|0,78 1.5,75 2.5,73|0,76 .5,80 1,85 2,84 3,80|0,80 1.5,78 2.5,75',mB='0,81 1.5,80 2.5,78|0,83 1.5,81 2.5,78|0,80 1,83 2,88 3,83|0,85 2,81',
+  mC='0,85 .5,84 1,85 2,80 3,76|0,81 1.5,80 2.5,76|0,81 .5,80 1,81 2,78 3,75|0,84 1.5,80 2.5,78|0,85 .5,84 1,85 2,88 3,85|0,81 1.5,85 2.5,90|0,87 .5,84 1,81 2,80 3,78|0,85 2,80'),
+ mix19=dict(bpm=126,f='ska',lead=('vln','vib'),key='piano',riff='vib',E=200,fin=999,A='C#m9 Amaj9 F#m9 G#7b9 C#m9 Amaj9 B9 G#7b9',B='F#m9 B9 Emaj9 Amaj9 F#m9 D#7b9 G#7b9 G#7b9',C='Amaj9 B9 G#m9 C#m9 F#m9 B9 Emaj9 G#7b9',end='C#m6',
+  mA='0,80 .5,83 1.5,85 2.5,83 3.5,80|0,81 1.5,80 2.5,76|0,78 .5,81 1.5,85 2.5,81 3.5,78|0,80 1.5,84 2.5,87',mB='0,81 1.5,85 2.5,88|0,87 1.5,83 2.5,78|0,80 1,83 2,88 3,83|0,85 2,81',
+  mC='0,88 .5,88 1.5,85 2.5,88 3.5,90|0,87 1.5,83 2.5,78|0,87 .5,87 1.5,83 2.5,80 3.5,83|0,85 1.5,80 2.5,76|0,85 .5,85 1.5,81 2.5,85 3.5,88|0,87 1.5,85 2.5,83|0,88 .5,87 1.5,83 2.5,80 3.5,83|0,84 1.5,87 2.5,90'),
  mix16=dict(bpm=116,f='swing',lead=('vln','vib'),key='piano',riff='vib',E=200,fin=164,A='Cm9 Abmaj9 Cm9 G7b9 Fm9 Cm6 Ab9 G7b9',B='Fm9 Bb9 Ebmaj9 Cm9 Fm9 D7b9 G7b9 G7b9',C='Cm9 Fm9 Bb9 Ebmaj9 Abmaj9 D7b9 G7b9 Cm6',end='Dm6',
   mA='0,72 .5,75 1.5,79 2,77 3,75|0,75 1.5,72 2.5,68|0,74 .5,75 1.5,79 2,82 3,79|0,80 1.5,77 2.5,74',mB='0,80 1.5,79 2,77 3,75|0,77 2,74|0,79 1.5,82 2.5,86|0,84 2,79',
   mC='0,84 1.5,82 2,79 3,75|0,80 .5,79 1.5,77 2.5,72|0,82 1.5,80 2,77 3,74|0,79 1.5,82 2.5,86|0,84 1.5,82 2,79 3,75|0,81 1.5,78 2.5,74|0,77 .5,79 1.5,83 2,86 3,83|0,84 2,87'))
@@ -57,6 +69,8 @@ for n in('samba','dj'): FORM[n]=[(a,b,p,SONG[n]['f']) for a,b,p in F0]
 FORM['tala']=[(a,b,p,'tala') for a,b,p in((0,14,'I'),(14,70,'A'),(70,126,'C'),(126,182,'A'),(182,238,'B'),(238,308,'C'))]
 for n in('disco','tako2','kagami'): FORM[n]=[(a,b,p,SONG[n]['f']) for a,b,p in F0]
 FORM['flame']=[(a,b,p,'flame') for a,b,p in((0,12,'I'),(12,60,'A'),(60,108,'C'),(108,156,'A'),(156,204,'B'),(204,252,'C'),(252,300,'B'),(300,312,'C'))]
+for n in('takkyu','hanabi','roka'): FORM[n]=[(a,b,p,SONG[n]['f']) for a,b,p in F0]
+FORM['mix19']=[(4,36,'A','ska'),(36,68,'C','samba'),(68,100,'A','wa'),(100,132,'B','tango'),(132,148,'C','ska'),(148,164,'C','samba'),(164,180,'C','wa'),(180,196,'C','tango'),(196,200,'C','ska')]
 FORM['mix18']=[(4,36,'A','disco'),(36,68,'C','swing'),(68,100,'T','flame'),(100,132,'B','slow'),(132,148,'C','disco'),(148,164,'C','swing'),(164,180,'T','flame'),(180,196,'C','slow'),(196,200,'C','disco')]
 FORM['mix17']=[(4,36,'A','samba'),(36,68,'C','blues'),(68,100,'A','rap'),(100,128,'T','tala'),(128,144,'C','samba'),(144,160,'B','blues'),(160,176,'C','rap'),(176,190,'T','tala'),(190,194,'C','samba')]
 FORM['mix16']=[(4,36,'A','swing'),(36,68,'C','tango'),(68,100,'A','rap'),(100,132,'B','slow'),(132,148,'C','swing'),(148,164,'C','tango'),(164,180,'C','rap'),(180,196,'C','slow'),(196,200,'C','swing')]
@@ -102,6 +116,26 @@ def bandj(s,n,g,b,p,f,i,tr,first,last,big,H,M,lite=False,u=1):
         for t in range(12):
             for q,m in enumerate(v[-3:] if t%3 else v): s.note('key',K,b+t/3,m,.3,.6 if t%3==0 else .36,ms=q*2)
         s.hit('brush',O('cab'),b+2,.3)
+    elif f=='ska': # 裏で刻むギターとピアノ、走るベース、ラッパの合いの手
+        for t,m in enumerate((lo,(lo+(4 if (r+4)%12 in pc else 3)),fi,fi+(2 if (fi+2)%12 in pc else 1),lo+12,fi,(lo+(4 if (r+4)%12 in pc else 3)),na+(1 if na<=lo+7 else -1))): s.note('bass2',I('bass'),b+t*.5,m if m>=31 else m+12,.42,.92 if t%2==0 else .8); (cb(t*.5,m,.4,.5) if t%2==0 else 0)
+        for t in(0,2): s.hit('kick',O('k1'),b+t,.95,hum=1)
+        s.hit('kick',O('k1'),b+2.75,.55,hum=1)
+        for t in(1,3): s.hit('snare',O('s1'),b+t,.92,hum=1)
+        for t in range(8): s.hit('hat',O('hc1'),b+t*.5,.5 if t%2 else .3,hum=1)
+        for t in(.5,1.5,2.5,3.5):
+            for q,m in enumerate(v): s.note('comp',I('gst'),b+t,m,.16,.75,ms=q*3); s.note('key',K,b+t,m,.18,.6)
+        for t in((1.5,3.5) if i%2 else (0,.75,3)): 
+            if full or p=='A': [s.note('brass',I('tpst'),b+t,m if m>=58 else m+12,.18,.85 if full else .55) for m in v[-3:]]; s.note('brass',I('tbst'),b+t,lo+12,.2,.8 if full else .5)
+    elif f=='wa': # 祭りの大太鼓、鉦、つまびく琴
+        for t,vl in((0,.98),(1.5,.6),(2,.85),(3,.55),(3.5,.7)): s.hit('kick',O('taiko'),b+t,vl,hum=1)
+        s.hit('kick',O('k2'),b,.8,hum=0); s.hit('kick',O('k1'),b+2,.7,hum=0)
+        for t,vl in((.5,.4),(1,.7),(2.5,.45),(2.75,.35),(3,.75)): s.hit('snare',O('ss2'),b+t,vl,hum=1)
+        for t in range(8): s.hit('hat',O('tri') if t%4==2 else O('shk'),b+t*.5,.42 if t%2==0 else .28,hum=1)
+        cb(0,lo,1.3); cb(1.5,lo+12,.4,.7); cb(2,fi,.9); cb(3.5,na+(1 if na<=lo+7 else -1),.4,.8)
+        a=[x+12 for x in v]+[v[0]+24]
+        for k,t in enumerate((0,.5,.75,1.5,2,2.5,2.75,3.25)): s.note('key',K,b+t,a[(k*2)%len(a)],.6,.7 if t in(0,2) else .5)
+        for t in(0,1.5,3): [s.note('comp',I('gst'),b+t,m,.2,.55) for m in v[-3:]]
+        if full: [s.note('brass',I('tb'),b,m,1.8,.55,atk=.04) for m in v[:3]]; s.hit('perc',O('tamb'),b+3.5,.5)
     elif f=='disco': # 四つ打ち、裏で開くハット、オクターブで跳ねるベース、弦の駆け上がり
         for t in range(4): s.hit('kick',O('k1'),b+t,.97,hum=0); s.hit('hat',O('hho') if 'hho' in OPEN else O('tamb'),b+t+.5,.75,hum=1)
         for t in range(16): s.hit('hat',O('hc1'),b+t*.25,(.45,.2,0,.24)[t%4] or .1,hum=1)
@@ -191,7 +225,12 @@ def song(n):
         u=UM.get(f,1) if n[:3]=='mix' else 1; W=BLF.get(f,4)*u
         for k in range(round((b-a)/W)): bandj(s,n,g,a+k*W,p,f,(n_c if n[:3]=='mix' and p=='C' else 0)+k,tr,k==0,a+k*W+W>=b,a>=fin,H,M,u=u)
         if p=='C': n_c+=round((b-a)/4)
+    ROK=[]
     for b,b2,_ in json.load(open('/home/claude/mus/hits.json')).get(n,[]):
+        if _=='roka': # 足音のあいだは、曲がまるごと消える
+            if ROK and b-ROK[-1][1]<1.6: ROK[-1][1]=b
+            else: ROK.append([b,b])
+            continue
         q=max((x for x in H if x<=b+.01),default=None)
         if q is None or b>=E: continue
         pc,v=H[q]; c=[x for x in range(72,86) if x%12 in pc]; m=min(c,key=lambda x:abs(x-79)); [s.note('riff',I(g['riff']),b,x,.3,.8,hum=0) for x in(m,m-12)]; s.hit('acc',O('k2'),b,.6,hum=0,g=.35)
@@ -205,7 +244,10 @@ def song(n):
     x=submix(s,dict(kick=1.05,snare=.75,bass=1.35,bass2=.75,sub=.42,hat=.3,ride=.4,brush=.3,clap=.35,perc=.38,comp=.62,sp=.45,key=.72,gtr=.5,str=.5,brass=.6,lead=1.,riff=.5,acc=.3,harp=.6,end=.9,fx=.4),dict(kick=.03,bass=.02,bass2=0,sub=0,snare=.2,ride=.16,hat=.08,brush=.1,key=.24,comp=.2,sp=.2,gtr=.3,str=.4,brass=.28,lead=.32,riff=.3,harp=.45,end=.4,fx=.35),2.1,duck=('kick',('bass2','sub','str'),1.6),pans=dict(comp=-.3,riff=.25,key=.12,gtr=-.35,ride=.3,brush=-.3,brass=.2))
     x=auto(x,s,[(0,-1.5)]+[(a,{'I':-1.5,'A':-1.,'B':-1.2,'C':.4,'T':.2}[p]) for a,b,p,f in F])
     x=x+.24*sat(bq(comp(x,-28,5,.004,.1)*2.2,'lp',7000),1.5)*np.sqrt((x**2).mean())/.3
-    import render; render.out(master(x,-13.8,hs=1.,lowg=.8),n)
+    import render; y=master(x,-13.8,hs=1.,lowg=.8)
+    for a,z in ROK:
+        i0,i1=int(s.T(a-.3)*SR),int(s.T(z+.4)*SR); f_=int(.05*SR); y[i0:i0+f_]*=np.linspace(1,0,f_)[:,None]; y[i0+f_:i1]=0; y[i1:i1+f_]*=np.linspace(0,1,f_)[:,None]
+    render.out(y,n)
 def p_loop(n):
     g=SONG[n]
     def fn(s,b): H={}; [bandj(s,n,g,b+k*g.get('bl',4),'I',g['f'],k,0,False,False,False,H,{},lite=True) for k in range(4)]

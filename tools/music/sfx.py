@@ -164,6 +164,7 @@ exec(open('/home/claude/mus/sfx3.py').read())
 exec(open('/home/claude/mus/sfx4.py').read())
 exec(open('/home/claude/mus/sfx5.py').read())
 exec(open('/home/claude/mus/sfx6.py').read())
+exec(open('/home/claude/mus/sfx7.py').read())
 # スプライト
 pos={}; cur=int(.5*SR); buf=[np.zeros((cur,2),np.float32)]; buf[0][int(.1*SR)]=.95
 for k,x in S.items():
@@ -219,9 +220,9 @@ def lean(n,x):
     if n not in BP: return x
     bp_,q=BP[n]; bars=len(bp_) if hasattr(bp_,'__len__') else int(len(x)/SR*bp_/60/q)+1; s=Song(bp_,bars,q,1)
     for h,h2,sc in HT[n]:
-        if sc in('whale','hyaku','jizo','bijutsu','joya','hinode','yukifin','matsuri','daien'): continue
+        if sc in('roka','whale','hyaku','jizo','bijutsu','joya','hinode','yukifin','matsuri','daien'): continue
         t=h if h2 is None else h2; s.hit('a',O('ss1'),t,.6,hum=0); s.hit('a',O('shk'),t,.7,g=.5,hum=0); s.hit('a',O('k1'),t,.5,g=.45,hum=0)
-    y=s.tr('a'); y=y/np.abs(y).max()*.11; m=min(len(x),len(y)); z=x.copy(); z[:m]+=y[:m]; return limit(z,.89)
+    y=s.tr('a'); y=y/max(np.abs(y).max(),1e-6)*.11; m=min(len(x),len(y)); z=x.copy(); z[:m]+=y[:m]; return limit(z,.89)
 META={}
 for n,q in dict(kai='2',mochi='2',whale='2',hyaku='2',mix='2',tako='2',ashika='2',clock='2',jizo='2',mix2='2',sento='2',tokoro='2',yuki='2',bijutsu='2',mix3='2',kaba='2',maki='2',yagi='2',panda='2',mix4='2',dango='2',kingyo='2',hiyoko='2',tapza='2',mix5='2',kappa='2',**{k:'2' for k in BP2}).items():
     x,_=sf.read(f'/home/claude/mus/{n}.wav',dtype='float32'); x=lean(n,x); enc(lead(x),n,['-q:a',q]); META[n]=len(x)/SR

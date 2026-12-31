@@ -366,3 +366,26 @@ STAGES.push({ id: 'kagami', name: '鏡の間', sub: '聞こえたリズムを、
   say: { bad: '「鏡のほうが、先に帰った」', ok: '「右手が、どちらか分からない」', good: '「向こうの自分が、うなずいた」', max: '「どちらが鏡か、鏡も知らない」' } });
 { const fl = (from, row) => S2('flame', 0, row).map(e => ({ ...e, b: from + e.b * 2 / 3, u: 2 / 3 }));
 mk(18, 'リミックス18', 'ワールド18の4つが、続けて来る', 128, [].concat(S2('disco', 4, 'u O U P U T O U'), t2(TI('tako2'), tako(36, 's o1|w|o o1 o2|s s1 q3|q1 o2|s1 w3|q3')), fl(68, 'a c d b'), S2('kagami', 100, 'b e A f'), S2('disco', 132, 'O T U P'), t2(TI('tako2'), tako(148, 'o s1 o2|w q3|s s1 o2')), fl(164, 'e g'), S2('kagami', 180, 'j D'), F_(18)), { color: '#4a1f6a', ink: '#ffffff', say: { bad: '「出口も、鏡だった」', ok: '「半分は、向こう側に残った」', good: '「夜と、握手した」', max: '「どの扉も、拍手で開いた」' } }); }
+
+/* ================ ワールド19 ================ */
+def('qp', { a: [[[0, 'opA'], [.5, 'bou']], [1], 2], L: [[[0, 'opL'], [1, 'bou'], [3, 'opF']], [2, 3.5], 4], F: [[[-1, 'kyuS'], ...at3('opF', 0, 1, 2, 3)], [.5, 1.5, 2.5, 3.5], 4], G: [[[-1, 'kyuS'], [-.5, 'kyuS'], ...at3('opF', 0, .75, 1.25, 1.75, 2.25, 2.75, 3.25)], [.5, 1, 1.5, 2, 2.5, 3, 3.5], 4] }); // 卓球：はずんだら次で返す。靴が1回鳴ると裏の連打、2回鳴ると半拍の連打。山なりの次は、必ずスマッシュが来る
+{ const ty = n => [[...Array(n)].map((_, i) => [i / 2, 'hyoH']), [], 4, [2, 2 + n / 2]]; def('qh', { 1: ty(1), 2: ty(2), 3: ty(3), 4: ty(4), x: [[[0, 'hyoH']], [], 1, [2, 2.5]], y: [[[0, 'hyoH']], [], 3, [2, 2.5]], s: [[[0, 'doro']], [2, 2.5, 3, 3.5], 4] }); } // 花火師：拍子木の数だけ、半拍ずつ長く押す。いつも3拍目から
+{ const as = (d, len, n = 4, q = 0) => [[...(n > 4 ? [[0, 'kaneB']] : []), [0, 'ashiO'], [d, 'ashiO']], [...Array(n)].map((_, i) => d * (i + 2)), len]; def('qr', { a: as(1, 8), b: as(1.5, 8), c: as(.75, 4), d: as(.5, 4), e: as(1.25, 8), f: as(J, 4), A: as(1, 12, 8), C: as(.75, 8, 8), D: as(.5, 8, 8), F: as(J, 8, 8) }); } // 消える廊下：足音2つの間かくのまま、4歩。鐘が一緒に鳴ったら8歩
+Object.assign(PF, { takkyu: 'qp', hanabi: 'qh', roka: 'qr' }); T.fin19 = { cue: at3('don', 0, 1, 2), hit: [3] };
+STAGES.push({ id: 'takkyu', name: '温泉たっきゅう', sub: 'はずんだら返す。靴が鳴ったら、連打が来る', bpm: 138, bpb: 4, end: 182, scene: 'takkyu', loop: 16, color: '#2f7a5a', ink: '#ffffff',
+  ev: S2('takkyu', 16, 'a a a a F a a ' + 'L a a F a a G a a ' + 'L F a a G L a a ' + 'F G a a L F G ' + 'a a G F L G a a ' + 'F L G L a a G F L ' + 'L G F G'),
+  prac: [{ ev: S2('takkyu', 0, 'a a a a a a a a') }, { ev: S2('takkyu', 0, 'L a a L a a') }, { ev: S2('takkyu', 0, 'a a F a a F') }, { ev: S2('takkyu', 0, 'a a G a a F') }],
+  say: { bad: '「浴衣のほうが、よく動いた」', ok: '「1点は、台のおかげ」', good: '「牛乳を、一気に飲みほした」', max: '「旅館の人が、全員見に来た」' } });
+two_('bossa', { sub: '日が沈んだあとの浜。入れ替わりも、波も、早い', bpm: 150, end: 182, tint: '#9a86e0', color: '#4a3a8a', ink: '#ffffff',
+  ev: kakusu(zz(S2('bossa', 16, bosa([2, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1])), [[56, 72, .5], [104, 120, .5], [148, 164, .5]]), [40, 56], [84, 104], [124, 140], [148, 176]),
+  prac: [{ ev: S2('bossa', 0, 'n f B F') }, { ev: S2('bossa', 0, 'n B F B') }, { ev: zz(S2('bossa', 0, 'n f B F'), [[8, 16, .5]]) }],
+  say: { bad: '「ヤシの実だけ、上手に浮いていた」', ok: '「月が、拍を貸してくれた」', good: '「どっちも、手前に見えてきた」', max: '「夜の海が、拍手で返した」' } });
+STAGES.push({ id: 'hanabi', name: '花火師の夜', sub: '拍子木の数だけ、火を長く。押すのは、いつも3拍目', bpm: 116, bpb: 4, end: 182, scene: 'hanabi', loop: 16, color: '#1f2a5a', ink: '#ffffff',
+  ev: S2('hanabi', 16, '2 2 1 2 3 1 2 s ' + 'x y 3 2 4 1 s x y ' + '3 1 4 x y s 2 4 1 ' + 'x y 3 s 4 x y 1 3 ' + 's 4 x y 2 s 3 x y 4 s 3'),
+  prac: [{ ev: S2('hanabi', 0, '2 1 2 1') }, { ev: S2('hanabi', 0, '3 2 4 1') }, { ev: S2('hanabi', 0, 'x y s x y s') }],
+  say: { bad: '「川だけが、よく燃えた」', ok: '「煙が、いちばんきれいだった」', good: '「橋の上が、しんとなった」', max: '「夜空が、もう一発とせがんだ」' } });
+STAGES.push({ id: 'roka', name: '消える廊下', sub: '足音2つの間かくのまま、4歩。曲も明かりも消える', bpm: 112, bpb: 4, end: 182, scene: 'roka', loop: 16, color: '#2a3a3f', ink: '#ffffff',
+  ev: S2('roka', 16, 'a a d d a ' + 'b c c a d f ' + 'A e C ' + 'f c b ' + 'F d f A ' + 'e D b'),
+  prac: [{ ev: S2('roka', 0, 'a a') }, { ev: S2('roka', 0, 'd c f c') }, { ev: S2('roka', 0, 'b e') }, { ev: S2('roka', 0, 'C D') }],
+  say: { bad: '「廊下のほうが、先に帰った」', ok: '「足だけは、覚えていた」', good: '「おばけが、道をゆずった」', max: '「暗やみが、拍をまねしはじめた」' } });
+mk(19, 'リミックス19', 'ワールド19の4つが、続けて来る', 126, [].concat(S2('takkyu', 4, 'a a L F a a G L G'), t2(TI('bossa2'), kakusu(S2('bossa', 36, bosa([1, 1, 2, 1, 1, 1, 1], 1).replace('b', 'B')), [52, 68])), S2('hanabi', 68, '2 3 x y s 1 4 x y 1'), S2('roka', 100, 'a d c C b'), S2('takkyu', 132, 'F G L G'), t2(TI('bossa2'), S2('bossa', 148, bosa([1, 1, 1, 1], 1).replace('b', 'B'))), S2('hanabi', 164, 's 4 x y 1'), S2('roka', 180, 'c d D'), F_(19)), { color: '#1f3a4a', ink: '#ffffff', say: { bad: '「宿の鍵を、廊下に落とした」', ok: '「朝ごはんには、間に合った」', good: '「月と、相部屋だった」', max: '「宿帳に、星が5つ付いた」' } });

@@ -135,5 +135,6 @@ def p_loop(n): # 練習用: 旋律なしの4小節
     g=SONG[n]; f=FORM[n][0][3]
     def fn(s,b): band(s,n,g,[(b+i*4,'I',f,i,0,b,b+16) for i in range(4)],None,None,None,I(g['comp']),I(g['key']),{},0,999,lite=True)
     return fn
+_tr('bossa','bossa2',2,bpm=150,lead=('vib','sax'),K=dict(st='X..X..X.X.X..X..',half='X..X.X..X..X.X..'),N=dict(st='x..x..x...x..x.x',half='x..x..x...x..x.x'))
 if __name__=='__main__':
     for n in sys.argv[1:]: BAR.clear(); songs8.BAR.clear(); song(n)
