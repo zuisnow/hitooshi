@@ -30,11 +30,6 @@ Object.assign(Scenes, {
     for (let i = 0; i < 26; i++) { const x = ((rnd(i) * vx * 2 + b * 14) % (vx * 2)) - vx, y = ((rnd(i + 40) * vy * 2 + b * 44) % (vy * 2)) - vy; G(x, y, b + i, 1, 1, () => R(-6, -4, 12, 8, ['#ff5a6a', '#4fb6d8', '#5fd07a', '#fff'][i % 4], INK, 2.5, 2)); }
     const st = Math.abs(Math.sin(b * Math.PI)) * 9; G(-176, 186 - st, Math.sin(b * Math.PI) * .06, 1.05, 1.05, () => SQ(0, 0, ct < .4 ? jel(ct, .1) : 0, () => Who.ohashi('', uchi(ct, .3) * .4, { boss: 1 }))); if (ct < .32) for (const a of [-.5, -.1, .3]) L([[-58 + Math.cos(a) * 14, 100 + Math.sin(a) * 14], [-58 + Math.cos(a) * (34 + ct * 60), 100 + Math.sin(a) * (34 + ct * 60)]], '#fff', 7);
     G(120, 240 - uchi(h.ps, .4) * 26 - st * .5, Math.sin(b * Math.PI + 1) * .06, 1.35, 1.35, () => SQ(0, 0, h.good ? jel(h.ns, .1) : 0, () => Who.ohashi(h.bad ? 'ng' : h.good ? 'ok' : '', uchi(h.ps, .4)))); if (h.ns < .28 && h.just) rays(124, 120, 10, 112 + h.ns * 90, 138 + h.ns * 140, '#fff', 8); youMark(120, -36, b);
-    if (S.stage && S.stage.id === 'samba' && !S.one) { // 【一時的】慣れるための音符のバー。笛が左から入り、半拍ずつ3つ進んで、右の輪に着いた瞬間に鳴らす。外すときは、この{ }ごと消す
-      const X0 = -196, X1 = 196, Y = -178; R(X0 - 34, Y - 34, X1 - X0 + 68, 68, '#fff8e0', INK, 6, 30); for (let i = 1; i < 3; i++) L([[X0 + i * 130.7, Y - 26], [X0 + i * 130.7, Y + 26]], '#d8ccaa', 4); O(X1, Y, 25, 25, null, '#ff7f5a', 7);
-      const nt = (x, y, k, col) => G(x, y, 0, k, k, () => { L([[8, 6], [8, -24]], INK, 6); P('M8 -26Q24 -22 22 -6', null, INK, 5.5); O(0, 6, 11, 9, col, INK, 4.5, -.3); });
-      for (const n of S.notes) if (n.ev.s === 'samba') { const u = (b - n.b + 1.5) / 1.5; if (u < 0 || u > 1.7) continue; const got = n.st > 0, d = b - n.b; if (u <= 1 || n.st === undefined) nt(mix(X0, X1, Math.min(u, 1.04)), Y, u < .1 ? 1.4 : 1, '#ffb020'); else if (got) nt(X1, Y - d * 90, 1.2, '#ef3a4a'); else nt(X1 + d * 30, Y + d * 190, .9, '#a8a0a0'); }
-    }
   } },
   dj: { draw(S) {
     const { vx, vy, b } = S, h = hitN(S, 'dj'), [ct, cq] = cueT(S, /^(hoL|hoH|saiR|gyaku)$/, 1.8), kind = cq ? cq.s : ''; R(-vx, -vy, vx * 2, vy * 2, '#151a34'); const lc = { hoL: '#4f8fff', hoH: '#ffd23a', saiR: '#ff4a4a', gyaku: '#c85aff' }[kind] || '#3a4a8a', on = kind ? clamp(1.8 - ct) : 0;
